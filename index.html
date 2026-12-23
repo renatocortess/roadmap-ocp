@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap de estudos da stack</title>
+<meta name="claude:search" content="Roadmap interativo de estudos para estagiários de dados e desenvolvimento: um mapa da stack em camadas (fontes de dados, integração, aplicações, visualização) com Power Apps, Power Automate, Power BI, SQL Server, SharePoint, Databricks, React, Node.js e dashboards HTML. Cada tecnologia abre um painel com checklist de tópicos, termos para pesquisar, links oficiais, certificações e um mini-projeto. Também cobre IA interna, bot de conversa e Twilio. Inclui trilha de 12 semanas com barra de progresso. Parece um mapa de rota náutico em azul oceano.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#08131f);--ink:light-dark(#0c1b2a,#e8eef5);--mute:light-dark(#4a5a6b,#9fb0c2);
+--sea:light-dark(#0057b8,#0b3a6e);--sea2:light-dark(#0a6fd6,#0f4c8a);--card:light-dark(#ffffff,#0f2133);--line:light-dark(#d9e2ec,#22384e);
+--soft:light-dark(#f1f6fb,#0c1c2c);--acc:#ff5a36;
+--l1:#0f8b8d;--l2:#d97706;--l3:#2563eb;--l4:#db2777;--l5:#0891b2;--l0:#64748b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:8px}h3{font-size:20px}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+button,input{font:inherit}
+button:focus-visible,input:focus-visible,a:focus-visible,label:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* hero */
+#top{background:var(--sea);color:#fff;position:relative}
+#top p.lead{max-width:62ch;font-size:17px;color:#dce9f8;margin:14px 0 24px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.nav a{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.12);text-decoration:none;font-size:14px;font-weight:500}
+.nav a:hover{background:rgba(255,255,255,.22)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.kpis{display:flex;gap:28px;flex-wrap:wrap}
+.kpis b{display:block;font:700 40px/1 Outfit,sans-serif}
+.kpis span{font-size:14px;color:#cfe0f5}
+.bar{height:10px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden;margin-top:18px;max-width:420px}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .4s}
+
+/* map */
+.map{background:var(--card);color:var(--ink);border-radius:18px;padding:18px;box-shadow:0 20px 50px rgba(0,20,50,.35)}
+.map h3{font-size:15px;font-family:Inter,sans-serif;font-weight:600;color:var(--mute);margin-bottom:12px}
+.layers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;position:relative}
+@media(max-width:620px){.layers{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.layer{position:relative;display:flex;flex-direction:column;gap:8px}
+.layer>span{font-size:13px;font-weight:600;color:var(--c);border-bottom:3px solid var(--c);padding-bottom:6px;margin-bottom:2px}
+.layer:not(:last-child)::after{content:"";position:absolute;right:-17px;top:50%;width:12px;height:12px;border-top:3px solid var(--line);border-right:3px solid var(--line);transform:rotate(45deg)}
+@media(max-width:620px){.layer:nth-child(2)::after{display:none}}
+.node{display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer;text-align:left;font-weight:600;font-size:15px;transition:transform .15s,border-color .15s}
+.node:hover{transform:translateY(-2px);border-color:var(--c)}
+.node[aria-pressed=true]{border-color:var(--c);background:var(--c);color:#fff}
+.node .ring{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--c);color:#fff}
+.node[aria-pressed=true] .ring{background:#fff;color:var(--c)}
+.node small{display:block;font-weight:400;font-size:13px;opacity:.8}
+.base{margin-top:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:12px;border-top:2px dashed var(--line)}
+.base span{font-size:13px;color:var(--mute);font-weight:600}
+.base .node{min-height:44px;flex:1 1 180px}
+.waves{display:block;width:100%;height:40px;margin-top:-1px;background:var(--bg)}
+
+/* detail */
+#detail{background:var(--bg)}
+.dhead{display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:22px}
+.dhead p{margin:6px 0 0;color:var(--mute);max-width:70ch}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--c);color:#fff;margin-bottom:10px}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px}
+@media(max-width:860px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--soft);border-radius:16px;padding:20px}
+.box+.box{margin-top:16px}
+.box h3{margin-bottom:12px}
+.why{font-size:17px;margin:0}
+.todo{list-style:none;margin:0;padding:0;counter-reset:t}
+.todo li{border-top:1px solid var(--line)}
+.todo label{display:flex;gap:12px;align-items:flex-start;padding:11px 4px;cursor:pointer;min-height:44px}
+.todo input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--c)}
+.todo label.done span{color:var(--mute);text-decoration:line-through}
+.todo em{display:block;font-style:normal;font-size:14px;color:var(--mute)}
+.mini{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:14px;color:var(--mute)}
+.mini .bar{flex:1;margin:0;background:var(--line);max-width:none}
+.mini .bar i{background:var(--c)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:14px}
+.chip:hover{border-color:var(--c)}
+.chip.ok{border-color:var(--l1);color:var(--l1)}
+.links{list-style:none;margin:0;padding:0}
+.links li{border-top:1px solid var(--line)}
+.links a{display:flex;justify-content:space-between;gap:10px;padding:11px 2px;text-decoration:none;font-weight:500}
+.links a:hover{color:var(--c)}
+.links a::after{content:"↗";color:var(--mute)}
+.links small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.proj{background:var(--c);color:#fff}
+.proj p{margin:0}
+.cert{font-size:15px;margin:0}
+.hint{font-size:13px;color:var(--mute);margin:10px 0 0}
+
+/* trilha */
+#trilha{background:var(--soft)}
+.steps{display:grid;gap:10px;margin-top:22px}
+.step{display:grid;grid-template-columns:110px minmax(0,1fr) 150px;gap:16px;align-items:center;background:var(--card);border-radius:14px;padding:14px 18px;border-left:6px solid var(--c)}
+@media(max-width:700px){.step{grid-template-columns:minmax(0,1fr)}}
+.step b{font:700 18px Outfit,sans-serif}
+.step p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.step .chips{margin-top:8px}
+.step .pct{font:700 22px Outfit,sans-serif;color:var(--c)}
+.step .bar{background:var(--line);margin-top:6px}
+.step .bar i{background:var(--c)}
+
+/* buscar */
+#buscar .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:22px}
+@media(max-width:860px){#buscar .cols{grid-template-columns:minmax(0,1fr)}}
+#buscar .box h3{font-size:18px}
+#buscar ul{margin:0;padding-left:18px}
+#buscar li{margin:6px 0}
+.search{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.search input{flex:1 1 260px;min-height:48px;padding:10px 14px;font-size:16px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.res{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.foot{background:var(--sea);color:#dce9f8;font-size:14px}
+.foot button{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;cursor:pointer}
+.foot .row{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+dialog{border:0;border-radius:16px;padding:22px;background:var(--card);color:var(--ink);max-width:380px}
+dialog::backdrop{background:rgba(0,10,30,.5)}
+dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+dialog button{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+dialog button.go{background:var(--acc);border-color:var(--acc);color:#fff}
+</style>
+</head>
+<body>
+
+<header id="top" class="band">
+ <div class="wrap">
+  <nav class="nav scroll" aria-label="Seções">
+   <a href="#mapa">Mapa da stack</a><a href="#trilha">Trilha de 12 semanas</a><a href="#buscar">Como pesquisar por fora</a>
+  </nav>
+  <div class="hero" id="mapa">
+   <div>
+    <h1>Roadmap de estudos da stack</h1>
+    <p class="lead">Seu mapa de navegação pelas tecnologias que usamos: de onde vêm os dados, como eles se movem, onde viram aplicativos e onde viram análise. Clique em qualquer tecnologia para ver o que estudar, em que ordem, e onde pesquisar.</p>
+    <div class="kpis">
+     <div><b id="kStacks">13</b><span>tecnologias</span></div>
+     <div><b id="kDone">0</b><span>tópicos concluídos</span></div>
+     <div><b id="kPct">0%</b><span>do roadmap</span></div>
+    </div>
+    <div class="bar" aria-hidden="true"><i id="gBar"></i></div>
+   </div>
+   <div class="map">
+    <h3>Como a stack se conecta: os dados fluem da esquerda para a direita</h3>
+    <div class="layers" id="layers"></div>
+    <div class="base" id="ia"><span>IA e canais de conversa:</span></div>
+    <div class="base" id="base"><span>Base para tudo:</span></div>
+   </div>
+  </div>
+ </div>
+</header>
+<svg class="waves" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1200v14c-100 18-200 18-300 0s-200-18-300 0-200 18-300 0S100-4 0 14z" fill="var(--sea)"/></svg>
+
+<section id="detail" class="band" aria-live="polite">
+ <div class="wrap" id="dwrap"></div>
+</section>
+
+<section id="trilha" class="band">
+ <div class="wrap">
+  <h2>Doze semanas, do SQL ao projeto final</h2>
+  <p style="color:var(--mute);max-width:70ch;margin:0">Ordem sugerida: primeiro entender os dados, depois construir em cima deles. Ajuste o ritmo com seu mentor; o percentual de cada etapa vem dos checklists acima.</p>
+  <div class="steps" id="steps"></div>
+ </div>
+</section>
+
+<section id="buscar" class="band">
+ <div class="wrap">
+  <h2>Pesquise em inglês, comece pela documentação oficial</h2>
+  <p style="color:var(--mute);max-width:70ch;margin:0">A maior parte do conteúdo bom está em inglês. Use os termos de cada tecnologia (os chips copiáveis no painel) e combine com a mensagem de erro exata quando travar.</p>
+  <div class="search">
+   <input id="q" type="search" placeholder="Filtrar tópicos: ex. delegação, DAX, JOIN, gatilho" aria-label="Filtrar tópicos do roadmap">
+  </div>
+  <div class="res" id="res"></div>
+  <div class="cols">
+   <div class="box"><h3>Ordem de busca</h3><ul>
+    <li><b>Documentação oficial</b> (Microsoft Learn, react.dev, nodejs.org, docs da Databricks).</li>
+    <li><b>Fóruns</b>: Power Platform Community, Microsoft Fabric Community (Power BI), Stack Overflow.</li>
+    <li><b>Vídeo</b> para ver o passo a passo depois de ler o conceito.</li>
+    <li><b>IA</b> para explicar um erro ou um trecho de código, sempre conferindo na documentação.</li>
+   </ul></div>
+   <div class="box"><h3>Como montar a pesquisa</h3><ul>
+    <li>Tecnologia + verbo + objeto: <code>power automate send email with attachment</code>.</li>
+    <li>Cole o erro entre aspas: <code>"delegation warning" sharepoint filter</code>.</li>
+    <li>Filtre por data recente: Power Platform muda rápido, tutoriais antigos mostram telas que não existem mais.</li>
+    <li>Prefira <code>site:learn.microsoft.com</code> para conceitos.</li>
+   </ul></div>
+   <div class="box"><h3>Antes de perguntar ao time</h3><ul>
+    <li>Tente por 30 minutos e anote o que testou.</li>
+    <li>Leve: o que queria, o que fez, o erro exato e um print.</li>
+    <li>Nunca coloque senha, token ou dado de cliente em fórum público ou ferramenta de IA externa.</li>
+    <li>Registre a solução num lugar compartilhado: o próximo estagiário agradece.</li>
+   </ul></div>
+  </div>
+ </div>
+</section>
+
+<footer class="band foot">
+ <div class="wrap row">
+  <span>O progresso fica salvo apenas neste navegador. Cada estagiário acompanha o seu.</span>
+  <button id="reset" type="button">Zerar meu progresso</button>
+ </div>
+</footer>
+
+<dialog id="dlg">
+ <p style="margin:0">Apagar todos os tópicos marcados neste navegador?</p>
+ <div class="row"><button id="no" type="button">Cancelar</button><button id="yes" class="go" type="button">Apagar</button></div>
+</dialog>
+
+<script>
+{
+const L=[
+ {id:'fontes',name:'Fontes de dados',c:'var(--l1)'},
+ {id:'integ',name:'Integração e back-end',c:'var(--l2)'},
+ {id:'apps',name:'Aplicações',c:'var(--l3)'},
+ {id:'viz',name:'Visualização',c:'var(--l4)'},
+ {id:'ia',name:'IA e canais de conversa',c:'var(--l5)'},
+ {id:'base',name:'Base',c:'var(--l0)'}
+];
+const S=[
+ {id:'sql-server',ab:'SQL',name:'SQL Server',sub:'Banco relacional',layer:'fontes',
+  why:'Onde mora boa parte dos dados estruturados. Quase tudo que você construir (app, fluxo, relatório, API) vai ler ou gravar aqui. SQL é a habilidade com mais retorno de toda a trilha.',
+  link:['power-bi','power-apps','node'],
+  topics:[['SELECT, WHERE, ORDER BY, TOP','Ler dados e filtrar'],['JOINs (INNER, LEFT) e chaves','Juntar tabelas sem duplicar linhas'],['GROUP BY, HAVING e agregações','SUM, COUNT, AVG por categoria'],['Subqueries e CTEs (WITH)','Quebrar consultas grandes em partes'],['Window functions','ROW_NUMBER, LAG, SUM OVER: ranking e acumulados'],['Views e stored procedures','Como a lógica fica guardada no banco'],['INSERT, UPDATE, DELETE com segurança','Sempre testar com SELECT e usar transação'],['Índices e plano de execução (noções)','Por que uma consulta fica lenta']],
+  kw:['T-SQL tutorial','SQL Server window functions','CTE SQL Server','SQL JOIN types explained','SSMS execution plan'],
+  links:[['Documentação do T-SQL','https://learn.microsoft.com/pt-br/sql/t-sql/language-reference','Referência oficial da Microsoft'],['Banco de exemplo AdventureWorks','https://learn.microsoft.com/pt-br/sql/samples/adventureworks-install-configure','Para praticar sem tocar em produção'],['SQL Server Management Studio','https://learn.microsoft.com/pt-br/ssms/','Ferramenta principal para escrever consultas']],
+  cert:'Azure Data Fundamentals (DP-900) cobre os conceitos de dados relacionais.',
+  proj:'No AdventureWorks, responda 5 perguntas de negócio (top 10 clientes, vendas por mês, produto mais vendido por região, crescimento mês a mês, clientes sem compra no ano) e salve as consultas comentadas.'},
+ {id:'sharepoint',ab:'SP',name:'SharePoint',sub:'Listas e documentos',layer:'fontes',
+  why:'Onde ficam documentos e listas das áreas. Listas do SharePoint são uma fonte de dados muito comum para Power Apps e Power Automate, porque não exigem banco de dados.',
+  link:['power-apps','power-automate'],
+  topics:[['Sites, bibliotecas e listas','Diferença entre cada um'],['Colunas e tipos','Texto, escolha, pesquisa (lookup), pessoa, data'],['Exibições, filtros e formatação','Views para cada público'],['Permissões e herança','Quem vê o quê, e por que não quebrar herança à toa'],['Limite de 5.000 itens por exibição','Indexar colunas e filtrar antes'],['SharePoint como fonte do Power Apps','Delegação e colunas complexas'],['Integração com Teams','Arquivos do canal são do SharePoint']],
+  kw:['SharePoint list view threshold','SharePoint column types','SharePoint permissions inheritance','JSON column formatting SharePoint'],
+  links:[['Documentação do SharePoint','https://learn.microsoft.com/pt-br/sharepoint/','Visão geral e administração'],['Formatação de colunas com JSON','https://learn.microsoft.com/pt-br/sharepoint/dev/declarative-customization/column-formatting','Deixa listas legíveis sem código']],
+  cert:'Sem certificação específica; o conteúdo aparece dentro de PL-900.',
+  proj:'Crie uma lista de "Solicitações" com título, solicitante (pessoa), status (escolha), data e área (lookup). Monte duas exibições: "Minhas abertas" e "Todas por status".'},
+ {id:'databricks',ab:'DB',name:'Databricks',sub:'Lakehouse (consumo)',layer:'fontes',
+  why:'Plataforma de dados em larga escala. Aqui o foco é consumir: encontrar a tabela certa no catálogo, consultar via SQL e conectar no Power BI, sem precisar construir pipelines.',
+  link:['power-bi','sql-server'],
+  topics:[['O que é lakehouse e Delta Lake','Arquivos + tabelas com transações'],['Unity Catalog: catálogo.schema.tabela','Como achar e entender um dado'],['SQL Warehouse e editor SQL','Rodar consultas sem notebook'],['Ler um notebook','Células SQL e Python, sem medo'],['Conectar Power BI ao Databricks','Conector nativo, Import vs DirectQuery'],['Acessos e tokens','Pedir ao time; nunca compartilhar token']],
+  kw:['Databricks SQL warehouse','Unity Catalog three-level namespace','Power BI Databricks connector','Delta Lake basics'],
+  links:[['Documentação da Databricks','https://docs.databricks.com/','Referência oficial'],['Databricks Academy','https://www.databricks.com/learn/training/home','Cursos gratuitos de introdução'],['Conectar Power BI ao Databricks','https://learn.microsoft.com/pt-br/azure/databricks/partners/bi/power-bi','Passo a passo do conector']],
+  cert:'Databricks Certified Data Analyst Associate, depois de dominar SQL.',
+  proj:'Com o acesso liberado, encontre uma tabela no catálogo, documente suas colunas, faça 3 consultas no editor SQL e leve uma delas para um relatório no Power BI.'},
+ {id:'power-automate',ab:'PA',name:'Power Automate',sub:'Fluxos e integrações',layer:'integ',
+  why:'Automatiza o que hoje é manual: aprovações, e-mails, mover arquivos, copiar dados entre sistemas. É a "cola" entre SharePoint, Teams, Outlook, SQL e Power Apps.',
+  link:['power-apps','sharepoint','sql-server'],
+  topics:[['Gatilhos: automático, instantâneo, agendado','O que dispara o fluxo'],['Ações e conectores','Padrão, premium e personalizados'],['Conteúdo dinâmico e expressões','utcNow, formatDateTime, concat, if'],['Variáveis, condições, Switch','Lógica básica'],['Apply to each e filtros','Percorrer listas sem estourar limites'],['Aprovações','Fluxo de aprovação com Teams e e-mail'],['Tratamento de erros','Escopos Try/Catch e "Configurar execução após"'],['Soluções e ambientes','Dev, teste e produção; nunca editar em produção'],['Fluxos de nuvem vs Desktop (RPA)','Quando cada um faz sentido']],
+  kw:['Power Automate expressions','Power Automate try catch scope','configure run after','Power Automate apply to each performance','Power Automate approval Teams'],
+  links:[['Documentação do Power Automate','https://learn.microsoft.com/pt-br/power-automate/','Referência oficial'],['Trilhas no Microsoft Learn','https://learn.microsoft.com/pt-br/training/powerplatform/power-automate','Módulos gratuitos com exercícios'],['Referência de funções de expressão','https://learn.microsoft.com/pt-br/azure/logic-apps/workflow-definition-language-functions-reference','As mesmas funções do Logic Apps'],['Power Platform Community','https://community.powerplatform.com/','Fórum para dúvidas']],
+  cert:'Power Platform Fundamentals (PL-900) como primeira; Functional Consultant (PL-200) depois.',
+  proj:'Quando um item for criado na lista "Solicitações", enviar aprovação ao gestor, atualizar o status conforme a resposta e avisar o solicitante no Teams. Inclua um escopo de erro que notifica você.'},
+ {id:'node',ab:'JS',name:'Node.js',sub:'APIs e scripts',layer:'integ',
+  why:'JavaScript no servidor. Usado para APIs que entregam dados ao React ou a dashboards, e para scripts de integração que vão além do que o Power Automate faz bem.',
+  link:['react','sql-server','html-dash'],
+  topics:[['Runtime, npm e package.json','Instalar e rodar um projeto'],['Módulos (import/export)','Organizar o código'],['async/await e Promises','Base de toda chamada a banco ou API'],['Express: rotas e middlewares','Montar uma API REST'],['Conectar ao SQL Server (pacote mssql)','Consultas parametrizadas, nunca concatenar texto'],['Variáveis de ambiente (.env)','Senhas fora do código e fora do Git'],['Tratamento de erros e logs','Saber o que quebrou'],['Autenticação (noções)','Tokens e Microsoft Entra ID']],
+  kw:['Node.js Express REST API','node mssql parameterized query','async await JavaScript','dotenv environment variables'],
+  links:[['Aprender Node.js','https://nodejs.org/en/learn','Guia oficial'],['Express','https://expressjs.com/','Framework de API mais usado'],['Pacote mssql','https://www.npmjs.com/package/mssql','Driver para SQL Server']],
+  cert:'Sem certificação central; o portfólio no Git conta mais.',
+  proj:'API com duas rotas: GET /solicitacoes (lista do SQL com filtro por status) e POST /solicitacoes (insere com validação). Credenciais no .env, que fica no .gitignore.'},
+ {id:'power-apps',ab:'Ap',name:'Power Apps',sub:'Apps low-code',layer:'apps',
+  why:'Cria aplicativos de negócio rápido, sobre SharePoint, SQL ou Dataverse. É o caminho mais curto entre um processo em planilha e um app que o time usa no celular.',
+  link:['sharepoint','power-automate','sql-server'],
+  topics:[['Canvas vs model-driven','Quando usar cada tipo'],['Power Fx: a linguagem das fórmulas','Parecido com Excel, mas com estado'],['Telas, controles e navegação','Navigate, layouts responsivos'],['Galerias e formulários','Listar, editar e criar registros'],['Fontes de dados','SharePoint, SQL Server, Dataverse'],['Delegação','O aviso amarelo e por que ele importa'],['Variáveis e coleções','Set, UpdateContext, ClearCollect'],['Patch e validação','Gravar dados com controle'],['Componentes reutilizáveis','Cabeçalho, menu, botões padrão'],['Chamar Power Automate pelo app','Lógica pesada fora do app'],['Soluções e ambientes (ALM)','Publicar sem quebrar o que está em uso']],
+  kw:['Power Apps delegation SharePoint','Power Fx Patch function','Power Apps gallery filter search','Power Apps responsive layout containers','Power Apps components'],
+  links:[['Documentação do Power Apps','https://learn.microsoft.com/pt-br/power-apps/','Referência oficial'],['Visão geral do Power Fx','https://learn.microsoft.com/pt-br/power-platform/power-fx/overview','Linguagem de fórmulas'],['Trilhas no Microsoft Learn','https://learn.microsoft.com/pt-br/training/powerplatform/power-apps','Módulos gratuitos com exercícios'],['Power Platform Community','https://community.powerplatform.com/','Fórum para dúvidas']],
+  cert:'Power Platform Fundamentals (PL-900); depois Functional Consultant (PL-200) ou App Maker (PL-100, se ainda estiver ativa).',
+  proj:'App canvas sobre a lista "Solicitações": tela de lista com busca e filtro por status, tela de detalhe e formulário de nova solicitação que dispara o fluxo de aprovação.'},
+ {id:'react',ab:'Re',name:'React',sub:'Front-end web',layer:'apps',
+  why:'Biblioteca para interfaces web quando o low-code não basta: telas mais ricas, controle total do visual, integração com APIs próprias em Node.',
+  link:['node','html-dash'],
+  topics:[['JavaScript moderno','let/const, arrow functions, destructuring, map/filter'],['Componentes e JSX','Pensar a tela em peças'],['Props e state','Dados que entram e dados que mudam'],['Hooks: useState e useEffect','Estado e efeitos colaterais'],['Listas, chaves e formulários','Renderizar dados e capturar entrada'],['Consumir API com fetch','Loading, erro e dados'],['Roteamento','Várias páginas num app'],['Projeto com Vite','Criar, rodar e gerar build']],
+  kw:['React useEffect fetch data','React controlled form','React key prop list','Vite React setup'],
+  links:[['Aprender React','https://react.dev/learn','Tutorial oficial, o melhor ponto de partida'],['Vite','https://vite.dev/guide/','Criar e rodar projetos'],['MDN JavaScript','https://developer.mozilla.org/pt-BR/docs/Web/JavaScript','Referência de JavaScript']],
+  cert:'Sem certificação central; publique o projeto no Git.',
+  proj:'Tela React que consome a API Node de solicitações: tabela com filtro por status, formulário de criação e mensagens de carregando e erro.'},
+ {id:'power-bi',ab:'BI',name:'Power BI',sub:'Relatórios e análise',layer:'viz',
+  why:'Onde os dados viram decisão. Conecta SQL Server, SharePoint, Databricks e planilhas, modela tudo num só lugar e publica relatórios com atualização automática.',
+  link:['sql-server','databricks','sharepoint'],
+  topics:[['Power BI Desktop e Service','Onde se cria e onde se publica'],['Power Query (M)','Limpar e transformar dados antes de modelar'],['Modelo estrela','Tabelas fato e dimensão'],['Relacionamentos e cardinalidade','Direção de filtro, 1:N'],['DAX: medidas vs colunas calculadas','Prefira medidas'],['CALCULATE e contexto de filtro','O conceito central do DAX'],['Inteligência de tempo','Tabela calendário, YTD, mês anterior'],['Visuais e storytelling','Menos gráficos, mais clareza'],['Workspaces, gateway e atualização','Dados on-premises precisam de gateway'],['Segurança em nível de linha (RLS)','Cada um vê só o seu']],
+  kw:['Power BI star schema','DAX CALCULATE filter context','Power Query M tutorial','Power BI date table','Power BI row level security'],
+  links:[['Documentação do Power BI','https://learn.microsoft.com/pt-br/power-bi/','Referência oficial'],['DAX Guide','https://dax.guide/','Todas as funções DAX com exemplos'],['SQLBI','https://www.sqlbi.com/','Artigos de referência sobre DAX e modelagem'],['Trilhas no Microsoft Learn','https://learn.microsoft.com/pt-br/training/powerplatform/power-bi','Módulos gratuitos']],
+  cert:'Power BI Data Analyst (PL-300): a certificação mais valorizada desta trilha.',
+  proj:'Relatório sobre o AdventureWorks: modelo estrela com tabela calendário, medidas de vendas, margem e crescimento mês a mês, uma página executiva e uma de detalhe com filtros.'},
+ {id:'html-dash',ab:'<>',name:'Dashboards HTML',sub:'Painéis web interativos',layer:'viz',
+  why:'Painéis leves em HTML, CSS e JavaScript, para quando um relatório Power BI é pesado demais ou precisa de um visual sob medida, como esta própria página.',
+  link:['node','react'],
+  topics:[['HTML semântico','header, main, section, table'],['CSS: Flexbox e Grid','Layouts que se adaptam ao celular'],['JavaScript no DOM','Selecionar, criar e atualizar elementos'],['Gráficos com Chart.js','Barras, linhas, rosca'],['Consumir JSON de uma API','fetch e renderização'],['Responsividade e acessibilidade','Contraste, teclado, telas pequenas'],['Publicação','Onde hospedar: alinhar com o time']],
+  kw:['CSS grid layout tutorial','Chart.js getting started','fetch JSON render table JavaScript','responsive dashboard CSS'],
+  links:[['MDN Web Docs','https://developer.mozilla.org/pt-BR/','Referência de HTML, CSS e JS'],['Chart.js','https://www.chartjs.org/docs/latest/','Biblioteca de gráficos'],['CSS Grid (MDN)','https://developer.mozilla.org/pt-BR/docs/Web/CSS/CSS_grid_layout','Guia de layout']],
+  cert:'Sem certificação; vale o portfólio.',
+  proj:'Painel de uma página com 3 números-chave e 2 gráficos alimentados pela API Node, funcionando bem no celular.'},
+ {id:'oceania',ab:'Oc',name:'Oceania',sub:'IA da empresa',layer:'ia',
+  why:'A plataforma interna de IA, com vários modelos. Serve para estudar, explicar código e erros, resumir documentos e acelerar tarefas, dentro das regras de uso de dados da empresa.',
+  link:['ligo-bot','node','power-automate'],
+  topics:[['O que é um LLM e o que ele não é','Prevê texto; não consulta a verdade'],['Escrever bons prompts','Contexto, objetivo, formato da resposta e exemplos'],['Escolher o modelo para a tarefa','Rápido para o simples, mais capaz para raciocínio e código'],['Política de dados','O que pode e o que não pode ser colado: confirmar com o mentor'],['Conferir respostas','Checar na documentação, testar o código, desconfiar de números'],['IA para estudar','Peça para explicar um DAX, um JOIN ou um erro passo a passo'],['Integrações e automações','Se há API ou conector disponível: alinhar com o time']],
+  kw:['prompt engineering best practices','LLM hallucination how to verify','how to explain code with AI','AI responsible use guidelines'],
+  links:[['Azure AI Fundamentals (AI-900)','https://learn.microsoft.com/pt-br/credentials/certifications/azure-ai-fundamentals/','Conceitos de IA e IA generativa'],['Guia de engenharia de prompt','https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview','Técnicas que valem para qualquer modelo']],
+  cert:'Azure AI Fundamentals (AI-900) para a base conceitual.',
+  proj:'Use o Oceania para explicar três consultas SQL e duas medidas DAX dos seus mini-projetos. Compare as respostas de dois modelos e anote onde cada um errou ou acertou.'},
+ {id:'ligo-bot',ab:'Lb',name:'Ligo bot',sub:'Bot de conversa',layer:'ia',
+  why:'Bot de atendimento e conversa. Para estudar, entenda como um bot é desenhado: o que o usuário quer, como a conversa flui, quando passar para um humano e como o bot busca dados em outros sistemas.',
+  link:['twilio','oceania','power-automate'],
+  topics:[['Como o bot é usado hoje','Quem conversa com ele, em qual canal, para quê'],['Intenções e entidades','O que o usuário quer e os dados que ele informa'],['Desenho de fluxos de conversa','Caminho feliz, perguntas de esclarecimento, saídas'],['Transferência para humano','Quando e como o bot passa a conversa adiante'],['Integração com APIs e fluxos','Buscar e gravar dados em outros sistemas'],['Métricas','Taxa de resolução, abandono, perguntas sem resposta']],
+  kw:['chatbot conversation design','chatbot intents and entities','chatbot human handoff best practices','conversational AI metrics'],
+  links:[],
+  cert:'Sem certificação; o conhecimento é da ferramenta e do processo.',
+  proj:'Mapeie em um diagrama um fluxo real do bot: entrada, perguntas, integrações e saídas. Proponha uma melhoria e apresente ao mentor.'},
+ {id:'twilio',ab:'Tw',name:'Twilio',sub:'SMS, WhatsApp e voz',layer:'ia',
+  why:'Plataforma de APIs de comunicação: envia e recebe SMS, WhatsApp e chamadas de voz. É o canal por onde bots e sistemas falam com as pessoas.',
+  link:['ligo-bot','node','power-automate'],
+  topics:[['Console, números e remetentes','Onde ficam configurações e logs'],['Enviar mensagem pela API','SMS e WhatsApp com Node ou HTTP'],['Webhooks','Receber mensagens e status de entrega'],['Regras do WhatsApp','Templates aprovados e janela de 24 horas'],['Studio e Functions','Fluxos visuais e código sem servidor'],['Segurança','Account SID e Auth Token fora do código; validar assinatura do webhook'],['Logs e custos','Investigar falhas e entender a cobrança']],
+  kw:['Twilio send WhatsApp message Node.js','Twilio webhook signature validation','Twilio Studio flow','WhatsApp 24 hour session window template'],
+  links:[['Documentação da Twilio','https://www.twilio.com/docs','Referência oficial'],['WhatsApp na Twilio','https://www.twilio.com/docs/whatsapp','Templates, sandbox e envio'],['Twilio Studio','https://www.twilio.com/docs/studio','Fluxos visuais de conversa']],
+  cert:'Sem certificação central.',
+  proj:'No sandbox de WhatsApp, envie uma mensagem a partir da API Node e receba a resposta num webhook que grava no SQL. Credenciais no .env.'},
+ {id:'git',ab:'Gi',name:'Git e versionamento',sub:'Base para código',layer:'base',
+  why:'Todo código (Node, React, HTML, scripts SQL) é versionado. Saber commitar, criar branch e abrir pull request é pré-requisito para trabalhar em time.',
+  link:['node','react','html-dash'],
+  topics:[['clone, add, commit, push, pull','O ciclo do dia a dia'],['Branches e merge','Trabalhar sem atrapalhar ninguém'],['Pull requests e revisão','Como o código entra no principal'],['.gitignore e segredos','O que nunca vai para o repositório'],['Resolver conflitos','Sem pânico']],
+  kw:['git branching tutorial','git merge conflict resolve','pull request best practices','gitignore node'],
+  links:[['Livro Pro Git (pt-BR)','https://git-scm.com/book/pt-br/v2','Gratuito e completo'],['Learn Git Branching','https://learngitbranching.js.org/?locale=pt_BR','Exercícios visuais interativos']],
+  cert:'Sem certificação.',
+  proj:'Crie um repositório para os projetos da trilha, um branch por mini-projeto e abra um pull request para revisão do mentor.'}
+];
+const T=[
+ {w:'Semana 1',t:'Chegada e base',d:'Acessos, ferramentas, Git e SharePoint. Conhecer as áreas e onde os dados vivem.',s:['git','sharepoint'],c:'var(--l0)'},
+ {w:'Semanas 2–3',t:'SQL',d:'A fundação de tudo. Pratique todo dia no AdventureWorks.',s:['sql-server'],c:'var(--l1)'},
+ {w:'Semanas 4–5',t:'Power Apps',d:'Primeiro app sobre a lista de solicitações.',s:['power-apps'],c:'var(--l3)'},
+ {w:'Semana 6',t:'Power Automate',d:'Fluxo de aprovação ligado ao app.',s:['power-automate'],c:'var(--l2)'},
+ {w:'Semanas 7–8',t:'Power BI',d:'Modelagem, DAX e o primeiro relatório publicado.',s:['power-bi'],c:'var(--l4)'},
+ {w:'Semana 9',t:'Databricks',d:'Consumir dados do lakehouse e levar ao Power BI.',s:['databricks'],c:'var(--l1)'},
+ {w:'Semana 10',t:'Web: Node, React e HTML',d:'API, tela e painel sobre os mesmos dados.',s:['node','react','html-dash'],c:'var(--l3)'},
+ {w:'Semana 11',t:'IA e canais',d:'Usar bem o Oceania, entender o Ligo bot e enviar a primeira mensagem pela Twilio.',s:['oceania','ligo-bot','twilio'],c:'var(--l5)'},
+ {w:'Semana 12',t:'Projeto final',d:'Apresente ao time a solução completa: lista ou tabela, app, fluxo e relatório. Explique as escolhas.',s:[],c:'var(--acc)'}
+];
+const K='ocp-roadmap-v1';
+let st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const by=Object.fromEntries(S.map(s=>[s.id,s]));
+const col=id=>L.find(l=>l.id===by[id].layer).c;
+const done=s=>s.topics.filter((_,i)=>st[s.id+':'+i]).length;
+const $=i=>document.getElementById(i);
+let cur=null;
+
+function nodeHtml(s){return `<button class="node" type="button" data-s="${s.id}" style="--c:${col(s.id)}" aria-pressed="false"><span class="ring">${s.ab.replace('<','&lt;').replace('>','&gt;')}</span><span>${s.name}<small>${s.sub}</small></span></button>`}
+$('layers').innerHTML=L.filter(l=>!['base','ia'].includes(l.id)).map(l=>`<div class="layer" style="--c:${l.c}"><span>${l.name}</span>${S.filter(s=>s.layer===l.id).map(nodeHtml).join('')}</div>`).join('');
+['ia','base'].forEach(x=>$(x).insertAdjacentHTML('beforeend',S.filter(s=>s.layer===x).map(nodeHtml).join('')));
+
+function totals(){
+ const all=S.reduce((a,s)=>a+s.topics.length,0),d=S.reduce((a,s)=>a+done(s),0),p=Math.round(d/all*100);
+ $('kStacks').textContent=S.length;$('kDone').textContent=d+' / '+all;$('kPct').textContent=p+'%';$('gBar').style.width=p+'%';
+ $('steps').innerHTML=T.map(t=>{
+  const tp=t.s.reduce((a,i)=>a+by[i].topics.length,0),td=t.s.reduce((a,i)=>a+done(by[i]),0),pp=tp?Math.round(td/tp*100):Math.round(d/all*100);
+  return `<div class="step" style="--c:${t.c}"><b>${t.w}</b><div><b>${t.t}</b><p>${t.d}</p>${t.s.length?`<div class="chips">${t.s.map(i=>`<button class="chip" type="button" data-go="${i}">${by[i].name}</button>`).join('')}</div>`:''}</div><div><span class="pct">${pp}%</span><div class="bar"><i style="width:${pp}%"></i></div><p>${tp?td+' de '+tp+' tópicos':'acompanha o total'}</p></div></div>`}).join('');
+}
+
+function show(id,scroll){
+ const s=by[id]||by['sql-server'];cur=s.id;
+ document.querySelectorAll('.node').forEach(n=>n.setAttribute('aria-pressed',n.dataset.s===s.id));
+ const c=col(s.id),d=done(s),p=Math.round(d/s.topics.length*100),lay=L.find(l=>l.id===s.layer).name;
+ $('dwrap').style.setProperty('--c',c);
+ $('dwrap').innerHTML=`
+ <div class="dhead"><div><span class="tag">${lay}</span><h2>${s.name}</h2><p>${s.why}</p></div></div>
+ <div class="dgrid">
+  <div class="box"><h3>O que estudar, nesta ordem</h3>
+   <div class="mini"><span>${d} de ${s.topics.length}</span><div class="bar"><i style="width:${p}%"></i></div><span>${p}%</span></div>
+   <ul class="todo">${s.topics.map((t,i)=>{const k=s.id+':'+i,on=!!st[k];return `<li><label class="${on?'done':''}"><input type="checkbox" id="t-${s.id}-${i}" data-k="${k}" ${on?'checked':''}><span>${t[0]}<em>${t[1]}</em></span></label></li>`}).join('')}</ul>
+  </div>
+  <div>
+   <div class="box proj"><h3>Mini-projeto</h3><p>${s.proj}</p></div>
+   <div class="box"><h3>Termos para pesquisar</h3><div class="chips">${s.kw.map(k=>`<button class="chip" type="button" data-copy="${k}">${k}</button>`).join('')}</div><p class="hint">Toque para copiar e colar no buscador.</p></div>
+   <div class="box"><h3>Links oficiais</h3>${s.links.length?`<ul class="links">${s.links.map(l=>`<li><a href="${l[1]}" target="_blank" rel="noopener"><span>${l[0]}<small>${l[2]}</small></span></a></li>`).join('')}</ul>`:'<p class="cert">Material interno: peça ao seu mentor o acesso e a documentação da ferramenta.</p>'}</div>
+   <div class="box"><h3>Certificação</h3><p class="cert">${s.cert}</p></div>
+   <div class="box"><h3>Conecta com</h3><div class="chips">${s.link.map(i=>`<button class="chip" type="button" data-go="${i}" style="--c:${col(i)}">${by[i].name}</button>`).join('')}</div></div>
+  </div>
+ </div>`;
+ if(location.hash!=='#'+s.id)history.replaceState(null,'','#'+s.id);
+ if(scroll)$('detail').scrollIntoView({block:'start'});
+}
+
+document.addEventListener('click',e=>{
+ const n=e.target.closest('[data-s],[data-go]');
+ if(n){show(n.dataset.s||n.dataset.go,true);return}
+ const cp=e.target.closest('[data-copy]');
+ if(cp){const t=cp.dataset.copy;navigator.clipboard?.writeText(t).then(()=>{cp.classList.add('ok');cp.textContent='Copiado: '+t;setTimeout(()=>{cp.classList.remove('ok');cp.textContent=t},1600)}).catch(()=>{})}
+});
+document.addEventListener('change',e=>{
+ const k=e.target.dataset?.k;if(!k)return;
+ if(e.target.checked)st[k]=1;else delete st[k];save();
+ const y=scrollY;show(cur,false);totals();scrollTo(0,y);
+ const el=document.getElementById(e.target.id);el&&el.focus();
+});
+
+function filter(){
+ const q=$('q').value.trim().toLowerCase();
+ try{localStorage.setItem(K+'-q',$('q').value)}catch(e){}
+ if(q.length<2){$('res').innerHTML='';return}
+ const hits=[];S.forEach(s=>{s.topics.forEach(t=>{if((t[0]+' '+t[1]).toLowerCase().includes(q))hits.push([s,t[0]])});s.kw.forEach(k=>{if(k.toLowerCase().includes(q))hits.push([s,k])})});
+ const esc=x=>x.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+ $('res').innerHTML=hits.length?hits.slice(0,24).map(h=>`<button class="chip" type="button" data-go="${h[0].id}" style="--c:${col(h[0].id)}"><b>${h[0].name}</b> ${esc(h[1])}</button>`).join(''):`<span style="color:var(--mute)">Nada encontrado para “${esc(q)}”. Tente outro termo.</span>`;
+}
+$('q').addEventListener('input',filter);
+try{$('q').value=localStorage.getItem(K+'-q')||''}catch(e){}
+filter();
+
+$('reset').addEventListener('click',()=>$('dlg').showModal());
+$('no').addEventListener('click',()=>$('dlg').close());
+$('yes').addEventListener('click',()=>{st={};save();$('dlg').close();show(cur,false);totals()});
+
+const fromHash=()=>{const h=location.hash.slice(1);if(by[h])show(h,false)};
+addEventListener('hashchange',fromHash);
+totals();
+show(by[location.hash.slice(1)]?location.hash.slice(1):'sql-server',false);
+}
+</script>
+</body>
+</html>
