@@ -6,7 +6,7 @@ descricao: "Todo código (Node, React, HTML, scripts SQL) é versionado. Saber c
 area: base
 periodo: "Semana 1"
 ordem: 1
-certificacao: "Sem certificação."
+certificacao: "GitHub Foundations (nível iniciante). Opcional para esta jornada."
 conectaCom: [nodejs, react, dashboards-html]
 termosPesquisa:
   - "git branching tutorial"

@@ -9,7 +9,19 @@ objetivos:
   - Escrever expressões com concat, if e coalesce
   - Converter uma data de UTC para o horário de Brasília e formatá-la
   - Evitar que um valor nulo quebre uma expressão
-videos: []
+videos:
+  - youtubeId: "qlIqL4P1Ah8"
+    titulo: "Power Automate: Convertendo Time Zone UTC"
+    canal: "SR. ROBÔ"
+    idioma: pt
+    duracaoSeg: 240
+    descricao: "Em quatro minutos, converte uma data em UTC para o horário de Brasília. É curto, de 2022 e com pouco alcance, mas mostra exatamente a conversão usada na aula."
+  - youtubeId: "dmD_nymb5nM"
+    titulo: "Como unir dois ou mais texto no Power Automate"
+    canal: "Anete Rodrigues"
+    idioma: pt
+    duracaoSeg: 240
+    descricao: "Usa a função concat para juntar textos, passo a passo. É de 2023 e também curto. Veja antes de montar a mensagem de confirmação."
 referencias:
   - titulo: Referência de funções em expressões
     url: https://learn.microsoft.com/pt-br/azure/logic-apps/expression-functions-reference

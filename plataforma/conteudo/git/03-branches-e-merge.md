@@ -65,7 +65,7 @@ exercicios:
       3. junte `corrige-readme` ao `main` e, em seguida, junte `nova-consulta`;
       4. apague os dois branches.
 
-      Está pronto quando o `git log --oneline --graph` mostrar os dois trabalhos no `main` e o `git branch` listar só o `main`. Anote qual dos merges foi fast-forward e explique por quê.
+      Está pronto quando o `git log --oneline --graph` mostrar os dois trabalhos no `main` e o `git branch` não listar mais nenhum dos dois branches. Anote qual dos merges foi fast-forward e explique por quê.
     solucao: |
       ```bash
       git switch -c nova-consulta

@@ -2,12 +2,14 @@ import { z } from 'zod';
 import { AREAS, IDIOMAS, NIVEIS, TIPOS_AULA, TIPOS_REFERENCIA } from './constantes.ts';
 
 /** Texto obrigatório, sem espaços sobrando nas pontas. */
-const texto = (minimo: number, maximo: number, campo: string) =>
-  z
-    .string({ error: `${campo} é obrigatório.` })
+const texto = (minimo: number, maximo: number, campo: string) => {
+  const falta = `Preencha ${campo.charAt(0).toLowerCase()}${campo.slice(1)}.`;
+  return z
+    .string({ error: falta })
     .trim()
-    .min(minimo, minimo <= 1 ? `${campo} é obrigatório.` : `${campo} precisa ter pelo menos ${minimo} caracteres.`)
+    .min(minimo, minimo <= 1 ? falta : `${campo} precisa ter pelo menos ${minimo} caracteres.`)
     .max(maximo, `${campo} pode ter no máximo ${maximo} caracteres.`);
+};
 
 export const esquemaSlug = z
   .string({ error: 'O endereço é obrigatório.' })

@@ -151,7 +151,7 @@ O `--global` vale para todos os projetos do seu usuário. Sem ele, a configuraç
 
 ## Criar a conta no GitHub
 
-Crie a conta em [github.com/signup](https://github.com/signup) e confirme o e-mail. Antes, **confirme com o mentor** se você deve usar uma conta pessoal ou uma criada pela empresa. Algumas organizações criam as contas dos funcionários, e a pessoal não teria acesso.
+Crie a conta em `github.com/signup` e confirme o e-mail. Antes, **confirme com o mentor** se você deve usar uma conta pessoal ou uma criada pela empresa. Algumas organizações criam as contas dos funcionários, e a pessoal não teria acesso.
 
 Ative a autenticação em dois fatores em **Settings > Password and authentication**. Com ela, uma senha descoberta não basta para entrar na sua conta.
 

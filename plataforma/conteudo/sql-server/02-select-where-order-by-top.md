@@ -9,7 +9,19 @@ objetivos:
   - Combinar filtros com AND, OR, IN, BETWEEN e LIKE sem mudar o sentido da pergunta
   - Filtrar valores nulos com IS NULL e IS NOT NULL
   - Usar TOP junto com ORDER BY para obter um resultado previsível
-videos: []
+videos:
+  - youtubeId: "bITEhYGrOPQ"
+    titulo: "Como usar ORDER BY em consultas SQL e IN, BETWEEN, LIKE e NOT | SQL para Análise de Dados EP. 2"
+    canal: "Programação Dinâmica"
+    idioma: pt
+    duracaoSeg: 810
+    descricao: "Mostra ORDER BY, IN, BETWEEN, LIKE e NOT em consultas curtas. É um curso de SQL para análise de dados, com outra base de exemplo; esses comandos têm o mesmo sentido no SQL Server."
+  - youtubeId: "ySgQNKMVhOU"
+    titulo: "COMO USAR TOP E ORDER BY NO SQL PARA EXTRAIR 10 MAIORES OU 10 MENORES VALORES DE UMA TABELA"
+    canal: "Ronan Vico"
+    idioma: pt
+    duracaoSeg: 653
+    descricao: "Usa TOP com ORDER BY para tirar os maiores e os menores valores de uma tabela. Complementa a parte final da aula."
 referencias:
   - titulo: SELECT (Transact-SQL)
     url: https://learn.microsoft.com/pt-br/sql/t-sql/queries/select-transact-sql

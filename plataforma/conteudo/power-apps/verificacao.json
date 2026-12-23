@@ -1,0 +1,185 @@
+{
+  "https://learn.microsoft.com/pt-br/power-apps/maker/": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/power-apps/maker/canvas-apps/build-responsive-apps": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/power-apps/maker/canvas-apps/component-library": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/power-apps/maker/canvas-apps/component-properties": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/power-apps/maker/canvas-apps/connections/connection-common-data-service": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/power-apps/maker/canvas-apps/connections/connection-sharepoint-online": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/power-apps/maker/canvas-apps/connections/sql-connection-overview": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/power-apps/maker/canvas-apps/connections/sql-server-security": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/power-apps/maker/canvas-apps/controls/control-gallery": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/power-apps/maker/canvas-apps/create-component": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/power-apps/maker/canvas-apps/create-responsive-layout": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/power-apps/maker/canvas-apps/delegation-overview": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/power-apps/maker/canvas-apps/global-apps": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/power-apps/maker/canvas-apps/license-designation": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/power-apps/maker/canvas-apps/restore-an-app": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/power-apps/maker/canvas-apps/share-app": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/power-apps/maker/canvas-apps/working-with-flows": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/power-apps/maker/canvas-apps/working-with-forms": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/power-apps/maker/canvas-apps/working-with-variables": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/power-apps/maker/data-platform/environmentvariables": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/power-apps/mobile/run-powerapps-on-mobile": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/power-automate/guidance/coding-guidelines/asychronous-flow-pattern": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/power-automate/limits-and-config": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/power-platform/admin/powerapps-licensing-faq": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/power-platform/alm/environment-strategy-alm": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/power-platform/alm/solution-concepts-alm": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/power-platform/power-fx/overview": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/power-platform/power-fx/reference/function-clear-collect-clearcollect": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/power-platform/power-fx/reference/function-filter-lookup": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/power-platform/power-fx/reference/function-form": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/power-platform/power-fx/reference/function-iferror": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/power-platform/power-fx/reference/function-navigate": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/power-platform/power-fx/reference/function-patch": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/power-platform/power-fx/reference/object-app": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/power-platform/power-fx/reference/operators": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.microsoft.com/en-us/power-platform/blog/power-apps/default-values-for-complex-sharepoint-types/": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=0mJ4EaIo0As": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=1o2L0DADzKQ": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=2YRrZBRfbRU": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=5cU79FQkJE0": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=AuqD5HCd8Ys": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=cR40278SxOM": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=dKJTJbTrVOE": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=F1A8AmQa3Ho": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=gN3lo5ZyM7U": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=HnkhAfCSL34": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=ikLYbFJY5Ew": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=KoslJBVDqiU": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=leFWNCWU8Mw": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=LnNhJn9K7e0": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=mKZJXKi0zQ8": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=N1WA86JlAe0": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=n3D4s4AlfbI": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=OP3ackY_J6E": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=pITwa1K-oME": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=Q987gTExucc": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=sG77vErN_Yw": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=T64BxpI14kw": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=V3pUyGXCelw": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=ZabHN8VBk-M": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=zk5xTO89nRc": {
+    "verificadoEm": "2026-12-23"
+  }
+}

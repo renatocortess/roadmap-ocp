@@ -9,7 +9,13 @@ objetivos:
   - Escolher entre Condição e Switch
   - Usar variáveis quando o valor muda e Compor quando não muda
   - Testar os valores de fronteira de uma regra
-videos: []
+videos:
+  - youtubeId: "cmpMcXxNh7Y"
+    titulo: "Variáveis no Power Automate: Guia para Iniciantes"
+    canal: "SIMÃO"
+    idioma: pt
+    duracaoSeg: 949
+    descricao: "Explica os tipos de variável e as ações de inicializar e definir, de 2024. Assista antes do exemplo e repare em quais casos uma ação Compor bastaria."
 referencias:
   - titulo: Usar expressões em condições
     url: https://learn.microsoft.com/pt-br/power-automate/use-expressions-in-conditions

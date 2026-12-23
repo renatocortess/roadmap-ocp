@@ -1,0 +1,128 @@
+{
+  "https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Guides/CORS": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Reference/Status": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Guide/Modules": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Guide/Using_promises": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Promise/all": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Statements/async_function": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Statements/try...catch": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://docs.npmjs.com/cli/v11/commands/npm-ci/": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://docs.npmjs.com/cli/v11/configuring-npm/package-json/": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://expressjs.com/pt-br/guide/error-handling/": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://expressjs.com/pt-br/guide/routing/": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://expressjs.com/pt-br/guide/using-middleware/": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://github.com/tediousjs/node-mssql": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/entra/identity-platform/access-tokens": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/entra/identity-platform/authentication-vs-authorization": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/entra/identity-platform/claims-validation": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/entra/identity-platform/quickstart-configure-app-expose-web-apis": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/sql/database-engine/configure-windows/configure-a-server-to-listen-on-a-specific-tcp-port": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/sql/relational-databases/security/sql-injection": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/sql/t-sql/queries/output-clause-transact-sql": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://nodejs.org/docs/latest-v26.x/api/environment_variables.html": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://nodejs.org/docs/latest-v26.x/api/esm.html": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://nodejs.org/docs/latest-v26.x/api/packages.html": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://nodejs.org/en/about/previous-releases": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://nodejs.org/learn/command-line/how-to-read-environment-variables-from-nodejs": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://nodejs.org/learn/getting-started/introduction-to-nodejs": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://nodejs.org/learn/test-runner/using-test-runner": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://nodejs.org/pt-br/download": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=6Avdyl8YgWg": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=91cu5GhS4JE": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=D1PkkJ3tfBE": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=DdHsLVlxIAY": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=j4Y-WusWv-U": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=jnriHz6FTEQ": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=m43FLDDQ-TE": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=qHfZxpRqxYw": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=U_eGa7LEsDk": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=vYekSMBCCiM": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=XAMsFZmJWng": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=XN705pQeoyU": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=ycIxWTEI908": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=Zl_jF7umgcs": {
+    "verificadoEm": "2026-12-23"
+  }
+}

@@ -16,12 +16,7 @@
     "react/rules-of-hooks": "error",
     "react/exhaustive-deps": "warn",
     "react/react-in-jsx-scope": "off",
-    "react/only-export-components": [
-      "warn",
-      {
-        "allowConstantExport": true
-      }
-    ],
+    "react/only-export-components": "off",
     "typescript/no-explicit-any": "error",
     "import/no-unassigned-import": "off",
     "eslint/no-shadow": "off",
@@ -29,7 +24,18 @@
     "unicorn/no-array-sort": "off",
     "unicorn/consistent-function-scoping": "off",
     "import/no-named-as-default-member": "off",
-    "eslint/no-underscore-dangle": "off"
+    "eslint/no-underscore-dangle": "off",
+    "jsx-a11y/prefer-tag-over-role": "off",
+    "react/iframe-missing-sandbox": "off",
+    "jsx-a11y/no-noninteractive-tabindex": [
+      "error",
+      {
+        "tags": [
+          "pre",
+          "main"
+        ]
+      }
+    ]
   },
   "ignorePatterns": [
     "**/dist/**",

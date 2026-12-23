@@ -9,7 +9,19 @@ objetivos:
   - Instalar uma edição gratuita do SQL Server e o SSMS 22
   - Restaurar o AdventureWorks a partir de um arquivo .bak
   - Conectar ao servidor e rodar uma consulta no banco certo
-videos: []
+videos:
+  - youtubeId: "7qEXpbl7yhg"
+    titulo: "Como INSTALAR e CONFIGURAR o SQL Server - O Guia Completo 2025"
+    canal: "Nerd dos Dados"
+    idioma: pt
+    duracaoSeg: 1458
+    descricao: "Instala o SQL Server e o SSMS no Windows, do download ao teste de acesso. É de 2025, então os números de versão podem diferir dos que você vai baixar; a sequência é a mesma."
+  - youtubeId: "g1GdIrHX4MI"
+    titulo: "Instalar SQL Server 2019 + SSMS + Adventure Works + Bônus"
+    canal: "Gerson Viergutz"
+    idioma: pt
+    duracaoSeg: 886
+    descricao: "Instala o SQL Server 2019 e o SSMS e restaura o AdventureWorks. As telas são de 2020: use para ver a restauração do banco e siga as versões indicadas no texto."
 referencias:
   - titulo: Bancos de dados de exemplo AdventureWorks
     url: https://learn.microsoft.com/pt-br/sql/samples/adventureworks-install-configure

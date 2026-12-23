@@ -1,0 +1,128 @@
+:root {
+  color-scheme: light;
+  --fundo:#ffffff;
+  --suave:#f1f6fb;
+  --cartao:#ffffff;
+  --linha:#d3dfea;
+  --linha-forte:#6f8296;
+  --tinta:#0c1b2a;
+  --tinta2:#4a5a6b;
+  --mar:#0057b8;
+  --mar-tinta:#ffffff;
+  --mar-tinta2:#dce9f8;
+  --acao:#0057b8;
+  --acao-tinta:#ffffff;
+  --acao-suave:#e4effb;
+  --coral:#ff5a36;
+  --coral-tinta:#0c1b2a;
+  --ok:#12704a;
+  --ok-suave:#e1f3e9;
+  --rev:#855000;
+  --rev-suave:#fcefd7;
+  --erro:#b3261e;
+  --erro-suave:#fce8e5;
+  --fontes:#0b7375;
+  --integ:#a15406;
+  --apps:#2057d6;
+  --viz:#b91c63;
+  --ia:#0e6f8c;
+  --base:#55647a;
+  --c-tinta:#ffffff;
+  --palco:#06182b;
+  --cod-chave:#0057b8;
+  --cod-texto:#12704a;
+  --cod-num:#a15406;
+  --cod-func:#b91c63;
+  --sombra:0 1px 2px #0c1b2a14,0 6px 20px #0c1b2a0f;
+  --raio: 14px;
+  --titulo: 'Outfit Variable', system-ui, sans-serif;
+  --texto: 'Inter Variable', system-ui, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* Os dois blocos abaixo têm os mesmos valores: preferência do sistema e escolha da pessoa. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema='claro']) {
+  color-scheme: dark;
+  --fundo:#08131f;
+  --suave:#0d1d2e;
+  --cartao:#0f2133;
+  --linha:#28405a;
+  --linha-forte:#7d93aa;
+  --tinta:#e8eef5;
+  --tinta2:#a9b9ca;
+  --mar:#0b3a6e;
+  --mar-tinta:#ffffff;
+  --mar-tinta2:#c9dbf0;
+  --acao:#7db7ff;
+  --acao-tinta:#06182b;
+  --acao-suave:#12304f;
+  --coral:#ff7a5c;
+  --coral-tinta:#0c1b2a;
+  --ok:#63d6a0;
+  --ok-suave:#10332a;
+  --rev:#f3b95f;
+  --rev-suave:#33280f;
+  --erro:#ff9d8f;
+  --erro-suave:#3a1b1b;
+  --fontes:#4cc2c4;
+  --integ:#f0a24a;
+  --apps:#8fb2ff;
+  --viz:#f58ebd;
+  --ia:#55c5e3;
+  --base:#a9b7c9;
+  --c-tinta:#08131f;
+  --palco:#040d17;
+  --cod-chave:#7db7ff;
+  --cod-texto:#63d6a0;
+  --cod-num:#f0a24a;
+  --cod-func:#f58ebd;
+  --sombra:none;
+  }
+}
+:root[data-tema='escuro'] {
+  color-scheme: dark;
+  --fundo:#08131f;
+  --suave:#0d1d2e;
+  --cartao:#0f2133;
+  --linha:#28405a;
+  --linha-forte:#7d93aa;
+  --tinta:#e8eef5;
+  --tinta2:#a9b9ca;
+  --mar:#0b3a6e;
+  --mar-tinta:#ffffff;
+  --mar-tinta2:#c9dbf0;
+  --acao:#7db7ff;
+  --acao-tinta:#06182b;
+  --acao-suave:#12304f;
+  --coral:#ff7a5c;
+  --coral-tinta:#0c1b2a;
+  --ok:#63d6a0;
+  --ok-suave:#10332a;
+  --rev:#f3b95f;
+  --rev-suave:#33280f;
+  --erro:#ff9d8f;
+  --erro-suave:#3a1b1b;
+  --fontes:#4cc2c4;
+  --integ:#f0a24a;
+  --apps:#8fb2ff;
+  --viz:#f58ebd;
+  --ia:#55c5e3;
+  --base:#a9b7c9;
+  --c-tinta:#08131f;
+  --palco:#040d17;
+  --cod-chave:#7db7ff;
+  --cod-texto:#63d6a0;
+  --cod-num:#f0a24a;
+  --cod-func:#f58ebd;
+  --sombra:none;
+}
+
+/* Cor de cada área da stack. */
+.area-base { --area: var(--base); }
+.area-fontes { --area: var(--fontes); }
+.area-integracao { --area: var(--integ); }
+.area-aplicacoes { --area: var(--apps); }
+.area-visualizacao { --area: var(--viz); }
+.area-ia { --area: var(--ia); }
+.area-projeto { --area: var(--acao); }

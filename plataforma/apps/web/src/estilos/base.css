@@ -1,0 +1,22 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 84px; }
+body { margin: 0; background: var(--fundo); color: var(--tinta); font: 400 1rem/1.6 var(--texto); }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+h1, h2, h3, h4 { font-family: var(--titulo); font-weight: 650; line-height: 1.22; text-wrap: balance; }
+h1 { font-size: clamp(1.65rem, 1.3rem + 1.5vw, 2.25rem); letter-spacing: -.015em; }
+h2 { font-size: 1.35rem; }
+h3 { font-size: 1.08rem; }
+ul, ol { padding: 0; list-style: none; }
+a { color: var(--acao); text-underline-offset: 3px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .55; }
+img, svg { display: block; max-width: 100%; }
+:focus-visible { outline: 3px solid var(--acao); outline-offset: 2px; border-radius: 6px; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pular { position: fixed; left: 12px; top: -80px; z-index: 50; background: var(--acao); color: var(--acao-tinta); padding: 12px 18px; border-radius: 10px; }
+.pular:focus { top: 12px; }
+.mudo { color: var(--tinta2); }
+.pequeno { font-size: .875rem; }
+.num { font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

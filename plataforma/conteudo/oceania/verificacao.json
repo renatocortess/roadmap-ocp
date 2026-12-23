@@ -1,0 +1,119 @@
+{
+  "https://cloud.google.com/discover/what-is-prompt-engineering?hl=pt-br": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://developers.google.com/machine-learning/crash-course/llm?hl=pt-br": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://docs.cloud.google.com/api-keys/docs/overview?hl=pt-br": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://docs.github.com/pt/get-started/learning-to-code/setting-up-copilot-for-learning-to-code": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://genai.owasp.org/llmrisk/llm01-prompt-injection/": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://genai.owasp.org/llmrisk/llm092025-misinformation/": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/azure/architecture/ai-ml/guide/choose-ai-model": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/azure/foundry/openai/how-to/reasoning": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/dax/calculate-function-dax": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/dax/keepfilters-function-dax": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/dotnet/ai/conceptual/how-genai-and-llms-work": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/dotnet/ai/conceptual/understanding-tokens": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/microsoft-copilot-studio/azure-openai-human-review": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/security/zero-trust/catalog-ai-attack-techniques/overreliance-on-ai": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/sql/t-sql/functions/count-transact-sql": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/sql/t-sql/queries/from-transact-sql": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/training/modules/fundamentals-generative-ai/6-writing-prompts": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://platform.claude.com/docs/pt-BR/about-claude/models/choosing-a-model": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://platform.claude.com/docs/pt-BR/api/rate-limits": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://platform.claude.com/docs/pt-BR/build-with-claude/context-windows": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://platform.claude.com/docs/pt-BR/build-with-claude/prompt-engineering/claude-prompting-best-practices": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://platform.claude.com/docs/pt-BR/test-and-evaluate/strengthen-guardrails/reduce-hallucinations": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.gov.br/anpd/pt-br/assuntos/noticias/ia-generativa-e-tema-do-3o-volume-da-serie-radar-tecnologico-da-anpd": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=4ljgdjj2izQ": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=6oHXa97PkRs": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=74w3QglA86E": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=dqTZCknuctk": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=E_RvDEfCiYc": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=g5m8mFnwpjw": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=HPQkuHh9oDo": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=IMt8IFYPVFw": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=jrHRe9lSqqA": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=LPZh9BOjkQs": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=pePAAGfh-IU": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=RWZrrXnRZXs": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=T1oqq096sj0": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=TwYuO6bsigQ": {
+    "verificadoEm": "2026-12-23"
+  }
+}

@@ -33,7 +33,7 @@ const VALIDADE_MS = 30 * 24 * 60 * 60 * 1000;
 const LINGUAGENS = new Set(
   'sql js jsx ts tsx json bash html css yaml python dax powerfx m http text diff powershell xml'.split(' '),
 );
-const TEXTO_PROVISORIO = /\b(lorem ipsum|TODO|FIXME|XXX|a definir|em breve|inserir aqui)\b|\[(inserir|nome|link|url)[^\]]*\](?!\()/i;
+const TEXTO_PROVISORIO = /\b(TODO|FIXME|XXX|[Ll]orem ipsum|[Aa] definir|[Ee]m breve|[Ii]nserir aqui)\b|\[([Ii]nserir|[Nn]ome|[Ll]ink|url|URL)[^\]]*\](?!\()/;
 const EMOJI = /\p{Extended_Pictographic}/u;
 
 interface Relatorio {

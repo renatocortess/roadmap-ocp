@@ -6,7 +6,7 @@ descricao: "Cria aplicativos de negócio rápido, sobre SharePoint, SQL ou Datav
 area: aplicacoes
 periodo: "Semanas 4–5"
 ordem: 4
-certificacao: "Power Platform Fundamentals (PL-900); depois Functional Consultant (PL-200) ou App Maker (PL-100, se ainda estiver ativa)."
+certificacao: "Comece pela Microsoft Certified: Power Platform Fundamentals (exame PL-900), de nível fundamental. Depois, o passo seguinte é a Intelligent Applications Builder Associate (exame AB-410), intermediária, que cobre aplicativos de tela, Dataverse, fluxos de nuvem e ALM. As antigas PL-100 e PL-200 foram aposentadas. Situação conferida em dezembro de 2026."
 conectaCom: [sharepoint, power-automate, sql-server]
 termosPesquisa:
   - "Power Apps delegation SharePoint"
