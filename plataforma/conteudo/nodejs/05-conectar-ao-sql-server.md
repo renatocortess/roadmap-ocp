@@ -95,12 +95,12 @@ A API da aula passada esquece tudo quando reinicia. Os dados de verdade estão n
 
 ## Preparar o banco
 
-Você precisa da tabela `dbo.Solicitacoes`, criada no projeto do módulo SQL Server. Crie também um login só para a API, em vez de usar o `sa`, que é o administrador. Troque `SeuBanco` pelo banco em que a tabela está e a senha por uma sua, longa:
+Você precisa da tabela `dbo.Solicitacoes`, criada no projeto do módulo SQL Server. Crie também um login só para a API, em vez de usar o `sa`, que é o administrador. O banco é o `EstudoSolicitacoes`, do mesmo projeto. Troque a senha por uma sua, longa:
 
 ```sql
 CREATE LOGIN api_solicitacoes WITH PASSWORD = N'troque-por-uma-senha-Longa-1';
 GO
-USE SeuBanco;
+USE EstudoSolicitacoes;
 CREATE USER api_solicitacoes FOR LOGIN api_solicitacoes;
 GRANT SELECT, INSERT ON dbo.Solicitacoes TO api_solicitacoes;
 ```
@@ -124,7 +124,7 @@ import sql from 'mssql';
 export const pool = new sql.ConnectionPool({
   server: 'localhost',
   port: 1433,
-  database: 'SeuBanco',
+  database: 'EstudoSolicitacoes',
   user: 'api_solicitacoes',
   // A senha vem do ambiente: ela nunca é escrita no código.
   password: process.env.DB_SENHA,

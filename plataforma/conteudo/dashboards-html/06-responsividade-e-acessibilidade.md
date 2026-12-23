@@ -172,9 +172,10 @@ function atualizar(grafico, labels, valores) {
   const titulo = grafico.canvas.closest('figure').querySelector('figcaption').textContent;
   const resumo = labels.map((rotulo, i) => `${rotulo}: ${valores[i]}`).join(', ');
   grafico.canvas.setAttribute('aria-label', `${titulo}. ${resumo}.`);
+}
 ```
 
-Feche a função com `}`. O texto sai do título do cartão e dos próprios valores: "Solicitações por área. Financeiro: 3, Operações: 3, TI: 2." Como nasce dos dados, acompanha o filtro. A tabela, logo abaixo, serve de versão completa.
+O texto sai do título do cartão e dos próprios valores: "Solicitações por área. Financeiro: 3, Operações: 3, TI: 2." Como nasce dos dados, acompanha o filtro. A tabela, logo abaixo, serve de versão completa.
 
 Algumas pessoas passam mal com animações e avisam isso ao sistema operacional. Respeite no começo do mesmo arquivo:
 
