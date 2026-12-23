@@ -1,0 +1,14 @@
+# A CLI envia tudo o que não estiver nesta lista, mesmo que esteja no .gitignore.
+.env
+.env.*
+!.env.example
+.dados
+.vercel
+node_modules
+dist
+*.tsbuildinfo
+*.log
+.DS_Store
+e2e
+playwright-report
+test-results

@@ -64,10 +64,10 @@ Você precisa de uma conta na Vercel e da CLI (`npm i -g vercel`). Rode os coman
    vercel --prod
    ```
 
-   A publicação cria as tabelas, grava as aulas e cria as 3 contas.
+   A publicação cria as tabelas, grava as aulas e cria as 3 contas. O arquivo `.vercelignore` define o que não é enviado: mantenha nele os `.env` e o banco local.
 
 5. **Confira:** abra `https://SEU-ENDERECO/api/saude`, que deve responder `{"situacao":"ok"}`. Entre com as 3 contas e troque as senhas.
-6. **Apague as senhas iniciais**, que não são mais usadas: `vercel env rm ADMIN_SENHA production`, e o mesmo para as dos alunos.
+6. **Apague as senhas iniciais**, que não são mais usadas: `vercel env rm ADMIN_SENHA --environment production`, e o mesmo para as dos alunos.
 
 **Pelo GitHub:** ao importar o repositório, defina **Root Directory** como `plataforma`. O resto já está em `vercel.json`.
 
