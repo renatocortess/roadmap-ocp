@@ -45,7 +45,7 @@ exercicios:
     opcoes:
       - texto: "Instalar em uma pasta separada e ver se funciona."
         explicacao: "A instalação pode executar código do pacote. Se ele for malicioso, a pasta separada não protege a sua máquina."
-      - texto: "Procurar o pacote no site do npm e ver quem mantém, o repositório e o uso."
+      - texto: "Procurar o pacote no site do npm e ver quem mantém."
         correta: true
         explicacao: "Modelos inventam nomes de pacotes, e há quem publique código malicioso com esses nomes. Confirme antes de instalar."
       - texto: "Perguntar à mesma IA se o pacote é confiável e seguir a resposta."

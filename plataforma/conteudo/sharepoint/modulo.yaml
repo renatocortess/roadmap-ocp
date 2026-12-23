@@ -6,7 +6,7 @@ descricao: "Onde ficam documentos e listas das áreas. Listas do SharePoint são
 area: fontes
 periodo: "Semana 1"
 ordem: 2
-certificacao: "Sem certificação específica; o conteúdo aparece dentro de PL-900."
+certificacao: "Sem certificação específica. A PL-900 cobre Power Apps e Power Automate, que usam estas listas."
 conectaCom: [power-apps, power-automate]
 termosPesquisa:
   - "SharePoint list view threshold"

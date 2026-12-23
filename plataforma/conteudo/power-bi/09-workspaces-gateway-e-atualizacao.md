@@ -112,7 +112,7 @@ Em **Página Inicial > Publicar**, você escolhe um **workspace**. Existem dois 
 - **Meu workspace** é pessoal. Serve para testar.
 - Os demais são compartilhados por um time. É onde fica o que outras pessoas usam.
 
-Um relatório importante em "Meu workspace" some junto com a conta de quem o criou. Publique o que é do time no workspace do time.
+Um relatório importante em "Meu workspace" fica preso à conta de quem o criou, e o time perde o controle dele se a pessoa sair. Publique o que é do time no workspace do time.
 
 Ao publicar de novo com o mesmo nome, o Power BI pergunta se deve substituir. Substituir mantém o endereço do relatório e as configurações do modelo.
 

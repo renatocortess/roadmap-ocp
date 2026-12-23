@@ -56,7 +56,7 @@ exercicios:
   - tipo: quiz
     enunciado: "Qual medida mais reduz o estrago caso uma injeção de prompt funcione?"
     opcoes:
-      - texto: "Dar à automação só as permissões de que ela precisa e pedir aprovação nas ações de risco."
+      - texto: "Limitar as permissões e pedir aprovação nas ações de risco."
         correta: true
         explicacao: "Não há prevenção infalível. Com pouca permissão e uma pessoa aprovando, o ataque tem pouco o que fazer."
       - texto: "Escrever no prompt, em letras maiúsculas, que ele nunca deve obedecer a instruções de terceiros."

@@ -95,7 +95,7 @@ exercicios:
     enunciado: |
       A mensagem "A API respondeu com erro 400" não ajuda quem preenche o formulário. Se a API mandar um JSON com o campo `erro`, mostre esse texto. Se não mandar, mantenha a mensagem atual.
 
-      Confira no seu projeto do módulo Node.js qual é o nome do campo e ajuste se for diferente.
+      É assim que a API do módulo Node.js responde. Se a sua usar outro nome de campo, ajuste.
     solucao: |
       No `pedir`, troque o tratamento de `!resposta.ok`:
 
@@ -291,7 +291,7 @@ Access to fetch at 'http://localhost:3000/solicitacoes' from origin
 
 **Origem** é o conjunto de protocolo, endereço e porta. A tela está na porta 5173 e a API na 3000, então são origens diferentes. O navegador só entrega a resposta à página se o servidor disser que aquela origem pode ler. Esse acordo se chama **CORS**.
 
-A permissão é dada na API. No projeto Node, instale o pacote com `npm install cors` e ligue antes das rotas:
+A permissão é dada na API. Se você fez o módulo Node.js, a origem `http://localhost:5173` já está liberada, na variável `ORIGENS_PERMITIDAS` do `.env`. Em uma API sem isso, instale o pacote com `npm install cors` e ligue antes das rotas:
 
 ```js
 import cors from 'cors';
@@ -299,7 +299,7 @@ import cors from 'cors';
 app.use(cors({ origin: 'http://localhost:5173' }));
 ```
 
-Reinicie a API e recarregue a tela. Na aula 8 você verá outra saída, o proxy do Vite, em que as duas partes ficam na mesma origem.
+Depois de mudar a API, reinicie-a e recarregue a tela. Na aula 8 você verá outra saída, o proxy do Vite, em que as duas partes ficam na mesma origem.
 
 CORS não é controle de acesso. Ele limita o que páginas de outros sites leem pelo navegador, e qualquer programa fora dele continua chamando a API. Quem pode fazer o quê se resolve com autenticação.
 

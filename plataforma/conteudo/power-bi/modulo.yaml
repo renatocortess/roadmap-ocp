@@ -6,7 +6,7 @@ descricao: "Onde os dados viram decisão. Conecta SQL Server, SharePoint, Databr
 area: visualizacao
 periodo: "Semanas 7–8"
 ordem: 6
-certificacao: "Power BI Data Analyst (PL-300): a certificação mais valorizada desta trilha."
+certificacao: "Microsoft Certified: Power BI Data Analyst Associate (exame PL-300), de nível intermediário e com prova disponível em português do Brasil. Cobre preparar, modelar e visualizar dados, além de gerenciar e proteger o conteúdo. A renovação é anual e gratuita. Situação conferida em dezembro de 2026."
 conectaCom: [sql-server, databricks, sharepoint]
 termosPesquisa:
   - "Power BI star schema"

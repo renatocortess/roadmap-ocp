@@ -206,7 +206,7 @@ A fórmula está certa. O que não está certo é concluir que a empresa quebrou
 
 ## Uma forma mais nova, ainda em versão prévia
 
-As funções acima formam a inteligência de tempo **clássica**. A documentação já recomenda outra, a **baseada em calendário**: você define um calendário nas propriedades da tabela, dizendo qual coluna é ano, qual é mês e qual é semana, e passa o nome dele à função, como em `TOTALYTD([Total vendas], 'Calendário fiscal')`.
+As funções acima formam a inteligência de tempo **clássica**. A documentação já recomenda outra, a **baseada em calendário**: você define um calendário em **Opções de calendário**, na tabela de datas, dizendo qual coluna é ano, qual é mês e qual é semana, e passa o nome dele à função, como em `TOTALYTD([Total vendas], 'Calendário fiscal')`.
 
 Ela aceita semanas, calendários de varejo e datas com falhas. Em dezembro de 2026, continua marcada como versão prévia e precisa ser ligada em **Opções > Recursos de visualização**. Aprenda a clássica primeiro, porque é a que você vai encontrar nos relatórios existentes, e pergunte ao mentor antes de usar um recurso em prévia no trabalho.
 

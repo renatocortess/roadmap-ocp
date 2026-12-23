@@ -98,7 +98,7 @@ exercicios:
       );
       ```
 
-      O resultado é @N1@. A versão de conferência troca o final:
+      O resultado é 8.363. A versão de conferência troca o final:
 
       ```sql
       WITH Clientes2024 AS (

@@ -1,17 +1,167 @@
 {
+  "https://learn.microsoft.com/pt-br/sql/linux/install-upgrade/quickstart-install-docker": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/sql/relational-databases/performance/display-an-actual-execution-plan": {
+    "verificadoEm": "2026-12-23"
+  },
   "https://learn.microsoft.com/pt-br/sql/relational-databases/performance/joins": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/sql/relational-databases/performance/subqueries": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/sql/relational-databases/showplan-logical-and-physical-operators-reference": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/sql/relational-databases/sql-server-index-design-guide": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/sql/relational-databases/stored-procedures/stored-procedures-database-engine": {
     "verificadoEm": "2026-12-23"
   },
   "https://learn.microsoft.com/pt-br/sql/relational-databases/tables/primary-and-foreign-key-constraints": {
     "verificadoEm": "2026-12-23"
   },
+  "https://learn.microsoft.com/pt-br/sql/relational-databases/views/views": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/sql/samples/adventureworks-install-configure": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/sql/t-sql/data-types/data-type-precedence-transact-sql": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/sql/t-sql/functions/count-transact-sql": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/sql/t-sql/functions/lag-transact-sql": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/sql/t-sql/functions/rank-transact-sql": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/sql/t-sql/functions/row-number-transact-sql": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/sql/t-sql/functions/rowcount-transact-sql": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/sql/t-sql/language-elements/begin-transaction-transact-sql": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/sql/t-sql/language-elements/exists-transact-sql": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/sql/t-sql/language-elements/like-transact-sql": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/sql/t-sql/language-elements/null-and-unknown-transact-sql": {
+    "verificadoEm": "2026-12-23"
+  },
   "https://learn.microsoft.com/pt-br/sql/t-sql/queries/from-transact-sql": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/sql/t-sql/queries/select-group-by-transact-sql": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/sql/t-sql/queries/select-having-transact-sql": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/sql/t-sql/queries/select-over-clause-transact-sql": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/sql/t-sql/queries/select-transact-sql": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/sql/t-sql/queries/top-transact-sql": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/sql/t-sql/queries/update-transact-sql": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/sql/t-sql/queries/with-common-table-expression-transact-sql": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/sql/t-sql/statements/create-procedure-transact-sql": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/sql/t-sql/statements/create-table-transact-sql": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/ssms/install/install": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/ssms/quickstarts/ssms-connect-query-sql-server": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.microsoft.com/pt-br/sql-server/sql-server-downloads": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=_C6vXSCazts": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=-o0ClA1JJlA": {
     "verificadoEm": "2026-12-23"
   },
   "https://www.youtube.com/watch?v=4nbECYDlAwc": {
     "verificadoEm": "2026-12-23"
   },
+  "https://www.youtube.com/watch?v=7qEXpbl7yhg": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=AEE9pp11hIM": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=bITEhYGrOPQ": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=ds851l9r028": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=eb71ZN5HX5M": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=g1GdIrHX4MI": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=gJyg3oOf9Ls": {
+    "verificadoEm": "2026-12-23"
+  },
   "https://www.youtube.com/watch?v=HmFUrlQcCJ0": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=j1n6NX11-G4": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=Jaranqt5MPY": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=jiQhZ6v3pMU": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=JO7j8NqAKis": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=OQjYN4bomoo": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=SrcLATMztlQ": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=tBJsOkGe4fE": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=uj3QHQOsV3M": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=vXq85AhvMDU": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=VYuNckGAAxw": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=ySgQNKMVhOU": {
     "verificadoEm": "2026-12-23"
   }
 }

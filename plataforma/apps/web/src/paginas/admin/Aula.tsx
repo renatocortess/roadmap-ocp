@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ExternalLink, Plus, Trash2 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useBlocker, useLocation, useNavigate, useParams } from 'react-router';
 import {
   extrairYoutubeId, gerarSlug, linkYoutube, miniaturaYoutube, ROTULO_IDIOMA, ROTULO_NIVEL, ROTULO_TIPO_AULA, ROTULO_TIPO_REFERENCIA,
@@ -116,6 +116,8 @@ function Editor({ aula, trilhaId, voltar }: { aula?: AulaAdmin; trilhaId?: strin
   const [d, setD] = useState(() => paraEdicao(aula));
   const [alterada, setAlterada] = useState(false);
   const [slugManual, setSlugManual] = useState(Boolean(aula));
+  /** Marca a saída feita pela própria tela, logo depois de salvar. */
+  const saidaLivre = useRef(false);
   const [previa, setPrevia] = useState(false);
   const mudar = (parte: Partial<Edicao>) => { setD((a) => ({ ...a, ...parte })); setAlterada(true); };
 
@@ -126,10 +128,14 @@ function Editor({ aula, trilhaId, voltar }: { aula?: AulaAdmin; trilhaId?: strin
   });
   const enviar = () =>
     salvar.mutate(aula ? [`/admin/aulas/${aula.id}`, 'PUT', paraApi(d)] : [`/admin/trilhas/${trilhaId}/aulas`, 'POST', paraApi(d)], {
-      onSuccess: (r) => { if (!aula) void navegar(`/admin/aulas/${r.aula.id}`, { replace: true }); },
+      onSuccess: (r) => {
+        if (aula) return;
+        saidaLivre.current = true;
+        void navegar(`/admin/aulas/${r.aula.id}`, { replace: true });
+      },
     });
 
-  const bloqueio = useBlocker(({ currentLocation, nextLocation }) => alterada && currentLocation.pathname !== nextLocation.pathname);
+  const bloqueio = useBlocker(({ currentLocation, nextLocation }) => alterada && !saidaLivre.current && currentLocation.pathname !== nextLocation.pathname);
   useEffect(() => {
     if (!alterada) return;
     const avisar = (e: BeforeUnloadEvent) => e.preventDefault();

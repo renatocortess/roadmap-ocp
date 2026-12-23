@@ -153,7 +153,7 @@ Uma simplificação que você precisa declarar no relatório: usamos o custo **a
 
 ## DIVIDE no lugar da barra
 
-Em um mês sem vendas, `[Margem] / [Total vendas]` tenta dividir por zero e mostra infinito ou um valor inválido. `DIVIDE` devolve em branco nesse caso.
+Com a barra, dividir por zero ou por um valor vazio pode mostrar "Infinito" no relatório. Acontece muito no crescimento: o mês atual tem venda, e o anterior não tem nenhuma. `DIVIDE` devolve em branco nesses casos.
 
 Resista a pedir zero como terceiro argumento. "Margem de 0%" é uma informação, e "não houve venda" é outra. Além disso, visuais escondem linhas em branco e mostram linhas com zero.
 
