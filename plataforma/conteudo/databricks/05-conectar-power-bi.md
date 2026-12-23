@@ -30,7 +30,7 @@ videos:
     descricao: "Mostra a conexão pelo arquivo baixado do Databricks e o uso de uma consulta SQL própria. Em inglês, de janeiro de 2026, com telas recentes."
 referencias:
   - titulo: Conectar o Power BI Desktop ao Azure Databricks
-    url: https://learn.microsoft.com/pt-br/azure/databricks/partners/bi/power-bi-desktop
+    url: https://learn.microsoft.com/pt-br/azure/databricks/partners/bi/power-bi/desktop
     descricao: Requisitos, conexão pelo Partner Connect, conexão manual e consultas nativas.
     tipo: documentacao
   - titulo: Obter detalhes de conexão da computação

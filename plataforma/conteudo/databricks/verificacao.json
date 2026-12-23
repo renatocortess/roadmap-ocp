@@ -29,9 +29,6 @@
   "https://learn.microsoft.com/pt-br/azure/databricks/delta/": {
     "verificadoEm": "2026-12-23"
   },
-  "https://learn.microsoft.com/pt-br/azure/databricks/delta/history": {
-    "verificadoEm": "2026-12-23"
-  },
   "https://learn.microsoft.com/pt-br/azure/databricks/dev-tools/auth/oauth-u2m": {
     "verificadoEm": "2026-12-23"
   },
@@ -59,10 +56,13 @@
   "https://learn.microsoft.com/pt-br/azure/databricks/notebooks/run-notebook": {
     "verificadoEm": "2026-12-23"
   },
-  "https://learn.microsoft.com/pt-br/azure/databricks/partners/bi/power-bi-desktop": {
+  "https://learn.microsoft.com/pt-br/azure/databricks/partners/bi/power-bi/desktop": {
     "verificadoEm": "2026-12-23"
   },
   "https://learn.microsoft.com/pt-br/azure/databricks/sql/user/sql-editor/": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/azure/databricks/tables/history": {
     "verificadoEm": "2026-12-23"
   },
   "https://learn.microsoft.com/pt-br/power-bi/connect-data/desktop-use-directquery": {

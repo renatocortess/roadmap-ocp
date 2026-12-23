@@ -47,17 +47,17 @@ exercicios:
       - texto: "A célula é um comentário e não é executada."
         explicacao: "Texto explicativo usa `%md`. Uma célula `%sql` roda normalmente."
   - tipo: quiz
-    enunciado: "As células mostram os números de execução 1, 2 e 7, de cima para baixo. O que concluir?"
+    enunciado: "Ao lado das células aparece a última execução: a 1 e a 3 rodaram hoje às 10h, e a 2, que fica entre elas, rodou ontem. O que concluir?"
     opcoes:
-      - texto: "Faltam quatro células, que foram apagadas."
-        explicacao: "Pode ter acontecido, mas o número não prova isso. Ele só conta execuções."
-      - texto: "A terceira célula demorou sete vezes mais."
-        explicacao: "O número é a posição na sequência de execuções, e não a duração."
-      - texto: "O notebook está com erro na terceira célula."
-        explicacao: "Um erro aparece como mensagem embaixo da célula. A numeração não indica falha."
-      - texto: "Houve outras execuções no meio, então o resultado pode não se repetir de cima para baixo."
+      - texto: "Falta uma célula, que foi apagada."
+        explicacao: "O horário só diz quando cada célula rodou. Ele não informa nada sobre células apagadas."
+      - texto: "A célula 2 demorou um dia para terminar."
+        explicacao: "O horário mostra quando ela foi executada. A duração aparece à parte."
+      - texto: "A célula 2 está com erro."
+        explicacao: "Um erro aparece como mensagem embaixo da célula. Um horário antigo não indica falha."
+      - texto: "As células não rodaram na ordem da página, então o resultado da 3 pode estar baseado em dados de ontem."
         correta: true
-        explicacao: "A terceira célula rodou depois de algo que não está visível na sequência. Só uma execução completa, do zero, confirma o resultado."
+        explicacao: "A célula 3 usou o que a 2 deixou na memória na véspera. Só uma execução completa, do zero, confirma o resultado."
   - tipo: quiz
     enunciado: "Qual SQL equivale a `df.filter(\"status = 'Aberta'\").groupBy(\"area\").count()`?"
     opcoes:
@@ -73,7 +73,7 @@ exercicios:
       Monte um notebook com as quatro células da aula. Depois:
 
       1. execute só a célula 4, com a sessão recém-iniciada, e anote a mensagem de erro;
-      2. use **Executar tudo** e confira que agora funciona;
+      2. use **Limpar estado e executar tudo** e confira que agora funciona;
       3. escreva em uma célula de texto, em duas frases, por que o erro aconteceu.
 
       Está pronto quando o notebook rodar inteiro de uma vez, sem intervenção.
@@ -87,10 +87,10 @@ exercicios:
       Em uma sessão nova essa variável não existe, então é preciso executar as células de cima antes.
       ```
 
-      Se o erro não apareceu, a sessão ainda guardava a variável de uma execução anterior. Reinicie a sessão no menu de computação, no alto do notebook, e tente de novo.
+      Se o erro não apareceu, a sessão ainda guardava a variável de uma execução anterior. Limpe o estado pelo menu **Executar** e tente de novo, começando pela célula 4.
 ---
 
-Alguém do time manda um link: "o cálculo está neste notebook". Você abre e vê blocos de SQL, trechos de Python, gráficos e números entre colchetes. Seu objetivo não é virar engenheiro de dados. É responder a três perguntas: de onde vêm os dados, o que foi feito com eles e se o resultado ainda vale.
+Alguém do time manda um link: "o cálculo está neste notebook". Você abre e vê blocos de SQL, trechos de Python, gráficos e resultados sem data. Seu objetivo não é virar engenheiro de dados. É responder a três perguntas: de onde vêm os dados, o que foi feito com eles e se o resultado ainda vale.
 
 ## Um notebook é um documento que executa
 
@@ -174,9 +174,9 @@ As células podem ser executadas em qualquer ordem. O notebook guarda na memóri
 - Uma célula que criava uma variável foi apagada. Para quem criou funciona, porque a variável ainda está na memória. Para você, dá erro.
 - O gráfico foi salvo há dois meses. Os dados mudaram, e ele não.
 
-O número ao lado da célula mostra a sequência de execução. Se de cima para baixo os números não crescem um a um, desconfie.
+Ao lado do botão de executar, cada célula mostra quando rodou pela última vez e quanto demorou. Passe o mouse para ver os detalhes. Se uma célula de cima é mais recente que uma de baixo, desconfie.
 
-O teste definitivo é começar do zero: com uma sessão nova, use **Executar tudo**. Se rodar até o fim, o resultado é reproduzível.
+O teste definitivo é começar do zero, com a opção **Limpar estado e executar tudo**, no menu **Executar**. Ela apaga as variáveis da memória antes de rodar. Se rodar até o fim, o resultado é reproduzível.
 
 ## Antes de executar o notebook de outra pessoa
 
@@ -213,5 +213,5 @@ Se encontrar algum, **não execute** antes de falar com o autor. Um **Executar t
 - Cada célula tem uma linguagem; `%sql`, `%python` e `%md` indicam qual.
 - PySpark se lê como SQL em passos.
 - Vale a ordem de execução, e não a ordem na página.
-- "Executar tudo" em sessão nova é a prova de que o resultado se repete.
+- Limpar o estado e executar tudo é a prova de que o resultado se repete.
 - Procure comandos que gravam antes de executar o notebook de alguém.

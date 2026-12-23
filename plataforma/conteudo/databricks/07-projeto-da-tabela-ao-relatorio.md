@@ -20,7 +20,7 @@ referencias:
     descricao: Leia antes de seguir pelo caminho gratuito, para não gastar a cota do dia.
     tipo: documentacao
   - titulo: Conectar o Power BI Desktop ao Azure Databricks
-    url: https://learn.microsoft.com/pt-br/azure/databricks/partners/bi/power-bi-desktop
+    url: https://learn.microsoft.com/pt-br/azure/databricks/partners/bi/power-bi/desktop
     descricao: Passo a passo da conexão usada na última parte.
     tipo: documentacao
 exercicios: []

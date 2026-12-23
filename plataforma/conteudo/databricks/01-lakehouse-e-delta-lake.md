@@ -26,7 +26,7 @@ referencias:
     descricao: O formato padrão das tabelas, com links para cada recurso.
     tipo: documentacao
   - titulo: Trabalhar com o histórico da tabela
-    url: https://learn.microsoft.com/pt-br/azure/databricks/delta/history
+    url: https://learn.microsoft.com/pt-br/azure/databricks/tables/history
     descricao: Histórico, consulta a versões anteriores, restauração e prazos de retenção.
     tipo: documentacao
   - titulo: Databricks Free Edition

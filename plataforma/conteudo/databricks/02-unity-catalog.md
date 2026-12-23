@@ -185,7 +185,7 @@ Há limites. A linhagem mostra só o que passou pelo Databricks e só os objetos
 
 **Não saber o que é uma linha.** É a origem mais comum de totais dobrados.
 
-**"TABLE_OR_VIEW_NOT_FOUND".** O nome está incompleto, tem erro de digitação ou falta permissão. A mensagem é a mesma nos três casos.
+**"TABLE_OR_VIEW_NOT_FOUND".** O nome está incompleto, tem erro de digitação ou você não tem acesso ao catálogo ou ao esquema. Confira o endereço no Catálogo antes de pedir permissão.
 
 **Usar uma tabela do ambiente de desenvolvimento em um relatório.** O catálogo costuma indicar o ambiente. Confirme com o mentor quais nomes a empresa usa para produção.
 
