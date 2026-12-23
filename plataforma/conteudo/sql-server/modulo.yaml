@@ -10,7 +10,9 @@ area: fontes
 periodo: Semanas 2–3
 ordem: 3
 certificacao: >-
-  Azure Data Fundamentals (DP-900) cobre os conceitos de dados relacionais.
+  Microsoft Certified: Azure Data Fundamentals (exame DP-900), de nível fundamental e com prova
+  disponível em português do Brasil. Cobre conceitos de dados relacionais, não relacionais e de
+  análise no Azure, e não avalia T-SQL a fundo. Situação conferida em dezembro de 2026.
 conectaCom: [power-bi, power-apps, nodejs]
 termosPesquisa:
   - T-SQL tutorial

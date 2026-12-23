@@ -1,0 +1,110 @@
+{
+  "https://docs.databricks.com/aws/pt/getting-started/free-edition": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://docs.databricks.com/aws/pt/getting-started/free-edition-limitations": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/azure/databricks/catalog-explorer/": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/azure/databricks/compute/sql-warehouse/": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/azure/databricks/compute/sql-warehouse/create": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/azure/databricks/data-governance/unity-catalog/": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/azure/databricks/data-governance/unity-catalog/access-control/permissions-concepts": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/azure/databricks/data-governance/unity-catalog/data-lineage": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/azure/databricks/data-governance/unity-catalog/manage-privileges/access-requests": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/azure/databricks/delta/": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/azure/databricks/delta/history": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/azure/databricks/dev-tools/auth/oauth-u2m": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/azure/databricks/dev-tools/auth/pat": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/azure/databricks/discover/databricks-datasets": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/azure/databricks/discover/wanderbricks-dataset": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/azure/databricks/integrations/compute-details": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/azure/databricks/lakehouse/": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/azure/databricks/notebooks/": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/azure/databricks/notebooks/notebooks-code": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/azure/databricks/notebooks/run-notebook": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/azure/databricks/partners/bi/power-bi-desktop": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/azure/databricks/sql/user/sql-editor/": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/power-bi/connect-data/desktop-use-directquery": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=5iv9VPOumes": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=7bBcJcHZ0eo": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=Bf4eYxhOpJU": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=CG-7xTptxlM": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=ifaP92L-eec": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=io3YyOK17Jo": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=jwILj55PYn0": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=Om_2bgB9wc0": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=Qmwe9uZJf4A": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=xOxASzUHg_s": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=yKukvolqn7w": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=zhUtu0J8LWg": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=zyj1h2mNJqI": {
+    "verificadoEm": "2026-12-23"
+  }
+}

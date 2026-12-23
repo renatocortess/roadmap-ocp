@@ -6,13 +6,13 @@ descricao: "JavaScript no servidor. Usado para APIs que entregam dados ao React 
 area: integracao
 periodo: "Semana 10"
 ordem: 8
-certificacao: "Sem certificação central; o portfólio no Git conta mais."
+certificacao: "Sem certificação ativa: os exames oficiais de Node.js (JSNAD e JSNSD) foram encerrados em 30/09/2025. O portfólio no Git conta mais."
 conectaCom: [react, sql-server, dashboards-html]
 termosPesquisa:
   - "Node.js Express REST API"
   - "node mssql parameterized query"
   - "async await JavaScript"
-  - "dotenv environment variables"
+  - "Node.js env-file environment variables"
 trilha:
   titulo: "Do primeiro script à API conectada ao banco"
   descricao: "Comece pelo runtime e pelos módulos, domine código assíncrono, monte rotas com Express e conecte ao SQL Server com segurança. Ao final, você tem a API que alimenta os módulos de React, Dashboards HTML e Twilio."
