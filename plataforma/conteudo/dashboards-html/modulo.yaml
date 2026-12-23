@@ -2,7 +2,7 @@ slug: dashboards-html
 titulo: "Dashboards HTML"
 sigla: "<>"
 subtitulo: "Painéis web interativos"
-descricao: "Painéis leves em HTML, CSS e JavaScript, para quando um relatório Power BI é pesado demais ou precisa de um visual sob medida, como esta própria página."
+descricao: "Painéis leves em HTML, CSS e JavaScript, para quando um relatório Power BI é pesado demais ou o visual precisa ser sob medida."
 area: visualizacao
 periodo: "Semana 10"
 ordem: 10
