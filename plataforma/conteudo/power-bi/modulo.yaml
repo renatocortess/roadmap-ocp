@@ -1,0 +1,19 @@
+slug: power-bi
+titulo: "Power BI"
+sigla: "BI"
+subtitulo: "Relatórios e análise"
+descricao: "Onde os dados viram decisão. Conecta SQL Server, SharePoint, Databricks e planilhas, modela tudo num só lugar e publica relatórios com atualização automática."
+area: visualizacao
+periodo: "Semanas 7–8"
+ordem: 6
+certificacao: "Power BI Data Analyst (PL-300): a certificação mais valorizada desta trilha."
+conectaCom: [sql-server, databricks, sharepoint]
+termosPesquisa:
+  - "Power BI star schema"
+  - "DAX CALCULATE filter context"
+  - "Power Query M tutorial"
+  - "Power BI date table"
+  - "Power BI row level security"
+trilha:
+  titulo: "Do dado bruto ao relatório publicado"
+  descricao: "Limpe dados com Power Query, monte um modelo estrela, escreva medidas em DAX e publique um relatório com atualização automática e acesso por perfil."

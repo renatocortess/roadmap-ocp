@@ -1,0 +1,18 @@
+slug: git
+titulo: "Git e versionamento"
+sigla: "Gi"
+subtitulo: "Base para código"
+descricao: "Todo código (Node, React, HTML, scripts SQL) é versionado. Saber commitar, criar branch e abrir pull request é pré-requisito para trabalhar em time."
+area: base
+periodo: "Semana 1"
+ordem: 1
+certificacao: "Sem certificação."
+conectaCom: [nodejs, react, dashboards-html]
+termosPesquisa:
+  - "git branching tutorial"
+  - "git merge conflict resolve"
+  - "pull request best practices"
+  - "gitignore node"
+trilha:
+  titulo: "Do primeiro commit ao pull request"
+  descricao: "Instale e configure o Git, aprenda o ciclo do dia a dia, trabalhe em branches sem atrapalhar ninguém e resolva conflitos com calma. Ao final, seu repositório recebe os projetos de todos os outros módulos."

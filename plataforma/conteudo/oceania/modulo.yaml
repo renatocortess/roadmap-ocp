@@ -1,0 +1,18 @@
+slug: oceania
+titulo: "Oceania"
+sigla: "Oc"
+subtitulo: "IA da empresa"
+descricao: "A plataforma interna de IA, com vários modelos. Serve para estudar, explicar código e erros, resumir documentos e acelerar tarefas, dentro das regras de uso de dados da empresa."
+area: ia
+periodo: "Semana 11"
+ordem: 11
+certificacao: "Azure AI Fundamentals (AI-900) para a base conceitual."
+conectaCom: [ligo-bot, nodejs, power-automate]
+termosPesquisa:
+  - "prompt engineering best practices"
+  - "LLM hallucination how to verify"
+  - "how to explain code with AI"
+  - "AI responsible use guidelines"
+trilha:
+  titulo: "Usar IA com critério no trabalho"
+  descricao: "Entenda o que um modelo de linguagem faz e o que ele não faz, escreva bons pedidos, escolha o modelo adequado, proteja os dados da empresa e confira as respostas antes de usar."

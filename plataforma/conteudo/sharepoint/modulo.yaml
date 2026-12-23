@@ -1,0 +1,18 @@
+slug: sharepoint
+titulo: "SharePoint"
+sigla: "SP"
+subtitulo: "Listas e documentos"
+descricao: "Onde ficam documentos e listas das áreas. Listas do SharePoint são uma fonte de dados muito comum para Power Apps e Power Automate, porque não exigem banco de dados."
+area: fontes
+periodo: "Semana 1"
+ordem: 2
+certificacao: "Sem certificação específica; o conteúdo aparece dentro de PL-900."
+conectaCom: [power-apps, power-automate]
+termosPesquisa:
+  - "SharePoint list view threshold"
+  - "SharePoint column types"
+  - "SharePoint permissions inheritance"
+  - "JSON column formatting SharePoint"
+trilha:
+  titulo: "Da primeira lista à fonte de dados"
+  descricao: "Entenda sites, listas e bibliotecas, modele colunas do jeito certo, controle quem vê o quê e prepare a lista \"Solicitações\", que será usada nos módulos de Power Apps e Power Automate."

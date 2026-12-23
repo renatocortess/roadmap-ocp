@@ -1,0 +1,51 @@
+{
+  "name": "plataforma-estudos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plataforma de ensino online com módulos, trilhas e aulas. Front-end em React, back-end em Node.js.",
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,green \"npm run dev -w @plataforma/api\" \"npm run dev -w @plataforma/web\"",
+    "build": "npm run build -w @plataforma/web && npm run build -w @plataforma/api",
+    "vercel-build": "node scripts/publicar-banco.ts && npm run build",
+    "start": "node --env-file-if-exists=.env apps/api/dist/servidor.js",
+    "typecheck": "tsc -b",
+    "lint": "oxlint",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "db:gerar": "npm run db:gerar -w @plataforma/api",
+    "db:migrar": "node --env-file-if-exists=.env apps/api/src/banco/migrar.ts",
+    "db:semear": "node --env-file-if-exists=.env apps/api/src/banco/semear.ts",
+    "db:preparar": "npm run db:migrar && npm run db:semear",
+    "configurar": "node scripts/configurar.ts",
+    "conteudo:validar": "node scripts/conteudo/validar.ts",
+    "conteudo:conferir": "node scripts/conteudo/validar.ts --online"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@playwright/test": "^1.66.1",
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.5",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/supertest": "^7.2.1",
+    "@vitejs/plugin-react": "^6.4.0",
+    "concurrently": "^10.1.0",
+    "drizzle-kit": "^0.31.11",
+    "esbuild": "^0.28.2",
+    "oxlint": "^1.99.0",
+    "supertest": "^7.3.2",
+    "typescript": "~7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
+  }
+}

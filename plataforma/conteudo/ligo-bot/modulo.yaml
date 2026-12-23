@@ -1,0 +1,18 @@
+slug: ligo-bot
+titulo: "Ligo bot"
+sigla: "Lb"
+subtitulo: "Bot de conversa"
+descricao: "Bot de atendimento e conversa. Para estudar, entenda como um bot é desenhado: o que o usuário quer, como a conversa flui, quando passar para um humano e como o bot busca dados em outros sistemas."
+area: ia
+periodo: "Semana 11"
+ordem: 12
+certificacao: "Sem certificação; o conhecimento é da ferramenta e do processo."
+conectaCom: [twilio, oceania, power-automate]
+termosPesquisa:
+  - "chatbot conversation design"
+  - "chatbot intents and entities"
+  - "chatbot human handoff best practices"
+  - "conversational AI metrics"
+trilha:
+  titulo: "Entender e melhorar uma conversa automatizada"
+  descricao: "Observe como o bot é usado hoje, aprenda a desenhar conversas, a passar para uma pessoa na hora certa e a medir se está funcionando. Ao final, você propõe uma melhoria com base em um fluxo real."

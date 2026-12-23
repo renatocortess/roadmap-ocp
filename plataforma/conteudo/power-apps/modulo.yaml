@@ -1,0 +1,19 @@
+slug: power-apps
+titulo: "Power Apps"
+sigla: "Ap"
+subtitulo: "Aplicativos low-code"
+descricao: "Cria aplicativos de negócio rápido, sobre SharePoint, SQL ou Dataverse. É o caminho mais curto entre um processo em planilha e um app que o time usa no celular."
+area: aplicacoes
+periodo: "Semanas 4–5"
+ordem: 4
+certificacao: "Power Platform Fundamentals (PL-900); depois Functional Consultant (PL-200) ou App Maker (PL-100, se ainda estiver ativa)."
+conectaCom: [sharepoint, power-automate, sql-server]
+termosPesquisa:
+  - "Power Apps delegation SharePoint"
+  - "Power Fx Patch function"
+  - "Power Apps gallery filter search"
+  - "Power Apps responsive layout containers"
+  - "Power Apps components"
+trilha:
+  titulo: "Do primeiro app à publicação segura"
+  descricao: "Escolha o tipo certo de app, domine as fórmulas do Power Fx, conecte dados sem cair no limite de delegação e publique por soluções. Ao final, você entrega um app de solicitações que funciona no celular."

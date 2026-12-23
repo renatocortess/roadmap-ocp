@@ -1,0 +1,18 @@
+slug: databricks
+titulo: "Databricks"
+sigla: "DB"
+subtitulo: "Lakehouse para consumo"
+descricao: "Plataforma de dados em larga escala. Aqui o foco é consumir: encontrar a tabela certa no catálogo, consultar via SQL e conectar no Power BI, sem precisar construir pipelines."
+area: fontes
+periodo: "Semana 9"
+ordem: 7
+certificacao: "Databricks Certified Data Analyst Associate, depois de dominar SQL."
+conectaCom: [power-bi, sql-server]
+termosPesquisa:
+  - "Databricks SQL warehouse"
+  - "Unity Catalog three-level namespace"
+  - "Power BI Databricks connector"
+  - "Delta Lake basics"
+trilha:
+  titulo: "Encontrar, consultar e levar para o Power BI"
+  descricao: "Entenda o que é um lakehouse, encontre a tabela certa no Unity Catalog, consulte com SQL e conecte o resultado ao Power BI, sem precisar construir pipelines."

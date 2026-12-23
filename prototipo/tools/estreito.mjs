@@ -1,0 +1,3 @@
+import { medir } from './telas-medidas.mjs'; import { LISTA } from './lista.mjs';
+for (const w of [412, 390, 360, 320]) { let n = 0; const vistos = new Set(); for (const L of LISTA) { const r = medir({ ...L[4], modo: 'celular' }, w, 844); r.avisos.forEach((a) => { if (!vistos.has(a)) { vistos.add(a); n++; console.log(w, L[0], a); } }); } console.log(w + ' px:', n ? n + ' avisos' : 'sem estouro nas ' + LISTA.length + ' telas'); }
+for (const m of ['oceania', 'ligo-bot', 'power-apps', 'html-dash', 'databricks']) for (const t of ['modulo', 'projeto', 'aula']) for (const [w, modo] of [[360, 'celular'], [1360, 'desktop'], [1000, 'desktop']]) { const r = medir({ fluxo: 5, tela: t, mod: m, aula: 3, modo }, w, 844); r.avisos.forEach((a) => console.log(w, m, t, a)); }

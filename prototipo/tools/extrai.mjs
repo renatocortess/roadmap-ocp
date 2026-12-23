@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+const html = fs.readFileSync(process.argv[2], 'utf8');
+const ini = html.indexOf('const L=['), fim = html.indexOf("const K='ocp-roadmap-v1'");
+if (ini < 0 || fim < 0) throw new Error('marcadores não encontrados');
+const { L, S, T } = new Function(html.slice(ini, fim) + '\nreturn {L,S,T};')();
+fs.writeFileSync(process.argv[3], JSON.stringify({ L, S, T }, null, 1));
+const n = S.reduce((a, s) => a + s.topics.length, 0);
+console.log('camadas', L.length, '| módulos', S.length, '| tópicos', n, '| etapas', T.length);
+console.log('links oficiais', S.reduce((a, s) => a + s.links.length, 0), '| termos', S.reduce((a, s) => a + s.kw.length, 0), '| mini-projetos', S.filter(s => s.proj).length);
+for (const t of T) console.log(t.w.padEnd(14), t.t.padEnd(26), 'aulas:', String(t.s.reduce((a, i) => a + S.find(s => s.id === i).topics.length, 0)).padStart(2), 'módulos:', t.s.join(', ') || '(nenhum)');
+const semLink = S.filter(s => !s.links.length).map(s => s.name); console.log('sem links:', semLink.join(', '));
+const naTrilha = new Set(T.flatMap(t => t.s)); console.log('módulos fora da trilha:', S.filter(s => !naTrilha.has(s.id)).map(s => s.name).join(', ') || 'nenhum');

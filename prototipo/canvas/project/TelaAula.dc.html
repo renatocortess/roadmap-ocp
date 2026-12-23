@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Aula com vídeo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap">
+<style>
+body{margin:0}
+.b:hover{filter:brightness(.92)}
+.c:hover{border-color:var(--acao,#0057b8)!important}
+.r:hover{background:var(--suave,#f1f6fb)!important}
+:focus-visible:not(h1){outline:2px solid #ffffff!important;box-shadow:0 0 0 5px #0c1b2a}
+@media (prefers-reduced-motion:no-preference){.barra{transition:width .4s}.c{transition:border-color .15s}}
+[data-tema=escuro]{--fundo:#08131f;--suave:#0d1d2e;--cartao:#0f2133;--linha:#28405a;--linha-forte:#7d93aa;--tinta:#e8eef5;--tinta2:#a9b9ca;--mar:#0b3a6e;--mar-tinta:#ffffff;--mar-tinta2:#c9dbf0;--acao:#7db7ff;--acao-tinta:#06182b;--acao-suave:#12304f;--coral:#ff7a5c;--coral-tinta:#0c1b2a;--ok:#63d6a0;--ok-suave:#10332a;--rev:#f3b95f;--rev-suave:#33280f;--erro:#ff9d8f;--erro-suave:#3a1b1b;--c-fontes:#4cc2c4;--c-integ:#f0a24a;--c-apps:#8fb2ff;--c-viz:#f58ebd;--c-ia:#55c5e3;--c-base:#a9b7c9;--c-tinta:#08131f;--palco:#040d17}
+</style>
+</helmet>
+<div style="min-height: 100vh"><dc-import name="App" tema="{{ tema }}" fluxo="2" tela="aula" mod="git" aula="2" hint-size="100%,1180px"></dc-import></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"$preview":{"width":1360,"height":1180}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { tema: this.props.tema ?? 'claro' };
+  }
+}
+</script>
+</body>
+</html>

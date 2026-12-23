@@ -1,0 +1,17 @@
+slug: projeto-final
+titulo: "Projeto final"
+sigla: "PF"
+subtitulo: "A solução completa"
+descricao: "Junte o que você construiu nos módulos em uma única solução: lista ou tabela, app, fluxo de aprovação e relatório. O objetivo é mostrar que as peças funcionam juntas e explicar ao time por que você escolheu cada uma."
+area: projeto
+periodo: "Semana 12"
+ordem: 14
+certificacao: "Não há certificação para esta etapa. O repositório com os projetos é o seu portfólio."
+conectaCom: [sharepoint, sql-server, power-apps, power-automate, power-bi]
+termosPesquisa:
+  - "software project README best practices"
+  - "Power Platform solution architecture"
+  - "how to present a technical demo"
+trilha:
+  titulo: "Do plano à apresentação"
+  descricao: "Defina o escopo e os critérios de pronto, integre as entregas dos módulos, teste de ponta a ponta, documente e apresente ao time explicando as escolhas."

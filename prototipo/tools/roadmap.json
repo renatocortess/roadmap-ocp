@@ -1,0 +1,1022 @@
+{
+ "L": [
+  {
+   "id": "fontes",
+   "name": "Fontes de dados",
+   "c": "var(--l1)"
+  },
+  {
+   "id": "integ",
+   "name": "Integração e back-end",
+   "c": "var(--l2)"
+  },
+  {
+   "id": "apps",
+   "name": "Aplicações",
+   "c": "var(--l3)"
+  },
+  {
+   "id": "viz",
+   "name": "Visualização",
+   "c": "var(--l4)"
+  },
+  {
+   "id": "ia",
+   "name": "IA e canais de conversa",
+   "c": "var(--l5)"
+  },
+  {
+   "id": "base",
+   "name": "Base",
+   "c": "var(--l0)"
+  }
+ ],
+ "S": [
+  {
+   "id": "sql-server",
+   "ab": "SQL",
+   "name": "SQL Server",
+   "sub": "Banco relacional",
+   "layer": "fontes",
+   "why": "Onde mora boa parte dos dados estruturados. Quase tudo que você construir (app, fluxo, relatório, API) vai ler ou gravar aqui. SQL é a habilidade com mais retorno de toda a trilha.",
+   "link": [
+    "power-bi",
+    "power-apps",
+    "node"
+   ],
+   "topics": [
+    [
+     "SELECT, WHERE, ORDER BY, TOP",
+     "Ler dados e filtrar"
+    ],
+    [
+     "JOINs (INNER, LEFT) e chaves",
+     "Juntar tabelas sem duplicar linhas"
+    ],
+    [
+     "GROUP BY, HAVING e agregações",
+     "SUM, COUNT, AVG por categoria"
+    ],
+    [
+     "Subqueries e CTEs (WITH)",
+     "Quebrar consultas grandes em partes"
+    ],
+    [
+     "Window functions",
+     "ROW_NUMBER, LAG, SUM OVER: ranking e acumulados"
+    ],
+    [
+     "Views e stored procedures",
+     "Como a lógica fica guardada no banco"
+    ],
+    [
+     "INSERT, UPDATE, DELETE com segurança",
+     "Sempre testar com SELECT e usar transação"
+    ],
+    [
+     "Índices e plano de execução (noções)",
+     "Por que uma consulta fica lenta"
+    ]
+   ],
+   "kw": [
+    "T-SQL tutorial",
+    "SQL Server window functions",
+    "CTE SQL Server",
+    "SQL JOIN types explained",
+    "SSMS execution plan"
+   ],
+   "links": [
+    [
+     "Documentação do T-SQL",
+     "https://learn.microsoft.com/pt-br/sql/t-sql/language-reference",
+     "Referência oficial da Microsoft"
+    ],
+    [
+     "Banco de exemplo AdventureWorks",
+     "https://learn.microsoft.com/pt-br/sql/samples/adventureworks-install-configure",
+     "Para praticar sem tocar em produção"
+    ],
+    [
+     "SQL Server Management Studio",
+     "https://learn.microsoft.com/pt-br/ssms/",
+     "Ferramenta principal para escrever consultas"
+    ]
+   ],
+   "cert": "Azure Data Fundamentals (DP-900) cobre os conceitos de dados relacionais.",
+   "proj": "No AdventureWorks, responda 5 perguntas de negócio (top 10 clientes, vendas por mês, produto mais vendido por região, crescimento mês a mês, clientes sem compra no ano) e salve as consultas comentadas."
+  },
+  {
+   "id": "sharepoint",
+   "ab": "SP",
+   "name": "SharePoint",
+   "sub": "Listas e documentos",
+   "layer": "fontes",
+   "why": "Onde ficam documentos e listas das áreas. Listas do SharePoint são uma fonte de dados muito comum para Power Apps e Power Automate, porque não exigem banco de dados.",
+   "link": [
+    "power-apps",
+    "power-automate"
+   ],
+   "topics": [
+    [
+     "Sites, bibliotecas e listas",
+     "Diferença entre cada um"
+    ],
+    [
+     "Colunas e tipos",
+     "Texto, escolha, pesquisa (lookup), pessoa, data"
+    ],
+    [
+     "Exibições, filtros e formatação",
+     "Views para cada público"
+    ],
+    [
+     "Permissões e herança",
+     "Quem vê o quê, e por que não quebrar herança à toa"
+    ],
+    [
+     "Limite de 5.000 itens por exibição",
+     "Indexar colunas e filtrar antes"
+    ],
+    [
+     "SharePoint como fonte do Power Apps",
+     "Delegação e colunas complexas"
+    ],
+    [
+     "Integração com Teams",
+     "Arquivos do canal são do SharePoint"
+    ]
+   ],
+   "kw": [
+    "SharePoint list view threshold",
+    "SharePoint column types",
+    "SharePoint permissions inheritance",
+    "JSON column formatting SharePoint"
+   ],
+   "links": [
+    [
+     "Documentação do SharePoint",
+     "https://learn.microsoft.com/pt-br/sharepoint/",
+     "Visão geral e administração"
+    ],
+    [
+     "Formatação de colunas com JSON",
+     "https://learn.microsoft.com/pt-br/sharepoint/dev/declarative-customization/column-formatting",
+     "Deixa listas legíveis sem código"
+    ]
+   ],
+   "cert": "Sem certificação específica; o conteúdo aparece dentro de PL-900.",
+   "proj": "Crie uma lista de \"Solicitações\" com título, solicitante (pessoa), status (escolha), data e área (lookup). Monte duas exibições: \"Minhas abertas\" e \"Todas por status\"."
+  },
+  {
+   "id": "databricks",
+   "ab": "DB",
+   "name": "Databricks",
+   "sub": "Lakehouse (consumo)",
+   "layer": "fontes",
+   "why": "Plataforma de dados em larga escala. Aqui o foco é consumir: encontrar a tabela certa no catálogo, consultar via SQL e conectar no Power BI, sem precisar construir pipelines.",
+   "link": [
+    "power-bi",
+    "sql-server"
+   ],
+   "topics": [
+    [
+     "O que é lakehouse e Delta Lake",
+     "Arquivos + tabelas com transações"
+    ],
+    [
+     "Unity Catalog: catálogo.schema.tabela",
+     "Como achar e entender um dado"
+    ],
+    [
+     "SQL Warehouse e editor SQL",
+     "Rodar consultas sem notebook"
+    ],
+    [
+     "Ler um notebook",
+     "Células SQL e Python, sem medo"
+    ],
+    [
+     "Conectar Power BI ao Databricks",
+     "Conector nativo, Import vs DirectQuery"
+    ],
+    [
+     "Acessos e tokens",
+     "Pedir ao time; nunca compartilhar token"
+    ]
+   ],
+   "kw": [
+    "Databricks SQL warehouse",
+    "Unity Catalog three-level namespace",
+    "Power BI Databricks connector",
+    "Delta Lake basics"
+   ],
+   "links": [
+    [
+     "Documentação da Databricks",
+     "https://docs.databricks.com/",
+     "Referência oficial"
+    ],
+    [
+     "Databricks Academy",
+     "https://www.databricks.com/learn/training/home",
+     "Cursos gratuitos de introdução"
+    ],
+    [
+     "Conectar Power BI ao Databricks",
+     "https://learn.microsoft.com/pt-br/azure/databricks/partners/bi/power-bi",
+     "Passo a passo do conector"
+    ]
+   ],
+   "cert": "Databricks Certified Data Analyst Associate, depois de dominar SQL.",
+   "proj": "Com o acesso liberado, encontre uma tabela no catálogo, documente suas colunas, faça 3 consultas no editor SQL e leve uma delas para um relatório no Power BI."
+  },
+  {
+   "id": "power-automate",
+   "ab": "PA",
+   "name": "Power Automate",
+   "sub": "Fluxos e integrações",
+   "layer": "integ",
+   "why": "Automatiza o que hoje é manual: aprovações, e-mails, mover arquivos, copiar dados entre sistemas. É a \"cola\" entre SharePoint, Teams, Outlook, SQL e Power Apps.",
+   "link": [
+    "power-apps",
+    "sharepoint",
+    "sql-server"
+   ],
+   "topics": [
+    [
+     "Gatilhos: automático, instantâneo, agendado",
+     "O que dispara o fluxo"
+    ],
+    [
+     "Ações e conectores",
+     "Padrão, premium e personalizados"
+    ],
+    [
+     "Conteúdo dinâmico e expressões",
+     "utcNow, formatDateTime, concat, if"
+    ],
+    [
+     "Variáveis, condições, Switch",
+     "Lógica básica"
+    ],
+    [
+     "Apply to each e filtros",
+     "Percorrer listas sem estourar limites"
+    ],
+    [
+     "Aprovações",
+     "Fluxo de aprovação com Teams e e-mail"
+    ],
+    [
+     "Tratamento de erros",
+     "Escopos Try/Catch e \"Configurar execução após\""
+    ],
+    [
+     "Soluções e ambientes",
+     "Dev, teste e produção; nunca editar em produção"
+    ],
+    [
+     "Fluxos de nuvem vs Desktop (RPA)",
+     "Quando cada um faz sentido"
+    ]
+   ],
+   "kw": [
+    "Power Automate expressions",
+    "Power Automate try catch scope",
+    "configure run after",
+    "Power Automate apply to each performance",
+    "Power Automate approval Teams"
+   ],
+   "links": [
+    [
+     "Documentação do Power Automate",
+     "https://learn.microsoft.com/pt-br/power-automate/",
+     "Referência oficial"
+    ],
+    [
+     "Trilhas no Microsoft Learn",
+     "https://learn.microsoft.com/pt-br/training/powerplatform/power-automate",
+     "Módulos gratuitos com exercícios"
+    ],
+    [
+     "Referência de funções de expressão",
+     "https://learn.microsoft.com/pt-br/azure/logic-apps/workflow-definition-language-functions-reference",
+     "As mesmas funções do Logic Apps"
+    ],
+    [
+     "Power Platform Community",
+     "https://community.powerplatform.com/",
+     "Fórum para dúvidas"
+    ]
+   ],
+   "cert": "Power Platform Fundamentals (PL-900) como primeira; Functional Consultant (PL-200) depois.",
+   "proj": "Quando um item for criado na lista \"Solicitações\", enviar aprovação ao gestor, atualizar o status conforme a resposta e avisar o solicitante no Teams. Inclua um escopo de erro que notifica você."
+  },
+  {
+   "id": "node",
+   "ab": "JS",
+   "name": "Node.js",
+   "sub": "APIs e scripts",
+   "layer": "integ",
+   "why": "JavaScript no servidor. Usado para APIs que entregam dados ao React ou a dashboards, e para scripts de integração que vão além do que o Power Automate faz bem.",
+   "link": [
+    "react",
+    "sql-server",
+    "html-dash"
+   ],
+   "topics": [
+    [
+     "Runtime, npm e package.json",
+     "Instalar e rodar um projeto"
+    ],
+    [
+     "Módulos (import/export)",
+     "Organizar o código"
+    ],
+    [
+     "async/await e Promises",
+     "Base de toda chamada a banco ou API"
+    ],
+    [
+     "Express: rotas e middlewares",
+     "Montar uma API REST"
+    ],
+    [
+     "Conectar ao SQL Server (pacote mssql)",
+     "Consultas parametrizadas, nunca concatenar texto"
+    ],
+    [
+     "Variáveis de ambiente (.env)",
+     "Senhas fora do código e fora do Git"
+    ],
+    [
+     "Tratamento de erros e logs",
+     "Saber o que quebrou"
+    ],
+    [
+     "Autenticação (noções)",
+     "Tokens e Microsoft Entra ID"
+    ]
+   ],
+   "kw": [
+    "Node.js Express REST API",
+    "node mssql parameterized query",
+    "async await JavaScript",
+    "dotenv environment variables"
+   ],
+   "links": [
+    [
+     "Aprender Node.js",
+     "https://nodejs.org/en/learn",
+     "Guia oficial"
+    ],
+    [
+     "Express",
+     "https://expressjs.com/",
+     "Framework de API mais usado"
+    ],
+    [
+     "Pacote mssql",
+     "https://www.npmjs.com/package/mssql",
+     "Driver para SQL Server"
+    ]
+   ],
+   "cert": "Sem certificação central; o portfólio no Git conta mais.",
+   "proj": "API com duas rotas: GET /solicitacoes (lista do SQL com filtro por status) e POST /solicitacoes (insere com validação). Credenciais no .env, que fica no .gitignore."
+  },
+  {
+   "id": "power-apps",
+   "ab": "Ap",
+   "name": "Power Apps",
+   "sub": "Apps low-code",
+   "layer": "apps",
+   "why": "Cria aplicativos de negócio rápido, sobre SharePoint, SQL ou Dataverse. É o caminho mais curto entre um processo em planilha e um app que o time usa no celular.",
+   "link": [
+    "sharepoint",
+    "power-automate",
+    "sql-server"
+   ],
+   "topics": [
+    [
+     "Canvas vs model-driven",
+     "Quando usar cada tipo"
+    ],
+    [
+     "Power Fx: a linguagem das fórmulas",
+     "Parecido com Excel, mas com estado"
+    ],
+    [
+     "Telas, controles e navegação",
+     "Navigate, layouts responsivos"
+    ],
+    [
+     "Galerias e formulários",
+     "Listar, editar e criar registros"
+    ],
+    [
+     "Fontes de dados",
+     "SharePoint, SQL Server, Dataverse"
+    ],
+    [
+     "Delegação",
+     "O aviso amarelo e por que ele importa"
+    ],
+    [
+     "Variáveis e coleções",
+     "Set, UpdateContext, ClearCollect"
+    ],
+    [
+     "Patch e validação",
+     "Gravar dados com controle"
+    ],
+    [
+     "Componentes reutilizáveis",
+     "Cabeçalho, menu, botões padrão"
+    ],
+    [
+     "Chamar Power Automate pelo app",
+     "Lógica pesada fora do app"
+    ],
+    [
+     "Soluções e ambientes (ALM)",
+     "Publicar sem quebrar o que está em uso"
+    ]
+   ],
+   "kw": [
+    "Power Apps delegation SharePoint",
+    "Power Fx Patch function",
+    "Power Apps gallery filter search",
+    "Power Apps responsive layout containers",
+    "Power Apps components"
+   ],
+   "links": [
+    [
+     "Documentação do Power Apps",
+     "https://learn.microsoft.com/pt-br/power-apps/",
+     "Referência oficial"
+    ],
+    [
+     "Visão geral do Power Fx",
+     "https://learn.microsoft.com/pt-br/power-platform/power-fx/overview",
+     "Linguagem de fórmulas"
+    ],
+    [
+     "Trilhas no Microsoft Learn",
+     "https://learn.microsoft.com/pt-br/training/powerplatform/power-apps",
+     "Módulos gratuitos com exercícios"
+    ],
+    [
+     "Power Platform Community",
+     "https://community.powerplatform.com/",
+     "Fórum para dúvidas"
+    ]
+   ],
+   "cert": "Power Platform Fundamentals (PL-900); depois Functional Consultant (PL-200) ou App Maker (PL-100, se ainda estiver ativa).",
+   "proj": "App canvas sobre a lista \"Solicitações\": tela de lista com busca e filtro por status, tela de detalhe e formulário de nova solicitação que dispara o fluxo de aprovação."
+  },
+  {
+   "id": "react",
+   "ab": "Re",
+   "name": "React",
+   "sub": "Front-end web",
+   "layer": "apps",
+   "why": "Biblioteca para interfaces web quando o low-code não basta: telas mais ricas, controle total do visual, integração com APIs próprias em Node.",
+   "link": [
+    "node",
+    "html-dash"
+   ],
+   "topics": [
+    [
+     "JavaScript moderno",
+     "let/const, arrow functions, destructuring, map/filter"
+    ],
+    [
+     "Componentes e JSX",
+     "Pensar a tela em peças"
+    ],
+    [
+     "Props e state",
+     "Dados que entram e dados que mudam"
+    ],
+    [
+     "Hooks: useState e useEffect",
+     "Estado e efeitos colaterais"
+    ],
+    [
+     "Listas, chaves e formulários",
+     "Renderizar dados e capturar entrada"
+    ],
+    [
+     "Consumir API com fetch",
+     "Loading, erro e dados"
+    ],
+    [
+     "Roteamento",
+     "Várias páginas num app"
+    ],
+    [
+     "Projeto com Vite",
+     "Criar, rodar e gerar build"
+    ]
+   ],
+   "kw": [
+    "React useEffect fetch data",
+    "React controlled form",
+    "React key prop list",
+    "Vite React setup"
+   ],
+   "links": [
+    [
+     "Aprender React",
+     "https://react.dev/learn",
+     "Tutorial oficial, o melhor ponto de partida"
+    ],
+    [
+     "Vite",
+     "https://vite.dev/guide/",
+     "Criar e rodar projetos"
+    ],
+    [
+     "MDN JavaScript",
+     "https://developer.mozilla.org/pt-BR/docs/Web/JavaScript",
+     "Referência de JavaScript"
+    ]
+   ],
+   "cert": "Sem certificação central; publique o projeto no Git.",
+   "proj": "Tela React que consome a API Node de solicitações: tabela com filtro por status, formulário de criação e mensagens de carregando e erro."
+  },
+  {
+   "id": "power-bi",
+   "ab": "BI",
+   "name": "Power BI",
+   "sub": "Relatórios e análise",
+   "layer": "viz",
+   "why": "Onde os dados viram decisão. Conecta SQL Server, SharePoint, Databricks e planilhas, modela tudo num só lugar e publica relatórios com atualização automática.",
+   "link": [
+    "sql-server",
+    "databricks",
+    "sharepoint"
+   ],
+   "topics": [
+    [
+     "Power BI Desktop e Service",
+     "Onde se cria e onde se publica"
+    ],
+    [
+     "Power Query (M)",
+     "Limpar e transformar dados antes de modelar"
+    ],
+    [
+     "Modelo estrela",
+     "Tabelas fato e dimensão"
+    ],
+    [
+     "Relacionamentos e cardinalidade",
+     "Direção de filtro, 1:N"
+    ],
+    [
+     "DAX: medidas vs colunas calculadas",
+     "Prefira medidas"
+    ],
+    [
+     "CALCULATE e contexto de filtro",
+     "O conceito central do DAX"
+    ],
+    [
+     "Inteligência de tempo",
+     "Tabela calendário, YTD, mês anterior"
+    ],
+    [
+     "Visuais e storytelling",
+     "Menos gráficos, mais clareza"
+    ],
+    [
+     "Workspaces, gateway e atualização",
+     "Dados on-premises precisam de gateway"
+    ],
+    [
+     "Segurança em nível de linha (RLS)",
+     "Cada um vê só o seu"
+    ]
+   ],
+   "kw": [
+    "Power BI star schema",
+    "DAX CALCULATE filter context",
+    "Power Query M tutorial",
+    "Power BI date table",
+    "Power BI row level security"
+   ],
+   "links": [
+    [
+     "Documentação do Power BI",
+     "https://learn.microsoft.com/pt-br/power-bi/",
+     "Referência oficial"
+    ],
+    [
+     "DAX Guide",
+     "https://dax.guide/",
+     "Todas as funções DAX com exemplos"
+    ],
+    [
+     "SQLBI",
+     "https://www.sqlbi.com/",
+     "Artigos de referência sobre DAX e modelagem"
+    ],
+    [
+     "Trilhas no Microsoft Learn",
+     "https://learn.microsoft.com/pt-br/training/powerplatform/power-bi",
+     "Módulos gratuitos"
+    ]
+   ],
+   "cert": "Power BI Data Analyst (PL-300): a certificação mais valorizada desta trilha.",
+   "proj": "Relatório sobre o AdventureWorks: modelo estrela com tabela calendário, medidas de vendas, margem e crescimento mês a mês, uma página executiva e uma de detalhe com filtros."
+  },
+  {
+   "id": "html-dash",
+   "ab": "<>",
+   "name": "Dashboards HTML",
+   "sub": "Painéis web interativos",
+   "layer": "viz",
+   "why": "Painéis leves em HTML, CSS e JavaScript, para quando um relatório Power BI é pesado demais ou precisa de um visual sob medida, como esta própria página.",
+   "link": [
+    "node",
+    "react"
+   ],
+   "topics": [
+    [
+     "HTML semântico",
+     "header, main, section, table"
+    ],
+    [
+     "CSS: Flexbox e Grid",
+     "Layouts que se adaptam ao celular"
+    ],
+    [
+     "JavaScript no DOM",
+     "Selecionar, criar e atualizar elementos"
+    ],
+    [
+     "Gráficos com Chart.js",
+     "Barras, linhas, rosca"
+    ],
+    [
+     "Consumir JSON de uma API",
+     "fetch e renderização"
+    ],
+    [
+     "Responsividade e acessibilidade",
+     "Contraste, teclado, telas pequenas"
+    ],
+    [
+     "Publicação",
+     "Onde hospedar: alinhar com o time"
+    ]
+   ],
+   "kw": [
+    "CSS grid layout tutorial",
+    "Chart.js getting started",
+    "fetch JSON render table JavaScript",
+    "responsive dashboard CSS"
+   ],
+   "links": [
+    [
+     "MDN Web Docs",
+     "https://developer.mozilla.org/pt-BR/",
+     "Referência de HTML, CSS e JS"
+    ],
+    [
+     "Chart.js",
+     "https://www.chartjs.org/docs/latest/",
+     "Biblioteca de gráficos"
+    ],
+    [
+     "CSS Grid (MDN)",
+     "https://developer.mozilla.org/pt-BR/docs/Web/CSS/CSS_grid_layout",
+     "Guia de layout"
+    ]
+   ],
+   "cert": "Sem certificação; vale o portfólio.",
+   "proj": "Painel de uma página com 3 números-chave e 2 gráficos alimentados pela API Node, funcionando bem no celular."
+  },
+  {
+   "id": "oceania",
+   "ab": "Oc",
+   "name": "Oceania",
+   "sub": "IA da empresa",
+   "layer": "ia",
+   "why": "A plataforma interna de IA, com vários modelos. Serve para estudar, explicar código e erros, resumir documentos e acelerar tarefas, dentro das regras de uso de dados da empresa.",
+   "link": [
+    "ligo-bot",
+    "node",
+    "power-automate"
+   ],
+   "topics": [
+    [
+     "O que é um LLM e o que ele não é",
+     "Prevê texto; não consulta a verdade"
+    ],
+    [
+     "Escrever bons prompts",
+     "Contexto, objetivo, formato da resposta e exemplos"
+    ],
+    [
+     "Escolher o modelo para a tarefa",
+     "Rápido para o simples, mais capaz para raciocínio e código"
+    ],
+    [
+     "Política de dados",
+     "O que pode e o que não pode ser colado: confirmar com o mentor"
+    ],
+    [
+     "Conferir respostas",
+     "Checar na documentação, testar o código, desconfiar de números"
+    ],
+    [
+     "IA para estudar",
+     "Peça para explicar um DAX, um JOIN ou um erro passo a passo"
+    ],
+    [
+     "Integrações e automações",
+     "Se há API ou conector disponível: alinhar com o time"
+    ]
+   ],
+   "kw": [
+    "prompt engineering best practices",
+    "LLM hallucination how to verify",
+    "how to explain code with AI",
+    "AI responsible use guidelines"
+   ],
+   "links": [
+    [
+     "Azure AI Fundamentals (AI-900)",
+     "https://learn.microsoft.com/pt-br/credentials/certifications/azure-ai-fundamentals/",
+     "Conceitos de IA e IA generativa"
+    ],
+    [
+     "Guia de engenharia de prompt",
+     "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview",
+     "Técnicas que valem para qualquer modelo"
+    ]
+   ],
+   "cert": "Azure AI Fundamentals (AI-900) para a base conceitual.",
+   "proj": "Use o Oceania para explicar três consultas SQL e duas medidas DAX dos seus mini-projetos. Compare as respostas de dois modelos e anote onde cada um errou ou acertou."
+  },
+  {
+   "id": "ligo-bot",
+   "ab": "Lb",
+   "name": "Ligo bot",
+   "sub": "Bot de conversa",
+   "layer": "ia",
+   "why": "Bot de atendimento e conversa. Para estudar, entenda como um bot é desenhado: o que o usuário quer, como a conversa flui, quando passar para um humano e como o bot busca dados em outros sistemas.",
+   "link": [
+    "twilio",
+    "oceania",
+    "power-automate"
+   ],
+   "topics": [
+    [
+     "Como o bot é usado hoje",
+     "Quem conversa com ele, em qual canal, para quê"
+    ],
+    [
+     "Intenções e entidades",
+     "O que o usuário quer e os dados que ele informa"
+    ],
+    [
+     "Desenho de fluxos de conversa",
+     "Caminho feliz, perguntas de esclarecimento, saídas"
+    ],
+    [
+     "Transferência para humano",
+     "Quando e como o bot passa a conversa adiante"
+    ],
+    [
+     "Integração com APIs e fluxos",
+     "Buscar e gravar dados em outros sistemas"
+    ],
+    [
+     "Métricas",
+     "Taxa de resolução, abandono, perguntas sem resposta"
+    ]
+   ],
+   "kw": [
+    "chatbot conversation design",
+    "chatbot intents and entities",
+    "chatbot human handoff best practices",
+    "conversational AI metrics"
+   ],
+   "links": [],
+   "cert": "Sem certificação; o conhecimento é da ferramenta e do processo.",
+   "proj": "Mapeie em um diagrama um fluxo real do bot: entrada, perguntas, integrações e saídas. Proponha uma melhoria e apresente ao mentor."
+  },
+  {
+   "id": "twilio",
+   "ab": "Tw",
+   "name": "Twilio",
+   "sub": "SMS, WhatsApp e voz",
+   "layer": "ia",
+   "why": "Plataforma de APIs de comunicação: envia e recebe SMS, WhatsApp e chamadas de voz. É o canal por onde bots e sistemas falam com as pessoas.",
+   "link": [
+    "ligo-bot",
+    "node",
+    "power-automate"
+   ],
+   "topics": [
+    [
+     "Console, números e remetentes",
+     "Onde ficam configurações e logs"
+    ],
+    [
+     "Enviar mensagem pela API",
+     "SMS e WhatsApp com Node ou HTTP"
+    ],
+    [
+     "Webhooks",
+     "Receber mensagens e status de entrega"
+    ],
+    [
+     "Regras do WhatsApp",
+     "Templates aprovados e janela de 24 horas"
+    ],
+    [
+     "Studio e Functions",
+     "Fluxos visuais e código sem servidor"
+    ],
+    [
+     "Segurança",
+     "Account SID e Auth Token fora do código; validar assinatura do webhook"
+    ],
+    [
+     "Logs e custos",
+     "Investigar falhas e entender a cobrança"
+    ]
+   ],
+   "kw": [
+    "Twilio send WhatsApp message Node.js",
+    "Twilio webhook signature validation",
+    "Twilio Studio flow",
+    "WhatsApp 24 hour session window template"
+   ],
+   "links": [
+    [
+     "Documentação da Twilio",
+     "https://www.twilio.com/docs",
+     "Referência oficial"
+    ],
+    [
+     "WhatsApp na Twilio",
+     "https://www.twilio.com/docs/whatsapp",
+     "Templates, sandbox e envio"
+    ],
+    [
+     "Twilio Studio",
+     "https://www.twilio.com/docs/studio",
+     "Fluxos visuais de conversa"
+    ]
+   ],
+   "cert": "Sem certificação central.",
+   "proj": "No sandbox de WhatsApp, envie uma mensagem a partir da API Node e receba a resposta num webhook que grava no SQL. Credenciais no .env."
+  },
+  {
+   "id": "git",
+   "ab": "Gi",
+   "name": "Git e versionamento",
+   "sub": "Base para código",
+   "layer": "base",
+   "why": "Todo código (Node, React, HTML, scripts SQL) é versionado. Saber commitar, criar branch e abrir pull request é pré-requisito para trabalhar em time.",
+   "link": [
+    "node",
+    "react",
+    "html-dash"
+   ],
+   "topics": [
+    [
+     "clone, add, commit, push, pull",
+     "O ciclo do dia a dia"
+    ],
+    [
+     "Branches e merge",
+     "Trabalhar sem atrapalhar ninguém"
+    ],
+    [
+     "Pull requests e revisão",
+     "Como o código entra no principal"
+    ],
+    [
+     ".gitignore e segredos",
+     "O que nunca vai para o repositório"
+    ],
+    [
+     "Resolver conflitos",
+     "Sem pânico"
+    ]
+   ],
+   "kw": [
+    "git branching tutorial",
+    "git merge conflict resolve",
+    "pull request best practices",
+    "gitignore node"
+   ],
+   "links": [
+    [
+     "Livro Pro Git (pt-BR)",
+     "https://git-scm.com/book/pt-br/v2",
+     "Gratuito e completo"
+    ],
+    [
+     "Learn Git Branching",
+     "https://learngitbranching.js.org/?locale=pt_BR",
+     "Exercícios visuais interativos"
+    ]
+   ],
+   "cert": "Sem certificação.",
+   "proj": "Crie um repositório para os projetos da trilha, um branch por mini-projeto e abra um pull request para revisão do mentor."
+  }
+ ],
+ "T": [
+  {
+   "w": "Semana 1",
+   "t": "Chegada e base",
+   "d": "Acessos, ferramentas, Git e SharePoint. Conhecer as áreas e onde os dados vivem.",
+   "s": [
+    "git",
+    "sharepoint"
+   ],
+   "c": "var(--l0)"
+  },
+  {
+   "w": "Semanas 2–3",
+   "t": "SQL",
+   "d": "A fundação de tudo. Pratique todo dia no AdventureWorks.",
+   "s": [
+    "sql-server"
+   ],
+   "c": "var(--l1)"
+  },
+  {
+   "w": "Semanas 4–5",
+   "t": "Power Apps",
+   "d": "Primeiro app sobre a lista de solicitações.",
+   "s": [
+    "power-apps"
+   ],
+   "c": "var(--l3)"
+  },
+  {
+   "w": "Semana 6",
+   "t": "Power Automate",
+   "d": "Fluxo de aprovação ligado ao app.",
+   "s": [
+    "power-automate"
+   ],
+   "c": "var(--l2)"
+  },
+  {
+   "w": "Semanas 7–8",
+   "t": "Power BI",
+   "d": "Modelagem, DAX e o primeiro relatório publicado.",
+   "s": [
+    "power-bi"
+   ],
+   "c": "var(--l4)"
+  },
+  {
+   "w": "Semana 9",
+   "t": "Databricks",
+   "d": "Consumir dados do lakehouse e levar ao Power BI.",
+   "s": [
+    "databricks"
+   ],
+   "c": "var(--l1)"
+  },
+  {
+   "w": "Semana 10",
+   "t": "Web: Node, React e HTML",
+   "d": "API, tela e painel sobre os mesmos dados.",
+   "s": [
+    "node",
+    "react",
+    "html-dash"
+   ],
+   "c": "var(--l3)"
+  },
+  {
+   "w": "Semana 11",
+   "t": "IA e canais",
+   "d": "Usar bem o Oceania, entender o Ligo bot e enviar a primeira mensagem pela Twilio.",
+   "s": [
+    "oceania",
+    "ligo-bot",
+    "twilio"
+   ],
+   "c": "var(--l5)"
+  },
+  {
+   "w": "Semana 12",
+   "t": "Projeto final",
+   "d": "Apresente ao time a solução completa: lista ou tabela, app, fluxo e relatório. Explique as escolhas.",
+   "s": [],
+   "c": "var(--acc)"
+  }
+ ]
+}

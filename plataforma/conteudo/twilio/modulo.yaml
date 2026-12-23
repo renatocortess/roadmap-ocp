@@ -1,0 +1,18 @@
+slug: twilio
+titulo: "Twilio"
+sigla: "Tw"
+subtitulo: "SMS, WhatsApp e voz"
+descricao: "Plataforma de APIs de comunicação: envia e recebe SMS, WhatsApp e chamadas de voz. É o canal por onde bots e sistemas falam com as pessoas."
+area: ia
+periodo: "Semana 11"
+ordem: 13
+certificacao: "Sem certificação central."
+conectaCom: [ligo-bot, nodejs, power-automate]
+termosPesquisa:
+  - "Twilio send WhatsApp message Node.js"
+  - "Twilio webhook signature validation"
+  - "Twilio Studio flow"
+  - "WhatsApp 24 hour session window template"
+trilha:
+  titulo: "Da primeira mensagem ao webhook seguro"
+  descricao: "Conheça o console, envie mensagens pela API, receba respostas por webhook, entenda as regras do WhatsApp e proteja as credenciais. Ao final, uma mensagem sai da sua API e a resposta é gravada no SQL Server."

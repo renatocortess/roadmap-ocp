@@ -1,0 +1,479 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-23T17:36:21Z"
+ },
+ "title": "Plataforma de aprendizado: protótipo",
+ "launch": {
+  "view": "canvas",
+  "page": "prototipo"
+ },
+ "pages": [
+  {
+   "id": "prototipo",
+   "name": "Protótipo"
+  },
+  {
+   "id": "telas",
+   "name": "Telas"
+  },
+  {
+   "id": "celular",
+   "name": "Celular"
+  },
+  {
+   "id": "estados",
+   "name": "Estados"
+  },
+  {
+   "id": "componentes",
+   "name": "Componentes"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1360,
+   "h": 900,
+   "title": "Fluxo 1: encontrar a trilha e começar",
+   "page": "prototipo",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Fluxo2.dc.html": {
+   "x": 1440,
+   "y": 0,
+   "w": 1360,
+   "h": 900,
+   "title": "Fluxo 2: assistir e continuar de onde parou",
+   "page": "prototipo",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Fluxo3.dc.html": {
+   "x": 2880,
+   "y": 0,
+   "w": 1360,
+   "h": 1380,
+   "title": "Fluxo 3: fazer um exercício e ver o retorno",
+   "page": "prototipo",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Fluxo4.dc.html": {
+   "x": 4320,
+   "y": 0,
+   "w": 1360,
+   "h": 1180,
+   "title": "Fluxo 4: concluir o módulo e ver o progresso",
+   "page": "prototipo",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Celular.dc.html": {
+   "x": 5760,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Celular: todos os fluxos",
+   "page": "prototipo",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "Mapa.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1496,
+   "h": 672,
+   "title": "Mapa de telas",
+   "page": "telas",
+   "is_interactive": true
+  },
+  "TelaPrimeiroAcesso.dc.html": {
+   "x": 0,
+   "y": 792,
+   "w": 1360,
+   "h": 840,
+   "title": "Início, primeiro acesso",
+   "page": "telas",
+   "expand": "fill"
+  },
+  "TelaInicio.dc.html": {
+   "x": 1440,
+   "y": 792,
+   "w": 1360,
+   "h": 880,
+   "title": "Início, no meio da trilha",
+   "page": "telas",
+   "expand": "fill"
+  },
+  "TelaCatalogo.dc.html": {
+   "x": 2880,
+   "y": 792,
+   "w": 1360,
+   "h": 1200,
+   "title": "Trilhas e módulos",
+   "page": "telas",
+   "expand": "fill"
+  },
+  "TelaTrilha.dc.html": {
+   "x": 4320,
+   "y": 792,
+   "w": 1360,
+   "h": 2020,
+   "title": "Trilha",
+   "page": "telas",
+   "expand": "fill"
+  },
+  "TelaModulo.dc.html": {
+   "x": 5760,
+   "y": 792,
+   "w": 1360,
+   "h": 1200,
+   "title": "Módulo",
+   "page": "telas",
+   "expand": "fill"
+  },
+  "TelaPerfil.dc.html": {
+   "x": 7200,
+   "y": 792,
+   "w": 1360,
+   "h": 760,
+   "title": "Perfil e preferências",
+   "page": "telas",
+   "expand": "fill"
+  },
+  "TelaAula.dc.html": {
+   "x": 0,
+   "y": 2932,
+   "w": 1360,
+   "h": 1180,
+   "title": "Aula com vídeo",
+   "page": "telas",
+   "expand": "fill"
+  },
+  "TelaAulaEscura.dc.html": {
+   "x": 1440,
+   "y": 2932,
+   "w": 1360,
+   "h": 1180,
+   "title": "Aula, tema escuro",
+   "page": "telas",
+   "expand": "fill"
+  },
+  "TelaMiniProjeto.dc.html": {
+   "x": 2880,
+   "y": 2932,
+   "w": 1360,
+   "h": 920,
+   "title": "Mini-projeto, antes do envio",
+   "page": "telas",
+   "expand": "fill"
+  },
+  "TelaRetorno.dc.html": {
+   "x": 4320,
+   "y": 2932,
+   "w": 1360,
+   "h": 1080,
+   "title": "Mini-projeto, retorno do mentor",
+   "page": "telas",
+   "expand": "fill"
+  },
+  "TelaProgresso.dc.html": {
+   "x": 5760,
+   "y": 2932,
+   "w": 1360,
+   "h": 1280,
+   "title": "Progresso e histórico",
+   "page": "telas",
+   "expand": "fill"
+  },
+  "CelInicio.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 1332,
+   "title": "Início",
+   "page": "celular",
+   "radius": 28
+  },
+  "CelCatalogo.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 2636,
+   "title": "Trilhas e módulos",
+   "page": "celular",
+   "radius": 28
+  },
+  "CelModulo.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 2368,
+   "title": "Módulo",
+   "page": "celular",
+   "radius": 28
+  },
+  "CelAula.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 2072,
+   "title": "Aula com vídeo",
+   "page": "celular",
+   "radius": 28
+  },
+  "CelRetorno.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 1908,
+   "title": "Mini-projeto, retorno",
+   "page": "celular",
+   "radius": 28
+  },
+  "CelProgresso.dc.html": {
+   "x": 2350,
+   "y": 0,
+   "w": 390,
+   "h": 2508,
+   "title": "Progresso",
+   "page": "celular",
+   "radius": 28
+  },
+  "EstadoCarregando.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1360,
+   "h": 760,
+   "title": "Carregando",
+   "page": "estados",
+   "expand": "fill"
+  },
+  "EstadoVazio.dc.html": {
+   "x": 1440,
+   "y": 0,
+   "w": 1360,
+   "h": 760,
+   "title": "Vazio: busca sem resultado",
+   "page": "estados",
+   "expand": "fill"
+  },
+  "EstadoSemVideo.dc.html": {
+   "x": 2880,
+   "y": 0,
+   "w": 1360,
+   "h": 1320,
+   "title": "Vazio: aula sem vídeo",
+   "page": "estados",
+   "expand": "fill"
+  },
+  "EstadoErroVideo.dc.html": {
+   "x": 4320,
+   "y": 0,
+   "w": 1360,
+   "h": 940,
+   "title": "Erro: vídeo não carregou",
+   "page": "estados",
+   "expand": "fill"
+  },
+  "EstadoErroEnvio.dc.html": {
+   "x": 0,
+   "y": 1440,
+   "w": 1360,
+   "h": 960,
+   "title": "Erro: envio sem link",
+   "page": "estados",
+   "expand": "fill"
+  },
+  "EstadoRevisao.dc.html": {
+   "x": 1440,
+   "y": 1440,
+   "w": 1360,
+   "h": 780,
+   "title": "Em revisão",
+   "page": "estados",
+   "expand": "fill"
+  },
+  "EstadoBloqueado.dc.html": {
+   "x": 2880,
+   "y": 1440,
+   "w": 1360,
+   "h": 800,
+   "title": "Bloqueado: falta uma entrega",
+   "page": "estados",
+   "expand": "fill"
+  },
+  "EstadoConcluido.dc.html": {
+   "x": 4320,
+   "y": 1440,
+   "w": 1360,
+   "h": 760,
+   "title": "Módulo concluído",
+   "page": "estados",
+   "expand": "fill"
+  },
+  "Componentes.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1360,
+   "h": 3440,
+   "title": "Componentes e estilo",
+   "page": "componentes",
+   "expand": "fill"
+  },
+  "App.dc.html": {
+   "x": 1440,
+   "y": 0,
+   "w": 1360,
+   "h": 900,
+   "title": "App (base de todas as telas)",
+   "page": "componentes",
+   "expand": "fill"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Fluxo2.dc.html",
+  "Fluxo3.dc.html",
+  "Fluxo4.dc.html",
+  "Celular.dc.html",
+  "Mapa.dc.html",
+  "TelaPrimeiroAcesso.dc.html",
+  "TelaInicio.dc.html",
+  "TelaCatalogo.dc.html",
+  "TelaTrilha.dc.html",
+  "TelaModulo.dc.html",
+  "TelaPerfil.dc.html",
+  "TelaAula.dc.html",
+  "TelaAulaEscura.dc.html",
+  "TelaMiniProjeto.dc.html",
+  "TelaRetorno.dc.html",
+  "TelaProgresso.dc.html",
+  "CelInicio.dc.html",
+  "CelCatalogo.dc.html",
+  "CelModulo.dc.html",
+  "CelAula.dc.html",
+  "CelRetorno.dc.html",
+  "CelProgresso.dc.html",
+  "EstadoCarregando.dc.html",
+  "EstadoVazio.dc.html",
+  "EstadoSemVideo.dc.html",
+  "EstadoErroVideo.dc.html",
+  "EstadoErroEnvio.dc.html",
+  "EstadoRevisao.dc.html",
+  "EstadoBloqueado.dc.html",
+  "EstadoConcluido.dc.html",
+  "Componentes.dc.html",
+  "App.dc.html"
+ ],
+ "notes": {
+  "t-prototipo": {
+   "x": 0,
+   "y": -320,
+   "text": "Protótipo navegável: aperte Play em cada fluxo",
+   "kind": "title1",
+   "maxW": 4000,
+   "page": "prototipo"
+  },
+  "t-telas": {
+   "x": 0,
+   "y": -320,
+   "text": "Mapa e telas no desktop",
+   "kind": "title1",
+   "maxW": 4000,
+   "page": "telas"
+  },
+  "t-celular": {
+   "x": 0,
+   "y": -320,
+   "text": "Telas no celular",
+   "kind": "title1",
+   "maxW": 2740,
+   "page": "celular"
+  },
+  "t-estados": {
+   "x": 0,
+   "y": -320,
+   "text": "Estados importantes",
+   "kind": "title1",
+   "maxW": 4000,
+   "page": "estados"
+  },
+  "t-componentes": {
+   "x": 0,
+   "y": -320,
+   "text": "Componentes e base do protótipo",
+   "kind": "title1",
+   "maxW": 2800,
+   "page": "componentes"
+  },
+  "p1": {
+   "x": 0,
+   "y": 970,
+   "w": 900,
+   "text": "Fluxo 1. Clique em: Ver trilhas e módulos, Ver trilha, Começar pela etapa 1, Começar pela aula 1.\n\nNa tela Trilhas e módulos, teste a busca com JOIN.",
+   "size": "l",
+   "fill": "blue",
+   "page": "prototipo"
+  },
+  "p2": {
+   "x": 1440,
+   "y": 970,
+   "w": 900,
+   "text": "Fluxo 2. Clique em: Continuar aula (retoma em 2:45) e no botão de reproduzir. Depois volte ao Início pelo menu: o ponto salvo mudou.",
+   "size": "l",
+   "fill": "blue",
+   "page": "prototipo"
+  },
+  "p3": {
+   "x": 2880,
+   "y": 1450,
+   "w": 900,
+   "text": "Fluxo 3. Responda à verificação rápida, errando e acertando. Depois abra Mini-projeto do módulo, cole qualquer link, envie e simule a resposta do mentor.",
+   "size": "l",
+   "fill": "blue",
+   "page": "prototipo"
+  },
+  "p4": {
+   "x": 4320,
+   "y": 1250,
+   "w": 900,
+   "text": "Fluxo 4. Clique em: Concluir aula e Ver meu progresso. O total passa de 4 para 5 aulas e o módulo entra no histórico.",
+   "size": "l",
+   "fill": "blue",
+   "page": "prototipo"
+  },
+  "p5": {
+   "x": 5760,
+   "y": 914,
+   "w": 390,
+   "text": "O mesmo protótipo no celular, com os quatro fluxos.",
+   "size": "l",
+   "fill": "blue",
+   "page": "prototipo"
+  },
+  "p0": {
+   "x": -760,
+   "y": 0,
+   "w": 640,
+   "size": "l",
+   "fill": "orange",
+   "page": "prototipo",
+   "text": "O que é de exemplo: vídeos, tempos, datas, progresso, a pergunta da verificação rápida e os comentários do mentor.\n\nO que vem do roadmap: etapas, módulos, aulas, links, termos, certificações e enunciados dos mini-projetos."
+  },
+  "c1": {
+   "x": 1440,
+   "y": 970,
+   "w": 900,
+   "size": "l",
+   "fill": "gray",
+   "page": "componentes",
+   "text": "Todas as telas usam este app. Um texto ou uma cor mudados aqui mudam em todos os fluxos."
+  }
+ },
+ "designSystems": []
+}

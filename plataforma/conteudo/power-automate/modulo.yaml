@@ -1,0 +1,19 @@
+slug: power-automate
+titulo: "Power Automate"
+sigla: "PA"
+subtitulo: "Fluxos e integrações"
+descricao: "Automatiza o que hoje é manual: aprovações, e-mails, mover arquivos, copiar dados entre sistemas. É a \"cola\" entre SharePoint, Teams, Outlook, SQL e Power Apps."
+area: integracao
+periodo: "Semana 6"
+ordem: 5
+certificacao: "Power Platform Fundamentals (PL-900) como primeira; Functional Consultant (PL-200) depois."
+conectaCom: [power-apps, sharepoint, sql-server]
+termosPesquisa:
+  - "Power Automate expressions"
+  - "Power Automate try catch scope"
+  - "configure run after"
+  - "Power Automate apply to each performance"
+  - "Power Automate approval Teams"
+trilha:
+  titulo: "Do primeiro gatilho ao fluxo de aprovação"
+  descricao: "Aprenda o que dispara um fluxo, como transformar dados com expressões, como pedir aprovações e como tratar erros. Ao final, a lista \"Solicitações\" ganha um processo de aprovação completo."
