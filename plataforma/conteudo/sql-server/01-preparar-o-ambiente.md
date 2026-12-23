@@ -108,7 +108,7 @@ O **AdventureWorks** é o banco de exemplo da Microsoft: uma fábrica de bicicle
 
 ## Qual edição instalar
 
-Três edições do SQL Server 2025 são gratuitas e não expiram:
+Três edições do SQL Server 2025 são gratuitas:
 
 | Edição | Para que serve | Limite principal |
 |---|---|---|
@@ -116,12 +116,12 @@ Três edições do SQL Server 2025 são gratuitas e não expiram:
 | Standard Developer | Desenvolver e testar com os recursos da Standard | Proibida em produção |
 | Enterprise Developer | Desenvolver e testar com todos os recursos | Proibida em produção |
 
-Para estudar, qualquer uma serve. Este curso usa a **Developer**, porque a instalação padrão dela responde em `localhost`, sem nome extra.
+Para estudar, qualquer uma serve. Prefira uma **Developer**: a instalação padrão responde em `localhost`, sem nome extra. Evite a edição Avaliação, que para depois de 180 dias.
 
 ## Instalar no Windows, passo a passo
 
 1. **SQL Server.** Abra a [página de downloads](https://www.microsoft.com/pt-br/sql-server/sql-server-downloads), baixe uma edição Developer e escolha a instalação básica. É preciso Windows 10 ou superior, processador x64 e 6 GB livres.
-2. **SSMS.** Baixe o instalador na página de instalação do SSMS (está nos materiais desta aula). O arquivo `vs_SSMS.exe` abre o Instalador do Visual Studio; clique em **Instalar** sem marcar nada a mais. O SSMS 22 pede Windows 11 ou Windows Server.
+2. **SSMS.** Baixe o instalador na página de instalação do SSMS (está nos materiais desta aula). O arquivo `vs_SSMS.exe` abre o Instalador do Visual Studio; clique em **Instalar** sem marcar nada a mais. O SSMS 22 pede Windows 11 ou Windows Server 2019 em diante.
 3. **Conectar.** Abra o SSMS. Em **Conectar ao Servidor**, informe `localhost` como nome do servidor, mantenha a Autenticação do Windows e marque a opção de confiar no certificado do servidor.
 4. **Baixar o AdventureWorks.** Pegue o arquivo `AdventureWorks2025.bak`, da coluna OLTP. Um `.bak` é um backup completo: restaurar é criar o banco a partir dele.
 5. **Mover o arquivo** para a pasta de backup do servidor, porque quem lê o arquivo é o serviço do SQL Server, e não você:
@@ -129,6 +129,8 @@ Para estudar, qualquer uma serve. Este curso usa a **Developer**, porque a insta
 ```text
 C:\Program Files\Microsoft SQL Server\MSSQL17.MSSQLSERVER\MSSQL\Backup
 ```
+
+   O `MSSQL17` é o número interno da versão 2025. No SQL Server 2022, a pasta começa com `MSSQL16`.
 
 6. **Restaurar.** No Pesquisador de Objetos, clique com o botão direito em **Bancos de Dados** e escolha **Restaurar Banco de Dados**. Marque **Dispositivo**, clique nas reticências, depois em **Adicionar**, escolha o arquivo e confirme.
 
@@ -156,7 +158,7 @@ Repare no nome `Production.Product`. A primeira parte é o **esquema**, uma past
 O SSMS só existe para Windows, e o SQL Server não se instala direto no macOS. O caminho é rodar o servidor em um contêiner (um pacote isolado com o programa e tudo de que ele precisa) e consultar pelo VS Code, com a extensão **SQL Server (mssql)**. Com o Docker aberto:
 
 ```bash
-# cria o servidor; troque a senha antes de rodar
+# cria o servidor, acessível só neste computador; troque a senha antes de rodar
 docker run --platform linux/amd64 \
   -e 'ACCEPT_EULA=Y' -e 'MSSQL_SA_PASSWORD=TroqueEsta#Senha1' \
   -p 127.0.0.1:1433:1433 --name sql1 --hostname sql1 \
@@ -171,6 +173,11 @@ docker cp ~/Downloads/AdventureWorks2025.bak sql1:/var/opt/mssql/backup/
 No VS Code, conecte em `localhost,1433` com o usuário `sa`, a senha que você definiu e a opção de confiar no certificado. Depois restaure:
 
 ```sql
+-- 1. mostra os nomes internos dos arquivos, na coluna LogicalName
+RESTORE FILELISTONLY
+FROM DISK = '/var/opt/mssql/backup/AdventureWorks2025.bak';
+
+-- 2. usa esses nomes no MOVE; se os seus forem outros, troque aqui
 RESTORE DATABASE AdventureWorks2025
 FROM DISK = '/var/opt/mssql/backup/AdventureWorks2025.bak'
 WITH

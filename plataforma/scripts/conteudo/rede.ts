@@ -29,7 +29,7 @@ async function comNovaTentativa(consulta: () => Promise<Response>, tentativas = 
 
 /** Executa as tarefas com um limite de consultas simultâneas, preservando a ordem. */
 export async function emParalelo<T, R>(itens: T[], limite: number, tarefa: (item: T) => Promise<R>): Promise<R[]> {
-  const resultados = new Array<R>(itens.length);
+  const resultados = Array.from<R>({ length: itens.length });
   let proximo = 0;
   await Promise.all(
     Array.from({ length: Math.min(limite, itens.length) }, async () => {

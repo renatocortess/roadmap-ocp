@@ -1,13 +1,13 @@
 import { z } from 'zod';
 import { PERFIS, SITUACOES_USUARIO, TAMANHO_MAXIMO_SENHA, TAMANHO_MINIMO_SENHA } from './constantes.ts';
 
-const esquemaNome = z
+export const esquemaNome = z
   .string({ error: 'Informe o nome.' })
   .trim()
   .min(2, 'O nome precisa ter pelo menos 2 caracteres.')
   .max(120, 'O nome pode ter no máximo 120 caracteres.');
 
-const esquemaEmail = z
+export const esquemaEmail = z
   .string({ error: 'Informe o e-mail.' })
   .trim()
   .toLowerCase()

@@ -20,7 +20,6 @@ import {
   calcularGeral,
   carregarCatalogo,
   linkDaAula,
-  proximaPendente,
   resumirModulo,
   type AulaNoCatalogo,
   type ModuloNoCatalogo,

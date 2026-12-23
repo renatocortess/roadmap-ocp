@@ -1,4 +1,4 @@
-import { and, asc, count, desc, eq, sql } from 'drizzle-orm';
+import { and, asc, count, desc, eq, sql, type SQL } from 'drizzle-orm';
 import { Router } from 'express';
 import type { ProgressoDoAluno, ProgressoDosAlunos, ResumoAdmin } from '@plataforma/compartilhado';
 import type { Banco } from '../../banco/conexao.ts';
@@ -13,7 +13,7 @@ export function rotasAdminAcompanhamento(banco: Banco): Router {
   const rotas = Router();
 
   /** Conclusões de alunos em aulas visíveis, da mais recente para a mais antiga. */
-  const conclusoes = () =>
+  const conclusoes = (periodo?: SQL) =>
     banco
       .select({
         concluidaEm: progresso.concluidaEm,
@@ -26,7 +26,7 @@ export function rotasAdminAcompanhamento(banco: Banco): Router {
       .innerJoin(trilhas, eq(trilhas.id, aulas.trilhaId))
       .innerJoin(modulos, eq(modulos.id, aulas.moduloId))
       .innerJoin(usuarios, eq(usuarios.id, progresso.usuarioId))
-      .where(and(eq(progresso.situacao, 'concluida'), eq(usuarios.perfil, 'aluno'), aulaVisivel))
+      .where(and(eq(progresso.situacao, 'concluida'), eq(usuarios.perfil, 'aluno'), aulaVisivel, periodo))
       .orderBy(desc(progresso.concluidaEm));
 
   rotas.get('/resumo', async (_req, res) => {
@@ -41,14 +41,7 @@ export function rotasAdminAcompanhamento(banco: Banco): Router {
         .from(sql`(select 1) as uma_linha`),
       contarAulasVisiveis(banco),
       lerUsuarios(banco, and(eq(usuarios.perfil, 'aluno'), eq(usuarios.situacao, 'ativo'))),
-      conclusoes().where(
-        and(
-          eq(progresso.situacao, 'concluida'),
-          eq(usuarios.perfil, 'aluno'),
-          aulaVisivel,
-          sql`${progresso.concluidaEm} > now() - interval '29 days'`,
-        ),
-      ),
+      conclusoes(sql`${progresso.concluidaEm} > now() - interval '29 days'`),
     ]);
     const resumo: ResumoAdmin = {
       totalModulos: totais?.totalModulos ?? 0,

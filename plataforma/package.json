@@ -22,7 +22,7 @@
     "test:e2e": "playwright test",
     "db:gerar": "npm run db:gerar -w @plataforma/api",
     "db:migrar": "node --env-file-if-exists=.env apps/api/src/banco/migrar.ts",
-    "db:semear": "node --env-file-if-exists=.env apps/api/src/banco/semear.ts",
+    "db:semear": "node --env-file-if-exists=.env scripts/banco/semear.ts",
     "db:preparar": "npm run db:migrar && npm run db:semear",
     "configurar": "node scripts/configurar.ts",
     "conteudo:validar": "node scripts/conteudo/validar.ts",
