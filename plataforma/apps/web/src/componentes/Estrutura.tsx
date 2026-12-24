@@ -2,7 +2,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { BookOpen, ChartNoAxesColumn, House, LogOut, Moon, Search, Settings, Sun, UserRound, Users } from 'lucide-react';
 import { Suspense, useState } from 'react';
 import { Link, NavLink, Outlet, ScrollRestoration, useNavigate } from 'react-router';
-import { NOME_PLATAFORMA, NOME_COMPLEMENTAR } from '@plataforma/compartilhado';
+import { NOME_PLATAFORMA } from '@plataforma/compartilhado';
 import { api } from '../api/cliente.ts';
 import { useUsuario, type Sessao } from '../api/consultas.ts';
 import { Carregando } from './Basicos.tsx';
@@ -10,7 +10,7 @@ import { Carregando } from './Basicos.tsx';
 const classe = ({ isActive }: { isActive: boolean }) => (isActive ? 'ativo' : '');
 
 function Marca() {
-  return <Link to="/" className="marca"><span className="selo-op"><img src="/marca/oceanpact-cbo.svg" alt="OceanPact CBO" /></span><span>{NOME_PLATAFORMA} <small className="marca-complemento">{NOME_COMPLEMENTAR}</small></span></Link>;
+  return <Link to="/" className="marca"><span className="selo-op"><img src="/marca/oceanpact-cbo.svg" alt="OceanPact CBO" /></span><span className="marca-nome">{NOME_PLATAFORMA}</span></Link>;
 }
 
 function BotaoTema() {

@@ -123,4 +123,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 44px; display: 
 .marca .selo-op img { width: auto; height: 26px; }
 .entrada .lado .marca .selo-op { padding: 0; background: none; }
 .entrada .lado .marca .selo-op img { height: 44px; }
-.marca-complemento { font: 600 .7rem var(--texto, inherit); letter-spacing: .08em; text-transform: uppercase; opacity: .65; margin-left: 4px; }
+/* Marca empilhada: logo em cima, nome da plataforma embaixo */
+.marca, .menu .marca { flex-direction: column; align-items: flex-start; gap: 6px; }
+.marca .marca-nome { padding-left: 2px; letter-spacing: .01em; }
+.entrada .lado .marca .marca-nome { font-size: 1.35rem; }
