@@ -10,7 +10,7 @@ import { Carregando } from './Basicos.tsx';
 const classe = ({ isActive }: { isActive: boolean }) => (isActive ? 'ativo' : '');
 
 function Marca() {
-  return <Link to="/" className="marca"><img src="/icone.svg" alt="" />{NOME_PLATAFORMA}</Link>;
+  return <Link to="/" className="marca"><span className="selo-op"><img src="/marca/oceanpact.svg" alt="OceanPact" /></span>{NOME_PLATAFORMA}</Link>;
 }
 
 function BotaoTema() {

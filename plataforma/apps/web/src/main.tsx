@@ -1,5 +1,6 @@
 import '@fontsource-variable/inter';
-import '@fontsource-variable/outfit';
+import '@fontsource/fira-sans/500.css';
+import '@fontsource/fira-sans/600.css';
 import './estilos/tokens.css';
 import './estilos/base.css';
 import './estilos/componentes.css';

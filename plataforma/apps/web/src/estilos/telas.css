@@ -115,3 +115,9 @@ details summary { cursor: pointer; font-weight: 600; min-height: 44px; display: 
 .recuo { background: var(--suave); border-radius: 12px; padding: 16px; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
 .salvar { position: sticky; bottom: calc(72px + env(safe-area-inset-bottom)); z-index: 10; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 12px 16px; background: var(--cartao); border: 1px solid var(--linha-forte); border-radius: 14px; }
 @media (min-width: 1000px) { .salvar { bottom: 16px; } }
+
+/* Logo da OceanPact: é branco, então fica num selo azul petróleo. */
+.marca .selo-op { display: inline-flex; align-items: center; background: var(--mar); border-radius: 6px; padding: 5px 9px; }
+.marca .selo-op img { width: auto; height: 26px; }
+.entrada .lado .marca .selo-op { padding: 0; background: none; }
+.entrada .lado .marca .selo-op img { height: 44px; }

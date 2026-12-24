@@ -12,7 +12,7 @@ function Entrada({ titulo, children }: { titulo: string; children: ReactNode }) 
   return (
     <div className="entrada">
       <div className="lado">
-        <span className="marca"><img src="/icone.svg" alt="" />{NOME_PLATAFORMA}</span>
+        <span className="marca"><span className="selo-op"><img src="/marca/oceanpact.svg" alt="OceanPact" /></span>{NOME_PLATAFORMA}</span>
         <div>
           <h1>Uma trilha para cada tecnologia da stack</h1>
           <p>Aulas em português, do básico ao avançado, com vídeos, exercícios, projetos e a documentação oficial.</p>
