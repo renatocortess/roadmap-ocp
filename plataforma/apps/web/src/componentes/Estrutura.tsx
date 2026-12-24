@@ -10,7 +10,7 @@ import { Carregando } from './Basicos.tsx';
 const classe = ({ isActive }: { isActive: boolean }) => (isActive ? 'ativo' : '');
 
 function Marca() {
-  return <Link to="/" className="marca"><span className="selo-op"><img src="/marca/oceanpact-cbo.svg" alt="OceanPact CBO" /></span><span className="marca-nome">{NOME_PLATAFORMA}</span></Link>;
+  return <Link to="/" className="marca"><span className="selo-op"><img src="/marca/oceanpact-cbo.svg" alt="OceanPact CBO" /></span><span className="marca-nome">{NOME_PLATAFORMA.split(" ").slice(0, -1).join(" ")} <b>{NOME_PLATAFORMA.split(" ").at(-1)}</b></span></Link>;
 }
 
 function BotaoTema() {

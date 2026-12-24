@@ -118,12 +118,15 @@ details summary { cursor: pointer; font-weight: 600; min-height: 44px; display: 
 .salvar { position: sticky; bottom: calc(72px + env(safe-area-inset-bottom)); z-index: 10; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 12px 16px; background: var(--cartao); border: 1px solid var(--linha-forte); border-radius: 14px; }
 @media (min-width: 1000px) { .salvar { bottom: 16px; } }
 
-/* Logo da OceanPact: é branco, então fica num selo azul petróleo. */
-.marca .selo-op { display: inline-flex; align-items: center; background: var(--mar); border-radius: 6px; padding: 5px 9px; }
-.marca .selo-op img { width: auto; height: 26px; }
-.entrada .lado .marca .selo-op { padding: 0; background: none; }
-.entrada .lado .marca .selo-op img { height: 44px; }
-/* Marca empilhada: logo em cima, nome da plataforma embaixo */
-.marca, .menu .marca { flex-direction: column; align-items: flex-start; gap: 6px; }
-.marca .marca-nome { padding-left: 2px; letter-spacing: .01em; }
-.entrada .lado .marca .marca-nome { font-size: 1.35rem; }
+/* Marca: logo OceanPact | CBO em cima, "Trilha Tech" embaixo, alinhado ao texto do logo.
+   O logo é branco, então a marca sempre fica sobre o azul petróleo. */
+.marca { --logo: 30px; display: inline-flex; flex-direction: column; align-items: flex-start; gap: 9px; min-height: 0; color: #fff; text-decoration: none; }
+.marca .selo-op { display: block; background: none; padding: 0; }
+.marca .selo-op img { display: block; width: auto; height: var(--logo); }
+.marca .marca-nome { align-self: stretch; display: flex; align-items: baseline; gap: .45em; margin-left: calc(var(--logo) * .6); padding-top: 9px; border-top: 1px solid rgb(255 255 255 / .22); font: 500 calc(var(--logo) * .44)/1 var(--titulo); letter-spacing: .16em; text-transform: uppercase; color: rgb(255 255 255 / .82); }
+.marca .marca-nome b { font-weight: 700; color: #67bfd5; }
+.menu a.marca { flex-direction: column; align-items: flex-start; justify-items: start; gap: 9px; min-height: 0; margin-bottom: 14px; padding: 16px 18px 14px 14px; border-radius: 12px; background: var(--mar); color: #fff; }
+.topo-app .marca { --logo: 22px; flex-direction: row; align-items: center; gap: 12px; padding: 9px 14px 9px 11px; border-radius: 10px; background: var(--mar); }
+.topo-app .marca .marca-nome { align-self: center; margin: 0; padding: 2px 0 2px 12px; border-top: 0; border-left: 1px solid rgb(255 255 255 / .3); font-size: .7rem; }
+.entrada .lado .marca { --logo: 50px; justify-self: start; }
+.menu a.marca { --logo: 34px; }
