@@ -1,12 +1,21 @@
 {
+  "https://apps.ankiweb.net/": {
+    "verificadoEm": "2026-12-24"
+  },
+  "https://docs.github.com/pt/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository": {
+    "verificadoEm": "2026-12-24"
+  },
   "https://docs.github.com/pt/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes": {
     "verificadoEm": "2026-12-23"
+  },
+  "https://excalidraw.com/": {
+    "verificadoEm": "2026-12-24"
   },
   "https://learn.microsoft.com/pt-br/azure/well-architected/architect-role/architecture-decision-record": {
     "verificadoEm": "2026-12-23"
   },
-  "https://learn.microsoft.com/pt-br/power-apps/maker/canvas-apps/connections/sql-connection-overview": {
-    "verificadoEm": "2026-12-23"
+  "https://learn.microsoft.com/pt-br/connectors/sql/": {
+    "verificadoEm": "2026-12-24"
   },
   "https://learn.microsoft.com/pt-br/power-apps/maker/canvas-apps/delegation-overview": {
     "verificadoEm": "2026-12-23"
@@ -17,14 +26,14 @@
   "https://learn.microsoft.com/pt-br/power-automate/guidance/coding-guidelines/error-handling": {
     "verificadoEm": "2026-12-23"
   },
-  "https://learn.microsoft.com/pt-br/power-bi/connect-data/refresh-scheduled-refresh": {
-    "verificadoEm": "2026-12-23"
-  },
   "https://learn.microsoft.com/pt-br/power-platform/well-architected/security/checklist": {
     "verificadoEm": "2026-12-23"
   },
   "https://learn.microsoft.com/pt-br/power-query/connectors/sharepoint-online-list": {
     "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/training/modules/power-bi-effective-requirements/": {
+    "verificadoEm": "2026-12-24"
   },
   "https://www.youtube.com/watch?v=0e3jS1_lSFg": {
     "verificadoEm": "2026-12-23"

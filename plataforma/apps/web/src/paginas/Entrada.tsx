@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { Link } from 'react-router';
-import { NOME_PLATAFORMA, TAMANHO_MINIMO_SENHA, type UsuarioSessao } from '@plataforma/compartilhado';
+import { NOME_PLATAFORMA, NOME_COMPLEMENTAR, TAMANHO_MINIMO_SENHA, type UsuarioSessao } from '@plataforma/compartilhado';
 import { api, camposDe, mensagemDe } from '../api/cliente.ts';
 import { useSessao, type Sessao } from '../api/consultas.ts';
 import { Aviso, useTitulo } from '../componentes/Basicos.tsx';
@@ -12,10 +12,10 @@ function Entrada({ titulo, children }: { titulo: string; children: ReactNode }) 
   return (
     <div className="entrada">
       <div className="lado">
-        <span className="marca"><span className="selo-op"><img src="/marca/oceanpact.svg" alt="OceanPact" /></span>{NOME_PLATAFORMA}</span>
+        <span className="marca"><span className="selo-op"><img src="/marca/oceanpact-cbo.svg" alt="OceanPact CBO" /></span><span>{NOME_PLATAFORMA} <small className="marca-complemento">{NOME_COMPLEMENTAR}</small></span></span>
         <div>
           <h1>Uma trilha para cada tecnologia da stack</h1>
-          <p>Aulas em português, do básico ao avançado, com vídeos, exercícios, projetos e a documentação oficial.</p>
+          <p>Aulas em português, do básico ao avançado, com vídeos, perguntas para testar o que você aprendeu e a documentação oficial.</p>
         </div>
         <svg className="rota" viewBox="0 0 480 120" aria-hidden fill="none">
           <path d="M12 100C120 100 100 60 190 60s90-40 190-40" stroke="currentColor" strokeOpacity=".4" strokeWidth="5" strokeLinecap="round" />

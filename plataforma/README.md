@@ -1,6 +1,6 @@
-# Estudos da Stack
+# Trilha Tech · Ocean CBO
 
-Plataforma de ensino online com módulos, trilhas e aulas em português. O aluno estuda, assiste aos vídeos, faz os exercícios e acompanha o próprio progresso. O administrador cuida do conteúdo e dos usuários.
+Plataforma de ensino online com módulos, trilhas e aulas em português. O aluno estuda, assiste aos vídeos, responde às perguntas e acompanha o próprio progresso. O administrador cuida do conteúdo e dos usuários.
 
 - **Site:** React 19 e Vite, em `apps/web`
 - **API:** Node.js 24 e Express 5, em `apps/api`
@@ -114,6 +114,8 @@ docs/                   arquitetura, API e guia do administrador
 No dia a dia, use o painel administrativo. Os arquivos de `conteudo/` são a carga inicial: cada módulo e cada aula entram no banco uma única vez, então publicar de novo não desfaz o que foi editado ou excluído no painel.
 
 Para substituir os textos do banco pelos dos arquivos, rode `npm run db:semear -- --atualizar`. Isso **apaga as edições do painel** nas aulas que existem nos arquivos, e também as respostas dos alunos nos exercícios. As aulas concluídas são mantidas.
+
+No site publicado, o mesmo efeito vem de `vercel --prod --build-env ATUALIZAR_CONTEUDO=sim`. A opção vale só para essa publicação.
 
 ## Problemas comuns
 

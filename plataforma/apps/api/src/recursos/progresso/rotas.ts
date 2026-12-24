@@ -1,17 +1,18 @@
 import { and, eq, sql } from 'drizzle-orm';
 import { Router } from 'express';
 import { z } from 'zod';
-import type {
-  Conquista,
-  Painel,
-  ProgressoDetalhado,
-  RespostaExercicio,
-  ResultadoConclusao,
-  UsuarioSessao,
+import {
+  acertosNecessarios,
+  type Conquista,
+  type Painel,
+  type ProgressoDetalhado,
+  type RespostaExercicio,
+  type ResultadoConclusao,
+  type UsuarioSessao,
 } from '@plataforma/compartilhado';
 import type { Banco, Executor } from '../../banco/conexao.ts';
 import { aulas, exercicios, modulos, progresso, respostas, trilhas } from '../../banco/esquema.ts';
-import { ErroHttp, naoEncontrada, naoEncontrado, validar, validarId } from '../../erros.ts';
+import { conflito, ErroHttp, naoEncontrada, naoEncontrado, validar, validarId } from '../../erros.ts';
 import { usuarioAtual } from '../../seguranca/acesso.ts';
 import {
   agruparPorDia,
@@ -104,6 +105,30 @@ async function exigirAulaVisivel(banco: Executor, aulaId: string, usuario: Usuar
   if (!linha || (!linha.publicada && usuario.perfil !== 'admin')) throw naoEncontrada('Aula');
 }
 
+/** A aula com perguntas só é concluída com acertos suficientes. Quem já concluiu não é cobrado de novo. */
+async function exigirAcertos(banco: Executor, aulaId: string, usuarioId: string): Promise<void> {
+  const [[anterior], [contagem]] = await Promise.all([
+    banco
+      .select({ situacao: progresso.situacao })
+      .from(progresso)
+      .where(and(eq(progresso.usuarioId, usuarioId), eq(progresso.aulaId, aulaId))),
+    banco
+      .select({
+        perguntas: sql<number>`count(*)::int`,
+        corretas: sql<number>`(count(*) filter (where ${respostas.correta}))::int`,
+      })
+      .from(exercicios)
+      .leftJoin(respostas, and(eq(respostas.exercicioId, exercicios.id), eq(respostas.usuarioId, usuarioId)))
+      .where(and(eq(exercicios.aulaId, aulaId), eq(exercicios.tipo, 'quiz'))),
+  ]);
+  if (anterior?.situacao === 'concluida') return;
+  const { perguntas, corretas } = contagem!;
+  const necessarios = acertosNecessarios(perguntas);
+  if (corretas < necessarios) {
+    throw conflito(`Para concluir, acerte pelo menos ${necessarios} de ${perguntas} perguntas. Você acertou ${corretas}.`);
+  }
+}
+
 async function resultadoDaConclusao(banco: Executor, usuario: UsuarioSessao, aulaId: string): Promise<ResultadoConclusao> {
   const catalogo = await carregarCatalogo(banco, usuario.id, { rascunhos: usuario.perfil === 'admin' });
   const modulo = catalogo.find((m) => aulasDoModulo(m).some((a) => a.id === aulaId));
@@ -152,6 +177,7 @@ export function rotasProgresso(banco: Banco): Router {
     const usuario = usuarioAtual(res.locals);
     const aulaId = validarId(req.params.id);
     await exigirAulaVisivel(banco, aulaId, usuario);
+    await exigirAcertos(banco, aulaId, usuario.id);
     const agora = new Date();
     await banco
       .insert(progresso)

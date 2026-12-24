@@ -2,16 +2,10 @@
   "https://learn.microsoft.com/pt-br/microsoftteams/private-channels": {
     "verificadoEm": "2026-12-23"
   },
-  "https://learn.microsoft.com/pt-br/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits": {
-    "verificadoEm": "2026-12-23"
-  },
   "https://learn.microsoft.com/pt-br/power-apps/maker/canvas-apps/connections/connection-sharepoint-online": {
     "verificadoEm": "2026-12-23"
   },
   "https://learn.microsoft.com/pt-br/power-apps/maker/canvas-apps/delegation-overview": {
-    "verificadoEm": "2026-12-23"
-  },
-  "https://learn.microsoft.com/pt-br/power-platform/power-fx/reference/function-choices": {
     "verificadoEm": "2026-12-23"
   },
   "https://learn.microsoft.com/pt-br/sharepoint/dev/declarative-customization/column-formatting": {
@@ -26,6 +20,15 @@
   "https://learn.microsoft.com/pt-br/sharepoint/understanding-permission-levels": {
     "verificadoEm": "2026-12-23"
   },
+  "https://learn.microsoft.com/pt-br/training/modules/get-started-power-apps-sharepoint/": {
+    "verificadoEm": "2026-12-24"
+  },
+  "https://learn.microsoft.com/pt-br/training/modules/work-with-data-source-limits-powerapps-canvas-app/": {
+    "verificadoEm": "2026-12-24"
+  },
+  "https://pnp.github.io/List-Formatting/": {
+    "verificadoEm": "2026-12-24"
+  },
   "https://support.microsoft.com/pt-br/sharepoint/data-and-lists/add-an-index-to-a-list-or-library-column": {
     "verificadoEm": "2026-12-23"
   },
@@ -35,13 +38,7 @@
   "https://support.microsoft.com/pt-br/sharepoint/documents-and-library/what-is-a-document-library": {
     "verificadoEm": "2026-12-23"
   },
-  "https://support.microsoft.com/pt-br/sharepoint/lists/data-and-lists/create-a-column-in-a-list-or-library": {
-    "verificadoEm": "2026-12-23"
-  },
   "https://support.microsoft.com/pt-br/sharepoint/lists/data-and-lists/create-a-list": {
-    "verificadoEm": "2026-12-23"
-  },
-  "https://support.microsoft.com/pt-br/sharepoint/lists/data-and-lists/create-change-or-delete-a-view-of-a-list-or-library": {
     "verificadoEm": "2026-12-23"
   },
   "https://support.microsoft.com/pt-br/sharepoint/lists/data-and-lists/create-list-relationships-by-using-lookup-columns": {

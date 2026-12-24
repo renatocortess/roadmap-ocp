@@ -1,14 +1,14 @@
 ---
-titulo: Instalar e configurar o Git
-resumo: Instalar o Git, dizer a ele quem você é, criar a conta no GitHub e confirmar que os dois conversam.
+titulo: "Git e GitHub: o que cada um faz"
+resumo: Entender o que é versionamento, separar o Git do GitHub e saber como um commit identifica quem o fez.
 nivel: basico
 tipo: aula
-duracaoMin: 75
+duracaoMin: 50
 objetivos:
-  - Explicar a diferença entre Git e GitHub
-  - Instalar o Git no Windows ou no macOS e conferir a versão
-  - Configurar nome, e-mail e branch inicial, e ler a configuração de volta
-  - Autenticar no GitHub por HTTPS ou por SSH e provar que funcionou
+  - Explicar que problema o versionamento resolve
+  - Diferenciar o que o Git faz do que o GitHub faz
+  - Reconhecer o que fica gravado em um commit
+  - Diferenciar a identidade gravada no commit do acesso à conta
 videos:
   - youtubeId: "DqTITcMq68k"
     titulo: "O QUE É GIT E GITHUB? - definição e conceitos importantes 1/2"
@@ -21,195 +21,184 @@ videos:
     canal: "influentech"
     idioma: pt
     duracaoSeg: 650
-    descricao: "Instalação e configuração no Windows, passo a passo. É de 2022, então algumas telas do instalador podem estar diferentes. Nas dúvidas, siga a tabela desta aula."
+    descricao: "Opcional: mostra a instalação no Windows, para quem tem curiosidade de ver como é. Não é preciso instalar nada para estudar este módulo. É de 2022, e algumas telas mudaram."
 referencias:
-  - titulo: Configurar o Git
-    url: https://docs.github.com/pt/get-started/git-basics/set-up-git
-    descricao: Roteiro oficial do GitHub para instalar, configurar e autenticar.
+  - titulo: Pro Git - Sobre controle de versão
+    url: https://git-scm.com/book/pt-br/v2/Primeiros-Passos-Sobre-Controle-de-Vers%C3%A3o
+    descricao: Capítulo do livro oficial que compara os tipos de controle de versão e explica por que o Git é distribuído.
     tipo: documentacao
-  - titulo: Pro Git - Configuração inicial do Git
-    url: https://git-scm.com/book/pt-br/v2/Primeiros-Passos-Configura%C3%A7%C3%A3o-inicial-do-Git
-    descricao: Capítulo do livro oficial sobre os níveis de configuração e o comando git config.
+  - titulo: O que é o GitHub
+    url: https://docs.github.com/pt/get-started/start-your-journey/what-is-github
+    descricao: A explicação oficial do que o site oferece e de como ele usa o Git.
     tipo: documentacao
-  - titulo: Armazenar suas credenciais do GitHub no Git
-    url: https://docs.github.com/pt/get-started/git-basics/caching-your-github-credentials-in-git
-    descricao: Como o Git Credential Manager guarda o seu acesso por HTTPS.
-    tipo: documentacao
-  - titulo: Gerar uma nova chave SSH e adicioná-la ao ssh-agent
-    url: https://docs.github.com/pt/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent
-    descricao: Caminho completo da alternativa por SSH, separado por sistema operacional.
-    tipo: documentacao
+  - titulo: Learn Git Branching
+    url: https://learngitbranching.js.org/?locale=pt_BR
+    descricao: Exercícios visuais em português, direto no navegador e sem cadastro. Faça o primeiro nível, "Introdução aos commits no Git", para ver o histórico crescer.
+    tipo: ferramenta
 exercicios:
   - tipo: quiz
     enunciado: "Um colega diz: \"sem internet eu não consigo usar o Git\". O que está errado na frase?"
     opcoes:
-      - texto: "O Git roda no seu computador e registra versões sem rede. A internet só entra para trocar dados com o GitHub."
+      - texto: "O Git grava versões no próprio computador. A rede só entra para trocar commits com um servidor."
         correta: true
-        explicacao: "O histórico fica em uma pasta do seu computador. A rede é necessária para enviar ou receber commits de um servidor, como o GitHub."
+        explicacao: "O histórico fica em uma pasta local. A internet é necessária para enviar ou receber commits de um lugar como o GitHub."
       - texto: "Nada. O Git é um site, e sites precisam de internet."
-        explicacao: "O site é o GitHub. O Git é um programa instalado na sua máquina."
-      - texto: "O Git funciona sem internet, desde que você use SSH no lugar de HTTPS."
-        explicacao: "SSH e HTTPS são duas formas de falar com o servidor remoto, e as duas usam a rede."
+        explicacao: "Você descreveu o GitHub. Releia o que cada um dos dois é."
+      - texto: "O Git funciona sem internet, desde que o acesso seja por SSH, e não por HTTPS."
+        explicacao: "SSH e HTTPS são duas formas de falar com um servidor, e as duas usam a rede."
+      - texto: "O Git guarda tudo no GitHub e baixa uma cópia temporária quando a rede cai."
+        explicacao: "Não existe essa cópia temporária. Pense em onde o histórico mora desde o começo."
   - tipo: quiz
-    enunciado: "Para que serve o `user.email` que você configura no Git?"
-    opcoes:
-      - texto: "É o login usado para entrar no GitHub."
-        explicacao: "O login é feito pelo Git Credential Manager ou pela chave SSH. O `user.email` não dá acesso a nada."
-      - texto: "É o endereço que recebe um aviso a cada commit."
-        explicacao: "O Git não envia mensagens. O e-mail fica gravado dentro do commit."
-      - texto: "Ele identifica o autor em cada commit, e o GitHub o usa para ligar o commit ao seu perfil."
-        correta: true
-        explicacao: "Nome e e-mail são gravados em cada commit. Se o e-mail não estiver na sua conta do GitHub, o commit aparece sem ligação com o seu perfil."
-  - tipo: pratico
     enunciado: |
-      Configure o seu computador e reúna as provas de que ficou certo.
+      Este é um trecho do histórico de um projeto:
 
-      Está pronto quando você conseguir mostrar, no terminal:
+      ```text
+      commit 9f2c1ab
+      Author: Ana Souza <ana@exemplo.com>
+      Date:   Tue Mar 10 14:22:05 2026 -0300
 
-      1. a versão do Git;
-      2. o seu nome, o seu e-mail e `init.defaultbranch=main` na lista de configurações;
-      3. o arquivo de onde cada uma dessas configurações veio.
-    solucao: |
-      ```bash
-      git --version
-      git config --global --list --show-origin
+          Corrige o filtro de status no relatório
       ```
 
-      O primeiro comando mostra a versão. O segundo lista só as configurações do seu usuário, e `--show-origin` coloca na frente de cada linha o arquivo de origem, que é o `.gitconfig` da sua pasta de usuário.
-
-      Procure as linhas `user.name=`, `user.email=` e `init.defaultbranch=main`. O Git mostra a chave em minúsculas, mesmo que você tenha digitado `defaultBranch`.
-
-      Se faltar alguma, repita o `git config --global` correspondente. Se uma estiver errada, rode o mesmo comando com o valor certo: ele substitui o anterior.
+      Qual pergunta ele **não** responde sozinho?
+    opcoes:
+      - texto: "Quem fez a alteração?"
+        explicacao: "A linha `Author` traz o nome e o e-mail de quem fez o commit."
+      - texto: "Quando a alteração foi gravada?"
+        explicacao: "A linha `Date` traz a data, a hora e o fuso."
+      - texto: "Alguém revisou a alteração?"
+        correta: true
+        explicacao: "A revisão acontece no GitHub, em um pull request. O commit guarda autor, data, mensagem e conteúdo, e não a conversa do time."
+      - texto: "Qual foi a intenção da alteração?"
+        explicacao: "A mensagem do commit diz isso: corrigir o filtro de status."
+  - tipo: quiz
+    enunciado: "Os commits de Bruno aparecem no GitHub com o nome certo, mas sem ligação com o perfil dele. Qual é a causa mais provável?"
+    opcoes:
+      - texto: "Bruno não tem permissão para gravar no repositório."
+        explicacao: "Sem permissão, os commits nem chegariam ao GitHub. Eles chegaram."
+      - texto: "O e-mail gravado nos commits não está cadastrado na conta dele."
+        correta: true
+        explicacao: "O GitHub liga o commit ao perfil pelo e-mail. O nome é só um texto e não serve para encontrar a conta."
+      - texto: "A senha do GitHub foi trocada depois dos commits."
+        explicacao: "A senha controla o acesso à conta. Ela não fica gravada no commit e não muda o que já foi enviado."
+      - texto: "Ele fez os commits sem internet."
+        explicacao: "Commits são feitos no computador, com ou sem rede. Isso não altera a identificação."
+  - tipo: quiz
+    enunciado: "Carla configurou no Git o nome e o e-mail da Ana. O que isso permite que ela faça?"
+    opcoes:
+      - texto: "Entrar na conta da Ana no GitHub."
+        explicacao: "O acesso à conta depende de login ou de chave. Nome e e-mail são só textos gravados no commit."
+      - texto: "Ler os repositórios privados da Ana."
+        explicacao: "Quem decide o que cada pessoa lê é o GitHub, depois de confirmar o acesso. A configuração local não participa disso."
+      - texto: "Nada: o Git confere o e-mail e recusa o commit."
+        explicacao: "O Git não confere se o e-mail é seu. Ele grava o texto que recebeu."
+      - texto: "Fazer commits que aparecem com o nome da Ana."
+        correta: true
+        explicacao: "O Git grava a identidade que foi informada, sem conferir. Por isso identidade no commit e acesso à conta são coisas separadas."
+  - tipo: quiz
+    enunciado: "O time guarda um script em uma pasta compartilhada, com cópias chamadas `v1`, `v2` e `v2_final`. O que o Git acrescenta que essa pasta **não** oferece?"
+    opcoes:
+      - texto: "Um lugar para guardar mais de uma versão do arquivo."
+        explicacao: "A pasta já faz isso, com as cópias. O ganho está em outra coisa."
+      - texto: "A ligação entre cada versão, seu autor, seu motivo e o que mudou."
+        correta: true
+        explicacao: "As cópias guardam o conteúdo, mas não dizem o que mudou entre elas, quem mudou nem por quê. O histórico do Git guarda os quatro."
+      - texto: "A garantia de que duas pessoas não vão alterar o mesmo trecho."
+        explicacao: "Isso continua podendo acontecer. O Git ajuda a perceber e a juntar as alterações, mas não impede."
+      - texto: "Uma cópia de segurança automática na nuvem."
+        explicacao: "O Git sozinho grava no computador. A cópia fora dele depende de enviar os commits a um servidor."
 ---
 
 Você altera um script, ele para de funcionar e ninguém lembra como era ontem. Ou a pasta tem `relatorio_final.sql`, `relatorio_final2.sql` e `relatorio_agora_vai.sql`. O Git resolve isso guardando a história do projeto: o que mudou, quando, por quem e por quê.
 
-## Git e GitHub são coisas diferentes
+## O que é versionar
 
-O **Git** é um programa que roda no seu computador. Ele observa uma pasta e grava versões dela quando você pede. Essa pasta com histórico se chama **repositório**. Cada versão gravada é um **commit**.
+Versionar é registrar o estado de um projeto em momentos escolhidos, de um jeito que permita comparar e voltar.
 
-O **GitHub** é um site que hospeda repositórios Git. Ele guarda uma cópia do projeto fora da sua máquina e oferece ferramentas para o time revisar código.
+As cópias com nomes diferentes são uma forma de versionar, só que ruim. Elas guardam o conteúdo e perdem o resto. Olhando para `relatorio_final2.sql`, você não sabe o que mudou em relação ao anterior, quem mudou nem por qual motivo. Com três pessoas no projeto, também não sabe qual é a mais recente.
 
-Você pode usar o Git sem o GitHub. O contrário não faz sentido: o GitHub existe para guardar repositórios Git.
-
-## Instalar no Windows
-
-Baixe o instalador na [página oficial do Git para Windows](https://git-scm.com/install/windows). Se o computador for da empresa e pedir senha de administrador, confirme com o mentor como instalar programas.
-
-O instalador faz muitas perguntas, em inglês. Aceite o padrão em quase todas. Estas merecem atenção:
-
-| Tela | Escolha | Por quê |
-|---|---|---|
-| Default editor | Visual Studio Code, se já estiver instalado | O Git abre um editor quando precisa de um texto seu |
-| Initial branch name | Override, com o nome `main` | É o nome que o GitHub usa para o branch principal |
-| PATH environment | A opção marcada como recomendada | Permite usar `git` em qualquer terminal |
-| Credential helper | Git Credential Manager | Ele cuida do login no GitHub |
-
-Junto com o Git vem o **Git Bash**, um terminal que aceita os mesmos comandos do macOS e do Linux. Use-o nas aulas deste módulo, para que os exemplos funcionem igual.
-
-## Instalar no macOS
-
-No Terminal, use uma destas opções:
-
-```bash
-# com o Homebrew instalado
-brew install git
-brew install --cask git-credential-manager
-
-# sem o Homebrew: ferramentas de linha de comando da Apple
-xcode-select --install
-```
-
-A segunda linha do Homebrew instala o Git Credential Manager, que no Windows já vem junto. Se você ficar com as ferramentas da Apple, sem o Homebrew, use o caminho por SSH mostrado adiante.
-
-Nos dois sistemas, feche o terminal, abra outro e confira:
-
-```bash
-git --version
-```
-
-Se aparecer `git version` seguido de um número, está instalado.
-
-## Dizer ao Git quem você é
-
-Cada commit grava o nome e o e-mail do autor. Configure uma vez:
-
-```bash
-git config --global user.name "Ana Souza"
-git config --global user.email "ana@exemplo.com"
-git config --global init.defaultBranch main
-git config --global pull.rebase false
-```
-
-Troque pelos seus dados. O que cada linha faz:
-
-- `user.name` e `user.email` identificam você. Use o mesmo e-mail da conta do GitHub.
-- `init.defaultBranch main` define o nome do branch principal em repositórios novos.
-- `pull.rebase false` diz ao Git para juntar os históricos com merge quando o seu e o do servidor tiverem avançado. Você verá isso na próxima aula.
-
-O `--global` vale para todos os projetos do seu usuário. Sem ele, a configuração vale só para o repositório em que você está, o que é útil quando um projeto usa outro e-mail.
-
-## Criar a conta no GitHub
-
-Crie a conta em `github.com/signup` e confirme o e-mail. Antes, **confirme com o mentor** se você deve usar uma conta pessoal ou uma criada pela empresa. Algumas organizações criam as contas dos funcionários, e a pessoal não teria acesso.
-
-Ative a autenticação em dois fatores em **Settings > Password and authentication**. Com ela, uma senha descoberta não basta para entrar na sua conta.
-
-Se você não quer o seu e-mail visível em commits públicos, o GitHub oferece um endereço `noreply` em **Settings > Emails**. Nesse caso, é ele que vai no `user.email`.
-
-## Autenticar: HTTPS ou SSH
-
-O GitHub precisa saber quem está enviando código. Há dois caminhos, e você só precisa de um.
-
-### HTTPS com o Git Credential Manager
-
-É o que o GitHub recomenda e o mais simples para começar. Não há nada a fazer agora: na primeira vez que o Git precisar da sua conta, uma janela do navegador se abre, você entra e autoriza. O acesso fica guardado no Gerenciador de Credenciais do Windows ou nas Chaves do macOS.
-
-A prova de que funcionou vem na próxima aula, quando você clonar um repositório privado e enviar o primeiro commit.
-
-### SSH
-
-Aqui você cria um par de chaves. A **privada** fica no seu computador e nunca sai dele. A **pública** vai para o GitHub.
-
-```bash
-ssh-keygen -t ed25519 -C "ana@exemplo.com"
-```
-
-Aceite o local sugerido e crie uma senha para a chave. Depois copie a parte pública, a que termina em `.pub`:
-
-```bash
-# Windows, no Git Bash
-clip < ~/.ssh/id_ed25519.pub
-
-# macOS
-pbcopy < ~/.ssh/id_ed25519.pub
-```
-
-No GitHub, abra **Settings > SSH and GPG keys > New SSH key**, cole e salve. Para testar:
-
-```bash
-ssh -T git@github.com
-```
-
-Na primeira conexão, o terminal mostra a impressão digital do servidor e pergunta se você confia. Compare com a que o GitHub publica para ED25519, `SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU`, e responda `yes` se for igual. A resposta certa é uma saudação com o seu usuário:
+O Git guarda a mesma informação de outra forma. O arquivo tem um nome só, `relatorio.sql`, e a história fica ao lado dele:
 
 ```text
-Hi ana-exemplo! You've successfully authenticated, but GitHub does not provide shell access.
+9f2c1ab  Ana    10/03  Corrige o filtro de status no relatório
+4d7e0c3  Bruno  09/03  Acrescenta a coluna de área
+a1b2c3d  Ana    06/03  Cria o relatório de solicitações
 ```
 
-O fim da frase parece erro, mas não é. O GitHub só está dizendo que aceita comandos do Git, e não uma sessão de terminal.
+Cada linha é um **commit**: uma versão gravada do projeto. A pasta que tem esse histórico se chama **repositório**. O código no começo de cada linha é o identificador do commit, e é com ele que se pede ao Git para mostrar ou recuperar aquele ponto.
 
-## Erros comuns
+## Git e GitHub são coisas diferentes
 
-- **`git` não é reconhecido.** O terminal foi aberto antes da instalação. Feche e abra de novo. Se continuar, reinstale e confira a tela do PATH.
-- **`Please tell me who you are` ao commitar.** Faltou configurar `user.name` e `user.email`.
-- **Commits que não aparecem no seu perfil.** O `user.email` é diferente do cadastrado no GitHub.
-- **`Permission denied (publickey)` no teste do SSH.** A chave pública não está na conta, ou é a de outro computador. Copie de novo o arquivo `.pub`.
-- **O Git entra com a conta errada.** No Windows, apague a entrada do GitHub no Gerenciador de Credenciais e tente outra vez.
+O **Git** é um programa que roda no computador de cada pessoa. Ele observa uma pasta e grava versões dela quando alguém pede.
+
+O **GitHub** é um site que hospeda repositórios Git. Ele guarda uma cópia do projeto fora das máquinas do time e acrescenta ferramentas de trabalho em grupo.
+
+| Tarefa | Quem faz | Precisa de internet |
+|---|---|---|
+| Gravar uma versão do projeto | Git | Não |
+| Ver o histórico e comparar versões | Git | Não |
+| Guardar uma cópia fora do computador | GitHub | Sim |
+| Comentar e aprovar a alteração de um colega | GitHub | Sim |
+| Decidir quem pode ver o projeto | GitHub | Sim |
+
+O Git funciona sem o GitHub. O contrário não faz sentido, porque o GitHub existe para hospedar repositórios Git. Há outros serviços que fazem o mesmo papel, como o GitLab e o Azure DevOps, e o Git é igual em todos.
+
+Uma consequência importante: o Git é **distribuído**. Quem copia o repositório recebe a história inteira, e não só a versão mais recente. Se o site sair do ar, o time continua gravando commits e envia tudo depois.
+
+## O que um commit guarda
+
+Veja um commit por dentro:
+
+```text
+commit 9f2c1ab
+Author: Ana Souza <ana@exemplo.com>
+Date:   Tue Mar 10 14:22:05 2026 -0300
+
+    Corrige o filtro de status no relatório
+
+-WHERE Status = 'Aberto'
++WHERE Status = 'Aberta'
+```
+
+São quatro informações:
+
+- **Quem**: o nome e o e-mail do autor.
+- **Quando**: a data, a hora e o fuso.
+- **Por quê**: a mensagem que a pessoa escreveu.
+- **O quê**: as linhas que saíram, com `-`, e as que entraram, com `+`.
+
+A mensagem é a única parte que depende de cuidado. "Ajustes" não ajuda ninguém daqui a três meses. "Corrige o filtro de status no relatório" explica a intenção sem que seja preciso ler o código.
+
+Repare no que **não** está ali: se alguém revisou, quem aprovou, o que foi discutido. Isso acontece no GitHub, em volta dos commits, e é assunto da aula de pull requests.
+
+## Identidade não é acesso
+
+Duas informações parecem a mesma coisa e não são.
+
+A **identidade** é o nome e o e-mail gravados em cada commit. O Git recebe esses textos uma vez, na configuração, e os repete em tudo o que a pessoa grava. Ele não confere se são verdadeiros. O GitHub usa o e-mail para ligar o commit a um perfil: se o endereço estiver cadastrado em uma conta, o commit aparece com a foto e o link dela.
+
+O **acesso** é a prova de que você pode entrar na sua conta e enviar código. Ele é conferido pelo GitHub a cada envio, por um destes caminhos:
+
+- **HTTPS**: a pessoa entra pelo navegador, e um programa guarda a autorização no computador.
+- **SSH**: usa um par de chaves. A **privada** fica no computador e nunca sai dele. A **pública** é cadastrada no GitHub. O site consegue verificar que as duas combinam sem nunca ver a privada.
+
+| | Identidade | Acesso |
+|---|---|---|
+| Para que serve | Dizer quem é o autor | Permitir ler e enviar código |
+| Onde aparece | Dentro de cada commit | Só na conversa com o GitHub |
+| Alguém confere? | Não | Sim, a cada envio |
+| Se estiver errada | O commit fica com o autor errado | O envio é recusado |
+
+## Confusões comuns
+
+- **"Fiz o commit, então o time já tem a alteração."** O commit está só no seu computador. Para o time receber, ele precisa ser enviado, e essa é uma etapa separada.
+- **"O e-mail do Git é o meu login."** Ele não abre conta nenhuma. É um texto que assina os commits.
+- **"O GitHub salva sozinho, como o OneDrive."** Nada é gravado sem alguém pedir. Essa é a vantagem: cada versão tem um motivo.
+- **"Posso mandar minha chave privada para o suporte testar."** A chave privada vale como senha. Quem tiver uma cópia envia código no seu nome. Só a pública pode ser compartilhada.
 
 ## O que levar daqui
 
-- O Git grava versões no seu computador. O GitHub hospeda uma cópia e ajuda o time a revisar.
-- Nome e e-mail ficam gravados em cada commit, então configure antes do primeiro.
-- HTTPS com o Git Credential Manager é o caminho mais simples. SSH é a alternativa.
-- A chave SSH privada nunca sai do seu computador. Só o arquivo `.pub` vai para o GitHub.
+- Versionar é guardar o que mudou, quando, por quem e por quê. Cópias de arquivo guardam só o conteúdo.
+- O Git grava versões no computador. O GitHub hospeda uma cópia e organiza o trabalho em grupo.
+- Um commit traz autor, data, mensagem e alterações. Revisão e aprovação ficam no GitHub.
+- Nome e e-mail identificam o autor, sem conferência. Login ou chave é que dão acesso.

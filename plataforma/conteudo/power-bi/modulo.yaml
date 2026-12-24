@@ -2,7 +2,7 @@ slug: power-bi
 titulo: "Power BI"
 sigla: "BI"
 subtitulo: "Relatórios e análise"
-descricao: "Onde os dados viram decisão. Conecta SQL Server, SharePoint, Databricks e planilhas, modela tudo num só lugar e publica relatórios com atualização automática."
+descricao: "Onde os dados viram decisão. O Power BI conecta SQL Server, SharePoint, Databricks e planilhas, organiza tudo em um modelo e entrega relatórios que se atualizam sozinhos. Entender o modelo por trás do gráfico é o que permite confiar no número, ou desconfiar dele."
 area: visualizacao
 periodo: "Semanas 7–8"
 ordem: 6
@@ -15,5 +15,5 @@ termosPesquisa:
   - "Power BI date table"
   - "Power BI row level security"
 trilha:
-  titulo: "Do dado bruto ao relatório publicado"
-  descricao: "Limpe dados com Power Query, monte um modelo estrela, escreva medidas em DAX e publique um relatório com atualização automática e acesso por perfil."
+  titulo: "Do dado bruto ao número em que se confia"
+  descricao: "Entenda como o Power Query limpa os dados, por que o modelo estrela evita totais errados, como as medidas em DAX respondem aos filtros e o que faz um relatório chegar atualizado a quem pode vê-lo. As contas são feitas em tabelas pequenas, com o resultado à vista, e o módulo termina com um relatório de vendas analisado por inteiro."

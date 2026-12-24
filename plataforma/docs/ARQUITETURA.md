@@ -31,7 +31,7 @@ Site e API ficam no mesmo endereço, então o cookie de sessão não precisa atr
 - Há limite de tentativas de login, cadastro e troca de senha.
 - Alterações vindas de outros sites são recusadas.
 - Toda rota de `/api/admin` exige perfil de administrador no servidor. O site só esconde os menus.
-- O gabarito dos quizzes não vai para o navegador antes da resposta.
+- O gabarito dos quizzes não vai para o navegador antes da resposta, e os 70% de acertos para concluir a aula são conferidos no servidor.
 - A plataforma nunca fica sem um administrador ativo.
 - O Markdown não interpreta HTML, e a política de segurança (CSP) só libera o player e as miniaturas do YouTube.
 

@@ -1,9 +1,15 @@
 {
+  "https://cssgridgarden.com/#pt-br": {
+    "verificadoEm": "2026-12-24"
+  },
   "https://developer.mozilla.org/en-US/docs/Web/Accessibility/Guides/Understanding_WCAG/Perceivable/Color_contrast": {
     "verificadoEm": "2026-12-23"
   },
   "https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal/timeout_static": {
     "verificadoEm": "2026-12-23"
+  },
+  "https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Mixed_content": {
+    "verificadoEm": "2026-12-24"
   },
   "https://developer.mozilla.org/pt-BR/docs/Glossary/Semantics": {
     "verificadoEm": "2026-12-23"
@@ -11,8 +17,8 @@
   "https://developer.mozilla.org/pt-BR/docs/Learn_web_development/Core/Accessibility/HTML": {
     "verificadoEm": "2026-12-23"
   },
-  "https://developer.mozilla.org/pt-BR/docs/Web/API/Document/createElement": {
-    "verificadoEm": "2026-12-23"
+  "https://developer.mozilla.org/pt-BR/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_web_server": {
+    "verificadoEm": "2026-12-24"
   },
   "https://developer.mozilla.org/pt-BR/docs/Web/API/Document/querySelector": {
     "verificadoEm": "2026-12-23"
@@ -38,20 +44,29 @@
   "https://developer.mozilla.org/pt-BR/docs/Web/HTML/Reference/Elements/table": {
     "verificadoEm": "2026-12-23"
   },
+  "https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Guides/Caching": {
+    "verificadoEm": "2026-12-24"
+  },
   "https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Guides/CORS": {
     "verificadoEm": "2026-12-23"
   },
-  "https://docs.github.com/pt/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site": {
-    "verificadoEm": "2026-12-23"
+  "https://developer.mozilla.org/pt-BR/play": {
+    "verificadoEm": "2026-12-24"
   },
-  "https://docs.github.com/pt/pages/getting-started-with-github-pages/creating-a-github-pages-site": {
-    "verificadoEm": "2026-12-23"
+  "https://docs.github.com/pt/pages/getting-started-with-github-pages/what-is-github-pages": {
+    "verificadoEm": "2026-12-24"
+  },
+  "https://flexboxfroggy.com/#pt-br": {
+    "verificadoEm": "2026-12-24"
+  },
+  "https://jsonplaceholder.typicode.com/": {
+    "verificadoEm": "2026-12-24"
   },
   "https://vercel.com/docs/deployment-protection": {
     "verificadoEm": "2026-12-23"
   },
-  "https://vercel.com/legal/terms": {
-    "verificadoEm": "2026-12-23"
+  "https://wave.webaim.org/": {
+    "verificadoEm": "2026-12-24"
   },
   "https://webaim.org/resources/contrastchecker/": {
     "verificadoEm": "2026-12-23"
@@ -68,8 +83,17 @@
   "https://www.chartjs.org/docs/latest/general/accessibility.html": {
     "verificadoEm": "2026-12-23"
   },
-  "https://www.chartjs.org/docs/latest/getting-started/installation.html": {
-    "verificadoEm": "2026-12-23"
+  "https://www.chartjs.org/docs/latest/samples/bar/vertical.html": {
+    "verificadoEm": "2026-12-24"
+  },
+  "https://www.data-to-viz.com/": {
+    "verificadoEm": "2026-12-24"
+  },
+  "https://www.jschallenger.com/javascript-dom-exercises/": {
+    "verificadoEm": "2026-12-24"
+  },
+  "https://www.w3schools.com/quiztest/quiztest.asp?qtest=HTML": {
+    "verificadoEm": "2026-12-24"
   },
   "https://www.youtube.com/watch?v=0OWlr3D3wFA": {
     "verificadoEm": "2026-12-23"

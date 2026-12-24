@@ -1,14 +1,14 @@
 ---
 titulo: Telas, controles e navegação
-resumo: Navegar entre telas com Navigate e Back e montar um layout com contêineres que se adapta ao celular e ao computador.
+resumo: Entender como o app troca de tela com Navigate e Back e como contêineres fazem o layout se adaptar ao celular e ao computador.
 nivel: basico
 tipo: aula
-duracaoMin: 110
+duracaoMin: 65
 objetivos:
-  - Navegar entre telas e voltar usando Navigate e Back
-  - Montar uma tela com contêineres verticais e horizontais
-  - Configurar o app para se adaptar ao tamanho da janela
-  - Mudar o layout conforme a largura disponível
+  - Prever a tela exibida depois de uma sequência de Navigate e Back
+  - Explicar por que contêineres substituem posições fixas
+  - Prever quanto espaço cada controle recebe em um contêiner
+  - Escolher a fórmula que muda o layout conforme a largura
 videos:
   - youtubeId: "AuqD5HCd8Ys"
     titulo: "[ POWER APPS CURSO COMPLETO ] 18 - Funções de Navegação"
@@ -21,11 +21,11 @@ videos:
     canal: "Reza Dorrani"
     idioma: en
     duracaoSeg: 2448
-    descricao: "Em inglês. Constrói passo a passo uma tela responsiva com contêineres, assunto pouco coberto em português. É de 2021, então a posição de alguns menus mudou."
+    descricao: "Em inglês. Mostra uma tela responsiva tomando forma com contêineres, assunto pouco coberto em português. Bom para ver o layout se reorganizando. É de 2021, então alguns menus mudaram."
 referencias:
   - titulo: Funções Navigate e Back
     url: https://learn.microsoft.com/pt-br/power-platform/power-fx/reference/function-navigate
-    descricao: Sintaxe, transições e passagem de contexto entre telas.
+    descricao: Sintaxe, transições, passagem de contexto entre telas e exemplos com o resultado.
     tipo: documentacao
   - titulo: Criar aplicativos de tela responsivos
     url: https://learn.microsoft.com/pt-br/power-apps/maker/canvas-apps/build-responsive-apps
@@ -33,108 +33,134 @@ referencias:
     tipo: documentacao
   - titulo: Criar um layout responsivo
     url: https://learn.microsoft.com/pt-br/power-apps/maker/canvas-apps/create-responsive-layout
-    descricao: Configurações de exibição, tamanhos de tela e fórmulas de posição.
+    descricao: Tamanhos de tela, ajuste de escala e fórmulas de posição.
     tipo: documentacao
+  - titulo: Microsoft Learn - Navegação em um aplicativo de tela
+    url: https://learn.microsoft.com/pt-br/training/modules/navigation-canvas-app/
+    descricao: Módulo em português, no navegador. Leia as três unidades sobre Navigate e Back, pule o exercício prático e responda à "Avaliação do módulo". Entrar com uma conta gratuita só é preciso para registrar o resultado.
+    tipo: ferramenta
 exercicios:
   - tipo: quiz
-    enunciado: "Você quer que um botão feche a tela de detalhe e retorne à tela de onde a pessoa veio, que pode ser a lista ou o painel. Qual fórmula usar no `OnSelect`?"
+    enunciado: "A tela de detalhe pode ser aberta a partir da lista ou de um painel. O botão de voltar deve levar a pessoa para o lugar de onde ela veio. Qual fórmula usar no `OnSelect`?"
     opcoes:
       - texto: "`Navigate(telaLista)`"
-        explicacao: "Sempre abre a lista, mesmo que a pessoa tenha vindo do painel."
+        explicacao: "Funciona para quem veio da lista. Pense em quem veio do painel."
       - texto: "`Back()`"
         correta: true
         explicacao: "`Back` volta à tela exibida por último, qualquer que seja ela, e usa a transição inversa."
       - texto: "`Reset(telaDetalhe)`"
         explicacao: "`Reset` devolve um controle ao valor inicial. Não serve para trocar de tela."
-      - texto: "`Exit()`"
-        explicacao: "`Exit` encerra o aplicativo inteiro."
+      - texto: "`Navigate(telaDetalhe; ScreenTransition.UnCover)`"
+        explicacao: "A animação lembra uma volta, mas o destino é a própria tela em que a pessoa já está."
   - tipo: quiz
-    enunciado: "Você arrastou um botão dentro de um contêiner vertical e ele voltou para o lugar. Por quê?"
-    opcoes:
-      - texto: "O contêiner calcula a posição dos filhos. A ordem muda na exibição de árvore, e o alinhamento, nas propriedades."
-        correta: true
-        explicacao: "Em um contêiner de layout automático, `X` e `Y` dos filhos deixam de ser seus. Você controla ordem, alinhamento, espaço e proporção."
-      - texto: "O botão está bloqueado porque o app ainda não foi publicado."
-        explicacao: "Publicar só afeta o que os usuários veem. A edição funciona antes disso."
-      - texto: "A opção de escala para caber na tela está ligada."
-        explicacao: "Essa opção muda como o app inteiro aparece na janela, e não a posição de controles dentro de um contêiner."
-  - tipo: quiz
-    enunciado: "No celular, o menu lateral deve sumir. Qual fórmula colocar na propriedade `Visible` do contêiner `conMenu`, filho direto da tela?"
-    opcoes:
-      - texto: "`Parent.Size = ScreenSize.Large`"
-        explicacao: "Mostraria o menu só em um tamanho exato. Em um monitor muito largo, o tamanho é ExtraLarge e o menu sumiria."
-      - texto: "`Self.Width > 0`"
-        explicacao: "Pergunta pela largura do próprio menu, que não diz nada sobre o tamanho da janela."
-      - texto: "`Parent.Size >= ScreenSize.Medium`"
-        correta: true
-        explicacao: "`Size` é o tamanho da tela, do Small ao ExtraLarge. A comparação esconde o menu só na faixa menor."
-  - tipo: pratico
     enunciado: |
-      Crie um app no formato **Responsivo** com duas telas, `telaLista` e `telaDetalhe`. Cada uma deve ter um cabeçalho de 64 de altura, um corpo que ocupa o resto e um rodapé de 56.
-
-      - Na lista, um botão no rodapé abre o detalhe com a transição `Cover`.
-      - No detalhe, um botão no cabeçalho volta.
-      - Na visualização, mude a largura da janela de ponta a ponta.
-
-      Está pronto quando nada ficar cortado, sobreposto ou fora da tela em nenhuma largura.
-    solucao: |
-      Em cada tela, a árvore fica assim:
-
-      ```text
-      telaLista
-        conPagina        contêiner vertical, ocupa a tela
-          conCabecalho   contêiner horizontal, altura 64
-          conCorpo       contêiner vertical, altura flexível ligada
-          conRodape      contêiner horizontal, altura 56
-      ```
-
-      Em `conPagina`, use `X` e `Y` iguais a 0, `Width` igual a `Parent.Width` e `Height` igual a `Parent.Height`. No cabeçalho e no rodapé, desligue **Altura flexível** e informe a altura. No corpo, deixe a altura flexível ligada: é ele que cresce e encolhe.
-
-      `OnSelect` do botão da lista:
+      O app abre em `telaLista`. A pessoa toca em botões que executam, nesta ordem:
 
       ```powerfx
-      Navigate(telaDetalhe; ScreenTransition.Cover)
-      ```
-
-      `OnSelect` do botão do detalhe:
-
-      ```powerfx
+      Navigate(telaDetalhe)
+      Navigate(telaFormulario)
+      Back()
       Back()
       ```
 
-      Se algo foi cortado no celular, procure larguras fixas maiores que a tela. Troque por `Parent.Width` ou ligue a largura flexível.
+      Em que tela ela está?
+    opcoes:
+      - texto: "`telaDetalhe`"
+        explicacao: "Essa é a tela depois do primeiro `Back`. Ainda falta um."
+      - texto: "`telaFormulario`"
+        explicacao: "Seria o caso se os dois `Back` se anulassem. Cada um deles desfaz um `Navigate`."
+      - texto: "`telaLista`"
+        correta: true
+        explicacao: "O app guarda o caminho percorrido. O primeiro `Back` volta ao detalhe, e o segundo volta à lista."
+      - texto: "Em nenhuma, porque o segundo `Back` fecha o app."
+        explicacao: "`Back` não encerra o aplicativo. Sem tela anterior, ele só não faz nada."
+  - tipo: quiz
+    enunciado: "Alguém arrastou um botão dentro de um contêiner vertical, e ele voltou para o lugar. O que explica isso?"
+    opcoes:
+      - texto: "O contêiner calcula a posição dos filhos, e o arraste não vale ali."
+        correta: true
+        explicacao: "Em um contêiner de layout automático, `X` e `Y` dos filhos deixam de ser escolha de quem edita. O que se controla é ordem, alinhamento, espaço e proporção."
+      - texto: "O botão tem uma fórmula em `X` que precisa ser apagada antes."
+        explicacao: "Isso acontece com controles soltos na tela, e ali o arraste apaga a fórmula. Dentro do contêiner a regra é outra."
+      - texto: "O app está publicado, e telas publicadas ficam bloqueadas."
+        explicacao: "Publicar só afeta o que os usuários veem. A edição continua livre."
+      - texto: "O ajuste de escala está ligado e devolve cada controle ao lugar."
+        explicacao: "Esse ajuste muda como o app inteiro aparece na janela. Ele não mexe em um controle isolado."
+  - tipo: quiz
+    enunciado: "Um contêiner horizontal tem 1.000 de largura, sem espaço entre os filhos. O menu tem largura fixa de 200. Os outros dois filhos são flexíveis: a lista, com 1 parte, e o detalhe, com 3 partes. Que largura cada um recebe?"
+    opcoes:
+      - texto: "Lista 250 e detalhe 750."
+        explicacao: "Essa conta divide a largura inteira. Antes de repartir, desconte quem tem tamanho fixo."
+      - texto: "Lista 400 e detalhe 400."
+        explicacao: "Seria assim se os dois tivessem o mesmo número de partes."
+      - texto: "Lista 267 e detalhe 533."
+        explicacao: "Essa divisão considera três partes no total. Some de novo as partes dos dois filhos."
+      - texto: "Lista 200 e detalhe 600."
+        correta: true
+        explicacao: "Sobram 800 depois do menu. São 4 partes de 200: uma para a lista e três para o detalhe."
+  - tipo: quiz
+    enunciado: "Um menu lateral deve sumir no celular e aparecer em qualquer janela maior. Qual fórmula colocar na propriedade `Visible` do menu?"
+    opcoes:
+      - texto: "`telaLista.Size = ScreenSize.Large`"
+        explicacao: "Mostraria o menu em uma única faixa. Pense no que acontece em um monitor muito largo."
+      - texto: "`telaLista.Size >= ScreenSize.Medium`"
+        correta: true
+        explicacao: "As faixas vão de `Small` a `ExtraLarge`. A comparação esconde o menu só na menor."
+      - texto: "`Self.Width > 0`"
+        explicacao: "Pergunta pela largura do próprio menu, que não diz nada sobre o tamanho da janela."
+      - texto: "`If(telaLista.Size = ScreenSize.Small; Navigate(telaMenu))`"
+        explicacao: "`Visible` é uma propriedade de valor e não aceita `Navigate`. Ela precisa resultar em verdadeiro ou falso."
+  - tipo: quiz
+    enunciado: "Um app usa contêineres flexíveis em todas as telas. No celular, tudo aparece minúsculo e na mesma disposição do computador. Qual é a causa mais provável?"
+    opcoes:
+      - texto: "Faltou usar `Back` no lugar de `Navigate`."
+        explicacao: "A navegação escolhe qual tela aparece. Ela não muda o tamanho do conteúdo."
+      - texto: "Os filhos flexíveis estão com partes diferentes."
+        explicacao: "Partes diferentes mudam a proporção entre os filhos. Elas não encolhem o app como um todo."
+      - texto: "O ajuste de escala está ligado, e o app encolhe como uma imagem."
+        correta: true
+        explicacao: "Com esse ajuste, o app é desenhado em um tamanho só e depois reduzido. Os contêineres nunca ficam sabendo que a janela é estreita."
+      - texto: "O celular não aceita aplicativos com contêineres."
+        explicacao: "Os contêineres existem justamente para adaptar o app a telas diferentes."
 ---
 
-O app ficou ótimo no seu monitor. No celular do colega, metade do botão está fora da tela e o texto tem o tamanho de uma formiga. Isso acontece quando cada controle tem posição fixa. A saída é descrever a relação entre os controles e deixar o app calcular as posições.
+O app ficou ótimo no monitor de quem fez. No celular do colega, metade do botão está fora da tela, e o texto tem o tamanho de uma formiga. Isso acontece quando cada controle tem uma posição fixa. A saída é descrever a relação entre os controles e deixar o app calcular o resto.
 
-## Telas e a função Navigate
+## Uma tela por vez
 
-Um app de tela é um conjunto de **telas** (screens), e só uma aparece por vez. Para trocar, use `Navigate` em uma propriedade de comportamento:
+Um app de tela é um conjunto de **telas** (screens), e só uma aparece por vez. Quem troca é a função `Navigate`, sempre em uma propriedade de comportamento, como o `OnSelect` de um botão:
 
 ```powerfx
 Navigate(telaDetalhe; ScreenTransition.Fade)
 ```
 
-O segundo argumento é opcional e define a animação: `None`, `Fade`, `Cover`, `CoverRight`, `UnCover` ou `UnCoverRight`. Um terceiro argumento envia valores para a tela de destino:
+O segundo argumento é opcional e define a animação. Um terceiro argumento envia valores para a tela de destino:
 
 ```powerfx
 Navigate(telaDetalhe; ScreenTransition.None; {locOrigem: "lista"})
 ```
 
-Na tela de destino, `locOrigem` passa a existir como **variável de contexto**, válida só ali.
+Na tela de destino, `locOrigem` passa a existir como **variável de contexto**, um valor guardado que só aquela tela enxerga.
 
-`Back()` volta à tela anterior e aplica a transição inversa. Prefira `Back()` nos botões de voltar, porque ele funciona de onde quer que a pessoa tenha vindo.
+`Back()` faz o caminho inverso. O app anota cada `Navigate`, e cada `Back` desfaz um:
 
-Uma tela que saiu de cena continua viva: os controles mantêm os valores. Por isso, um formulário meio preenchido reaparece igual quando a pessoa retorna.
+| Ação | Tela exibida | Caminho guardado |
+|---|---|---|
+| O app abre | `telaLista` | nenhum |
+| `Navigate(telaDetalhe)` | `telaDetalhe` | lista |
+| `Navigate(telaFormulario)` | `telaFormulario` | lista, detalhe |
+| `Back()` | `telaDetalhe` | lista |
+| `Back()` | `telaLista` | nenhum |
+
+Por isso `Back()` é a escolha para botões de voltar: ele acerta de onde quer que a pessoa tenha vindo. `Navigate(telaLista)` manda sempre para o mesmo lugar.
+
+Uma tela que saiu de cena continua viva. Os controles guardam os valores, e um formulário meio preenchido reaparece igual quando a pessoa retorna.
 
 ## Posição fixa ou contêineres
 
-Cada controle tem `X`, `Y`, `Width` e `Height`. Dá para escrever fórmulas nessas propriedades, mas manter dezenas delas cansa. Os **contêineres de layout automático** fazem esse cálculo:
+Cada controle tem `X`, `Y`, `Width` e `Height`. Com números fixos, um botão em `X` igual a 900 fica fora da tela de um celular. Dá para escrever fórmulas nessas propriedades, mas manter dezenas delas cansa.
 
-- **Contêiner vertical**: empilha os filhos, um abaixo do outro.
-- **Contêiner horizontal**: põe os filhos lado a lado.
-
-Dentro deles, você não escolhe `X` e `Y`. Escolhe as regras:
+Os **contêineres de layout automático** fazem essa conta. O **vertical** empilha os filhos, um abaixo do outro. O **horizontal** põe os filhos lado a lado. Dentro deles, ninguém escolhe `X` e `Y`. Escolhem-se as regras:
 
 | Propriedade | O que decide |
 |---|---|
@@ -146,34 +172,36 @@ Dentro deles, você não escolhe `X` e `Y`. Escolhe as regras:
 | Estouro | Se aparece rolagem quando não cabe |
 | Quebra | Se os filhos passam para a linha seguinte |
 
-Se um filho flexível tem 1 parte e outro tem 3, o segundo fica com três quartos do espaço livre.
+A conta do espaço tem dois passos. Primeiro, desconte quem tem tamanho fixo. Depois, reparta a sobra pelas partes dos filhos flexíveis.
+
+Em um contêiner horizontal de 1.200, sem espaçamento, com um filho de 1 parte e outro de 3, são 4 partes de 300. O primeiro fica com 300, e o segundo com 900.
 
 ## Exemplo: cabeçalho, corpo e rodapé
 
-Crie um app em branco e escolha o tamanho **Responsivo**. Se o app já existe, abra **Configurações > Exibição** e desligue **Ajustar para caber** e **Bloquear taxa de proporção**. Para aceitar celular em pé e deitado, desligue também **Bloquear orientação**. Sem isso, o app apenas encolhe como uma imagem, em vez de se reorganizar.
+Este é o esqueleto das telas do app de Solicitações:
 
-Agora monte a tela:
-
-1. Renomeie a tela para `telaLista`.
-2. Insira um contêiner vertical e chame de `conPagina`. Defina `X` e `Y` como `0`, `Width` como `Parent.Width` e `Height` como `Parent.Height`. Ele acompanha a tela.
-3. Dentro dele, insira três contêineres: `conCabecalho` (horizontal), `conCorpo` (vertical) e `conRodape` (horizontal).
-4. Em `conCabecalho`, desligue a altura flexível e use `64`. Em `conRodape`, faça o mesmo com `56`.
-5. Em `conCorpo`, mantenha a altura flexível ligada e escolha rolagem no estouro vertical. Ele recebe o que sobrar.
-6. No cabeçalho, insira um rótulo com `"Solicitações"`. No rodapé, um botão "Nova solicitação".
-
-Aperte F5 e estreite a janela. O cabeçalho e o rodapé mantêm a altura, e o corpo absorve a diferença. Era essa a relação que você queria descrever.
-
-## Mudar o layout conforme a largura
-
-Às vezes esticar não basta, e o desenho precisa ser outro. A tela informa em `Size` a faixa de largura atual: `ScreenSize.Small`, `Medium`, `Large` ou `ExtraLarge`. Os limites ficam em `App.SizeBreakpoints`.
-
-Para esconder um menu lateral no celular, use na propriedade `Visible` do contêiner do menu:
-
-```powerfx
-telaLista.Size >= ScreenSize.Medium
+```text
+telaLista
+  conPagina        contêiner vertical, do tamanho da tela
+    conCabecalho   altura fixa de 64
+    conCorpo       altura flexível, com rolagem
+    conRodape      altura fixa de 56
 ```
 
-Para trocar a direção de um contêiner, de lado a lado para empilhado, use na propriedade `LayoutDirection`:
+O contêiner externo usa `Width` igual a `Parent.Width` e `Height` igual a `Parent.Height`. Como o `Parent` dele é a tela, ele acompanha qualquer janela. Veja o que o corpo recebe:
+
+| Altura da tela | Cabeçalho | Rodapé | Corpo |
+|---|---|---|---|
+| 900 | 64 | 56 | 780 |
+| 640 | 64 | 56 | 520 |
+
+O cabeçalho e o rodapé mantêm a altura, e o corpo absorve a diferença. Essa relação vale em qualquer aparelho, e nenhuma posição precisou ser escrita.
+
+## Mudar o desenho, e não só o tamanho
+
+Às vezes esticar não basta. Duas colunas que ficam bem no monitor viram duas tiras no celular. A tela informa em `Size` a faixa de largura atual, da menor para a maior: `ScreenSize.Small`, `Medium`, `Large` e `ExtraLarge`.
+
+Esta fórmula, na propriedade `LayoutDirection` de um contêiner, empilha os filhos no celular e os deixa lado a lado no resto:
 
 ```powerfx
 If(
@@ -183,24 +211,30 @@ If(
 )
 ```
 
-Citar a tela pelo nome evita confusão. `Parent.Size` só funciona em filhos diretos da tela, porque para os demais `Parent` é o contêiner.
+Para esconder algo só no celular, a propriedade `Visible` compara as faixas:
 
-## Erros comuns
+```powerfx
+telaLista.Size >= ScreenSize.Medium
+```
 
-**O app só encolhe.** A opção de ajustar para caber está ligada. Desligue em **Configurações > Exibição**.
+O resultado é falso em `Small` e verdadeiro nas outras três. Usar `=` com uma faixa só esconderia o controle também nas telas maiores.
 
-**Uma fórmula de posição virou número.** Fora dos contêineres, arrastar um controle com o mouse substitui a fórmula de `X` ou `Width` por um valor fixo. Desfaça com Ctrl+Z.
+## Confusões comuns
 
-**Um controle ocupa espaço demais.** Quando vários filhos são flexíveis, eles dividem a sobra. Desligue a opção nos que têm tamanho definido.
+**"Usei contêineres e o app continua só encolhendo."** Existe um ajuste de escala, ligado por padrão, que trata o app como uma imagem: desenha em um tamanho e depois reduz ou amplia. Enquanto ele está ligado, a tela nunca informa que ficou estreita, e nada se reorganiza. Um layout responsivo exige que ele esteja desligado.
 
-**`Navigate` recusado pela barra de fórmulas.** Ele só vale em propriedades de comportamento, como `OnSelect`. Não funciona em `Visible` nem em `Text`.
+**"Arrastei o controle e a fórmula sumiu."** Fora dos contêineres, arrastar com o mouse troca a fórmula de `X` ou `Width` por um número. O layout deixa de acompanhar a tela sem nenhum aviso.
 
-**Testar só na janela grande.** Teste estreitando o navegador e, antes de entregar, publique e abra no aplicativo Power Apps do celular. O toque com o dedo revela botões pequenos demais.
+**"`Parent` é sempre a tela."** É quem contém o controle. Em um botão dentro de três contêineres, `Parent` é o mais interno. Para falar da tela, use o nome dela.
+
+**"`Navigate` pode ir em `Visible`."** Navegar é uma ação, e ações só cabem em propriedades de comportamento.
+
+**"Funcionou no navegador, então está pronto."** O dedo é menos preciso que o mouse. Botões pequenos demais só aparecem como problema no celular.
 
 ## O que levar daqui
 
-- `Navigate` abre uma tela, e `Back` volta para a anterior.
+- `Navigate` abre uma tela escolhida. `Back` desfaz o último passo do caminho.
 - Contêineres trocam posições fixas por regras de ordem, alinhamento e proporção.
-- Um contêiner externo do tamanho da tela é a base de um layout responsivo.
-- Desligue o ajuste automático de escala, senão nada se reorganiza.
-- `Size` da tela decide mudanças de desenho, e não só de tamanho.
+- Desconte o tamanho fixo e reparta a sobra pelas partes.
+- `Size` serve para mudar o desenho conforme a largura.
+- Com o ajuste de escala ligado, nada se reorganiza.

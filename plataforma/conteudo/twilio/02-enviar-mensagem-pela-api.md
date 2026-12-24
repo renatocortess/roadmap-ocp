@@ -1,195 +1,221 @@
 ---
 titulo: "Enviar uma mensagem pela API"
-resumo: "Enviar WhatsApp e SMS com Node.js, escrever números no formato certo e acompanhar o status da entrega."
+resumo: "Ler um pedido de envio e a resposta da Twilio, reconhecer um número no formato certo e entender o que cada status garante."
 nivel: basico
 tipo: aula
-duracaoMin: 80
+duracaoMin: 55
 objetivos:
-  - "Enviar uma mensagem de WhatsApp com o SDK da Twilio para Node.js"
-  - "Converter um celular brasileiro para o formato E.164"
+  - "Ler um envio em Node.js e reconhecer a requisição HTTP por trás dele"
+  - "Reconhecer um celular brasileiro no formato E.164"
   - "Interpretar os status de uma mensagem e dizer se ela chegou"
-  - "Reconhecer a requisição HTTP que o SDK faz por você"
+  - "Prever o texto final de um modelo com variáveis"
+  - "Calcular em quantas partes um SMS se divide"
 videos:
   - youtubeId: "b-l9aEu_CWY"
     titulo: "Envio de Mensagem do WhatsApp na Twilio com NodeJS"
     canal: "João Alves"
     idioma: pt
     duracaoSeg: 818
-    descricao: "Envia uma mensagem de WhatsApp com Node.js do começo ao fim, em português. É de 2024: as telas do console mudaram, e o código segue a mesma ideia."
+    descricao: "Mostra um envio de WhatsApp com Node.js do começo ao fim, em português. Assista para ver o ciclo completo, sem precisar reproduzir. É de 2024: as telas mudaram, e o código segue a mesma ideia."
   - youtubeId: "kb9aV_tjY-0"
     titulo: "Sending your first message with Twilio"
     canal: "TwilioDevs"
     idioma: en
     duracaoSeg: 842
-    descricao: "Do canal oficial para desenvolvedores, em inglês com legendas. Mostra o envio de SMS e como se orientar na documentação."
+    descricao: "Opcional, do canal oficial para desenvolvedores, em inglês com legendas. Mostra o envio de SMS e como se orientar na documentação."
 referencias:
-  - titulo: "Início rápido do WhatsApp com a Twilio"
-    url: https://www.twilio.com/docs/whatsapp/quickstart
-    descricao: "Passo a passo oficial, com código em Node.js e abas para os dois consoles. Em inglês."
-    tipo: documentacao
   - titulo: "Recurso Message"
     url: https://www.twilio.com/docs/messaging/api/message-resource
-    descricao: "Todos os parâmetros do envio e a lista completa de status. Em inglês."
+    descricao: "Todos os parâmetros do envio, exemplos de resposta e a lista completa de status. Em inglês."
     tipo: documentacao
   - titulo: "O que é E.164"
     url: https://www.twilio.com/docs/glossary/what-e164
     descricao: "Regras do formato internacional de telefone, com um exemplo brasileiro. Em inglês."
     tipo: documentacao
+  - titulo: "Limite de caracteres de uma mensagem"
+    url: https://www.twilio.com/docs/glossary/what-sms-character-limit
+    descricao: "Como um SMS longo se divide em partes e por que um caractere especial muda a conta. Em inglês."
+    tipo: documentacao
+  - titulo: "Calculadora de partes de SMS"
+    url: https://twiliodeved.github.io/message-segment-calculator/
+    descricao: "Opcional, em inglês e sem cadastro. Cole \"Sua solicitação 12 foi aprovada.\", veja quais letras mudam o limite para 70 e compare com o mesmo texto sem acentos."
+    tipo: ferramenta
+  - titulo: "Demonstração da biblioteca libphonenumber"
+    url: https://libphonenumber.appspot.com/
+    descricao: "Opcional, em inglês e sem cadastro. Informe um número inventado, como (11) 90000-0000, com o país BR, e veja a versão em E.164."
+    tipo: ferramenta
 exercicios:
   - tipo: quiz
-    enunciado: "O `messages.create` devolveu `status: 'queued'`. O que você já pode afirmar?"
+    enunciado: |
+      A Twilio devolveu esta resposta a um envio:
+
+      ```json
+      { "sid": "SM4d5e6f…", "status": "queued", "error_code": null }
+      ```
+
+      O que já se pode afirmar?
     opcoes:
       - texto: "A pessoa recebeu a mensagem."
-        explicacao: "A confirmação de entrega é o status `delivered`, que só pode chegar depois."
+        explicacao: "`error_code` nulo só diz que não houve erro até aqui. Falta o restante do caminho."
       - texto: "A Twilio aceitou o pedido e vai tentar enviar."
         correta: true
         explicacao: "`queued` quer dizer na fila. A mensagem ainda pode falhar na operadora, no WhatsApp ou no aparelho."
-      - texto: "A mensagem falhou e será reenviada automaticamente mais tarde."
-        explicacao: "Falha aparece como `failed` ou `undelivered`. A fila é o começo normal de todo envio."
+      - texto: "O WhatsApp aceitou a mensagem, e falta o aparelho confirmar."
+        explicacao: "Esse seria o significado de `sent`, um passo adiante."
+      - texto: "A mensagem falhou e será reenviada mais tarde."
+        explicacao: "Falha aparece como `failed` ou `undelivered`, com um código de erro. A fila é o começo normal de todo envio."
   - tipo: quiz
     enunciado: "Qual destes valores está certo para enviar um **WhatsApp** a um celular de São Paulo?"
     opcoes:
       - texto: "`whatsapp:(11) 90000-0000`"
-        explicacao: "O prefixo está certo, e o número não. O E.164 não aceita parênteses, espaços nem traços, e exige o código do país."
+        explicacao: "O prefixo está certo, e o número não. O E.164 não aceita parênteses, espaços nem traços."
       - texto: "`+5511900000000`"
-        explicacao: "O número está em E.164, mas sem o prefixo a Twilio entende que o canal é SMS."
+        explicacao: "O número está em E.164. Falta o que diz à Twilio qual é o canal."
       - texto: "`whatsapp:011900000000`"
-        explicacao: "O zero é usado para discar de dentro do Brasil. No formato internacional, entra `+55` no lugar dele."
+        explicacao: "O zero é usado para discar de dentro do Brasil. O formato internacional começa de outro jeito."
       - texto: "`whatsapp:+5511900000000`"
         correta: true
         explicacao: "Prefixo do canal, sinal de mais, código do país, DDD e número, sem nenhum separador."
-  - tipo: pratico
+  - tipo: quiz
+    enunciado: "Qual destas entradas a função `paraE164` da aula **recusa**?"
+    opcoes:
+      - texto: "`(11) 3000-0000`"
+        correta: true
+        explicacao: "Sobram 10 algarismos, porque é um telefone fixo. O código do país só é acrescentado a números de 11, e o teste final exige o 9 do celular."
+      - texto: "`+55 11 90000-0000`"
+        explicacao: "A função guarda só os algarismos: `5511900000000`. São 13, começam com 55, e o teste passa."
+      - texto: "`11900000000`"
+        explicacao: "São 11 algarismos, então a função acrescenta o 55 antes de testar."
+      - texto: "`(11) 90000-0000`"
+        explicacao: "Tirando os símbolos, sobram 11 algarismos. É o caso mais comum, e ele é aceito."
+  - tipo: quiz
+    enunciado: "Um SMS tem 100 caracteres, e um deles é `ç`. Em quantas partes ele é cobrado?"
+    opcoes:
+      - texto: "1, porque cabe nos 160 caracteres"
+        explicacao: "O limite de 160 vale para textos só com o alfabeto básico. Veja se o `ç` minúsculo faz parte dele."
+      - texto: "100, uma por caractere"
+        explicacao: "A cobrança é por parte, e cada parte leva muitos caracteres."
+      - texto: "2, porque o limite cai, e o texto se divide"
+        correta: true
+        explicacao: "Com o `ç`, uma mensagem comporta 70 caracteres. Passou disso, cada parte leva até 67, e 100 caracteres pedem duas."
+      - texto: "3, porque o caractere especial vai em uma parte separada"
+        explicacao: "O caractere não é separado. Ele muda a forma de escrever o texto inteiro."
+  - tipo: quiz
     enunciado: |
-      Faça o `enviar.js` receber o telefone pela linha de comando, como em `node --env-file=.env enviar.js "(11) 90000-0000"`, usando a função `paraE164`. Sem argumento, ele continua usando `WHATSAPP_DESTINO_TESTE`.
-
-      Está pronto quando o envio para o **seu** celular funcionar das duas formas e um número incompleto for recusado **antes** de qualquer chamada à Twilio.
-    solucao: |
-      No começo do arquivo:
+      O modelo aprovado é `Solicitação {{1}}: o status agora é {{2}}.` O programa envia:
 
       ```js
-      import { paraE164 } from './telefone.js';
-
-      const digitado = process.argv[2];
-      let destino = process.env.WHATSAPP_DESTINO_TESTE;
-      if (digitado) {
-        try {
-          destino = `whatsapp:${paraE164(digitado)}`;
-        } catch (erro) {
-          console.error(erro.message);
-          process.exit(1);
-        }
-      }
+      contentVariables: JSON.stringify({ 1: 'Aprovada', 2: '12' })
       ```
 
-      No envio, troque o valor de `to` por `destino`. O array `process.argv` traz o caminho do Node, o caminho do script e, a partir da posição 2, o que você digitou. Use aspas no terminal, porque os parênteses têm significado para ele.
-
-      Validar antes economiza uma chamada e dá uma mensagem mais clara que o erro 21211.
+      Que texto a pessoa recebe?
+    opcoes:
+      - texto: "`Solicitação 12: o status agora é Aprovada.`"
+        explicacao: "Essa era a intenção. A Twilio não adivinha: ela usa o número de cada lacuna."
+      - texto: "`Solicitação Aprovada: o status agora é 12.`"
+        correta: true
+        explicacao: "Cada valor entra na lacuna de mesmo número. Os dois foram trocados, e nenhum erro avisa."
+      - texto: "`Solicitação {{1}}: o status agora é {{2}}.`"
+        explicacao: "As lacunas foram preenchidas, porque as chaves 1 e 2 existem. Veja com qual valor."
+      - texto: "Nenhum: a Twilio recusa, porque `{{1}}` precisa ser um número"
+        explicacao: "Os valores são texto livre. O número é só o nome da lacuna."
+  - tipo: quiz
+    enunciado: "Um fluxo do Power Automate precisa enviar um SMS, e lá não dá para usar o SDK da Twilio para Node.js. É possível?"
+    opcoes:
+      - texto: "Não, porque só o SDK sabe autenticar na Twilio."
+        explicacao: "A autenticação é um cabeçalho HTTP comum. O SDK o monta, mas outros programas também conseguem."
+      - texto: "Não, porque a API da Twilio só responde a programas em JavaScript."
+        explicacao: "A API recebe HTTP e não sabe em que linguagem o pedido foi escrito."
+      - texto: "Sim, desde que o fluxo execute o arquivo JavaScript em segundo plano."
+        explicacao: "Não é preciso executar JavaScript. Pense no que o SDK faz por baixo."
+      - texto: "Sim, porque o SDK só monta uma requisição HTTP, que outra ferramenta pode fazer."
+        correta: true
+        explicacao: "Basta enviar o mesmo POST, com a credencial no cabeçalho e os campos no corpo."
 ---
 
-Enviar a primeira mensagem leva poucas linhas. O que toma tempo depois é descobrir por que uma delas não chegou. Quase sempre a causa está em três pontos desta aula: o formato do número, o tipo de mensagem permitido e a diferença entre "enviada" e "entregue".
+Enviar a primeira mensagem leva poucas linhas. O que toma tempo depois é descobrir por que uma delas não chegou. Quase sempre a causa está em três pontos desta aula: o formato do número, o tipo de conteúdo e a diferença entre "enviada" e "entregue".
 
-## Preparar o projeto
+## O pedido
 
-Crie um projeto pequeno, separado da API:
+A Twilio oferece um **SDK**, um conjunto de funções que monta as requisições HTTP. Em Node.js, um envio de WhatsApp é este:
 
-```bash
-mkdir estudo-twilio
-cd estudo-twilio
-npm init -y
-npm pkg set type=module
-npm install twilio
+```js
+const mensagem = await cliente.messages.create({
+  from: 'whatsapp:+551130000000',      // o remetente da empresa
+  to: 'whatsapp:+5511900000000',       // o celular de quem recebe
+  contentSid: 'HX7a8b9c…',             // qual modelo usar
+  contentVariables: JSON.stringify({ 1: '12', 2: 'Aprovada' }),
+});
+
+console.log(mensagem.sid, mensagem.status);
 ```
-
-O pacote `twilio` é o SDK oficial: um conjunto de funções que monta as requisições HTTP por você.
-
-Agora crie uma chave de API em **API keys & tokens**, no console. A chave tem dois valores, o SID (começa com `SK`) e o segredo, que só aparece uma vez. Ela substitui o Auth Token no seu programa e pode ser apagada sem afetar o resto da conta.
-
-Guarde tudo no `.env`, e escreva `.env` e `node_modules/` no `.gitignore`:
 
 ```text
-TWILIO_ACCOUNT_SID=ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-TWILIO_API_KEY=SKxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-TWILIO_API_SECRET=o-segredo-da-chave
-WHATSAPP_REMETENTE=whatsapp:+14155238886
-WHATSAPP_DESTINO_TESTE=whatsapp:+55DDDNUMERO
-WHATSAPP_MODELO=HXxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+SM4d5e6f… queued
 ```
 
-O remetente e o modelo saem da página de teste do WhatsApp (**Try out WhatsApp**, ou a página do Sandbox no console antigo). O número acima é o do sandbox. Se a sua página mostrar outro, use o dela.
+São sempre as mesmas perguntas: de onde sai (`from`), para onde vai (`to`) e o que diz. O conteúdo pode vir de dois jeitos:
 
-Antes de enviar, ligue o seu celular ao remetente de testes: leia o QR code da página ou mande a mensagem `join` com o código indicado. Essa ligação vale por três dias e pode ser refeita.
+- **Modelo** (template): um texto aprovado antes, com lacunas numeradas. O `contentSid` diz qual modelo, e `contentVariables` preenche as lacunas.
+- **Texto livre**: vai no campo `body`, sem aprovação.
 
-## Enviar
+Para o modelo `Solicitação {{1}}: o status agora é {{2}}.`, o exemplo entrega `Solicitação 12: o status agora é Aprovada.` Cada valor entra na lacuna de mesmo número. Se os dois forem trocados, a mensagem sai trocada, e nenhum erro avisa. Quando o modelo é obrigatório no WhatsApp é assunto da quarta aula.
 
-```js
-// cliente.js
-import twilio from 'twilio';
-
-const { TWILIO_ACCOUNT_SID, TWILIO_API_KEY, TWILIO_API_SECRET } = process.env;
-
-export const cliente = twilio(TWILIO_API_KEY, TWILIO_API_SECRET, {
-  accountSid: TWILIO_ACCOUNT_SID,
-});
-```
-
-```js
-// enviar.js
-import { setTimeout as esperar } from 'node:timers/promises';
-import { cliente } from './cliente.js';
-
-try {
-  const mensagem = await cliente.messages.create({
-    from: process.env.WHATSAPP_REMETENTE,
-    to: process.env.WHATSAPP_DESTINO_TESTE,
-    contentSid: process.env.WHATSAPP_MODELO,
-    // Os valores que entram em {{1}} e {{2}} do modelo, como texto JSON.
-    contentVariables: JSON.stringify({ 1: '15/01', 2: '14h' }),
-  });
-  console.log(mensagem.sid, mensagem.status);
-
-  await esperar(5000);
-  const depois = await cliente.messages(mensagem.sid).fetch();
-  console.log(depois.sid, depois.status, depois.errorCode ?? 'sem erro');
-} catch (erro) {
-  console.error(`Erro ${erro.code}: ${erro.message}`);
-  process.exitCode = 1;
-}
-```
-
-```bash
-node --env-file=.env enviar.js
-```
-
-O WhatsApp chega com o texto do modelo, já com a data e a hora. No terminal aparecem duas linhas: o status logo após o pedido e o status cinco segundos depois.
-
-Um **modelo** (template) é um texto aprovado, com lacunas numeradas. O `contentSid` diz qual modelo usar, e `contentVariables` preenche as lacunas. Se o modelo que você escolheu tiver outras lacunas, ajuste os valores. A quarta aula explica quando o modelo é obrigatório.
-
-## SMS: mesma função, outro canal
-
-O que define o canal é o prefixo do endereço. Sem `whatsapp:`, é SMS:
+O canal depende do prefixo do endereço. Com `whatsapp:`, é WhatsApp. Sem ele, é SMS:
 
 ```js
 await cliente.messages.create({
-  from: '+15550000000', // o número de SMS da sua conta
-  to: '+55DDDNUMERO',
+  from: '+15550000000',
+  to: '+5511900000000',
   body: 'Sua solicitação 12 foi aprovada.',
 });
 ```
 
-Esse exemplo usa `body`, o texto livre, que a conta de avaliação não aceita. Nela, faça o teste de SMS pela página **Try out SMS Messaging**, que mostra a requisição pronta para copiar.
+## O que o SDK faz por baixo
 
-O tamanho do texto pesa no custo do SMS. Uma mensagem comporta 160 caracteres do alfabeto básico. Um único caractere fora dele, como um emoji ou certas letras acentuadas, reduz o limite para 70. Passou disso, a mensagem é dividida em partes, e cada parte é cobrada.
+É uma requisição HTTP comum, com a credencial no cabeçalho e o corpo em formato de formulário:
+
+```http
+POST https://api.twilio.com/2010-04-01/Accounts/ACa1b2c3…/Messages.json
+Authorization: Basic (SID da chave e segredo, em Base64)
+Content-Type: application/x-www-form-urlencoded
+
+From=whatsapp:+551130000000&To=whatsapp:+5511900000000&ContentSid=HX7a8b9c…
+```
+
+A resposta vem em JSON. Estes são os campos mais úteis dela:
+
+```json
+{
+  "sid": "SM4d5e6f…",
+  "status": "queued",
+  "from": "whatsapp:+551130000000",
+  "to": "whatsapp:+5511900000000",
+  "num_segments": "1",
+  "error_code": null
+}
+```
+
+Saber disso ajuda no Power Automate ou em qualquer ferramenta sem SDK: basta que ela faça HTTP.
+
+A credencial de um programa é uma **chave de API**, com um identificador (`SK…`) e um segredo. Ela substitui o Auth Token e pode ser apagada sem afetar o resto da conta. A aula de segurança explica a escolha.
 
 ## O número no formato E.164
 
-O **E.164** é o padrão internacional de telefone: `+`, código do país, código de área e número, sem espaços nem símbolos, com até 15 dígitos. As pessoas digitam de outras formas, então converta na entrada:
+O **E.164** é o padrão internacional de telefone: `+`, código do país, código de área e número, sem espaços nem símbolos, com até 15 dígitos.
+
+| Como a pessoa digita | Em E.164 | O que mudou |
+|---|---|---|
+| `(11) 90000-0000` | `+5511900000000` | saíram os símbolos, entrou o país |
+| `55 11 90000 0000` | `+5511900000000` | saíram os espaços, entrou o `+` |
+| `011 90000-0000` | `+5511900000000` | o zero de discagem nacional não existe fora do Brasil |
+
+As pessoas digitam de várias formas, então o sistema converte na entrada. Esta função trata os casos mais comuns de celular brasileiro:
 
 ```js
-// telefone.js
-// Converte um celular brasileiro digitado de várias formas para E.164.
-export function paraE164(texto) {
-  let numeros = texto.replace(/\D/g, ''); // só os algarismos
-  if (numeros.length === 11) numeros = `55${numeros}`; // veio sem o código do país
+function paraE164(texto) {
+  let numeros = texto.replace(/\D/g, '');               // só os algarismos
+  if (numeros.length === 11) numeros = `55${numeros}`;  // veio sem o código do país
   if (!/^55[1-9]\d9\d{8}$/.test(numeros)) {
     throw new Error(`Celular inválido: ${texto}`);
   }
@@ -197,53 +223,61 @@ export function paraE164(texto) {
 }
 ```
 
+A expressão do teste se lê em partes: `55`, um DDD de dois algarismos que não começa com zero, um `9` e mais oito algarismos. Por isso a função aceita `(11) 90000-0000` e recusa `(11) 3000-0000`, que é um telefone fixo, e `90000-0000`, que veio sem DDD. Ela também recusa `011 90000-0000`: melhor pedir de novo do que adivinhar.
+
 A função confere o formato, e não se o número existe.
 
 ## Enviada não é entregue
 
 O envio é assíncrono. A API responde logo, e o resto acontece depois:
 
-| Status | O que significa |
-|---|---|
-| `queued` | a Twilio aceitou e pôs na fila |
-| `sent` | a operadora ou o WhatsApp aceitou |
-| `delivered` | há confirmação de entrega |
-| `read` | a pessoa abriu (WhatsApp, se ela permite a confirmação) |
-| `undelivered` | foi enviada e não chegou |
-| `failed` | não chegou a ser enviada |
+| Status | O que significa | Já chegou ao aparelho? |
+|---|---|---|
+| `queued` | a Twilio aceitou e pôs na fila | não se sabe |
+| `sent` | a operadora ou o WhatsApp aceitou | não se sabe |
+| `delivered` | há confirmação de entrega | sim |
+| `read` | a pessoa abriu (WhatsApp, se ela permite a confirmação) | sim |
+| `undelivered` | foi enviada e não chegou | não |
+| `failed` | não chegou a ser enviada | não |
 
-Consultar o status com `fetch`, como no exemplo, serve para estudar. Em um sistema, a Twilio avisa você a cada mudança, e esse é o assunto da próxima aula.
+O primeiro status vem na resposta do envio. Para saber dos outros, há dois caminhos: perguntar à Twilio usando o `sid`, ou deixar que ela avise a cada mudança. O segundo é o assunto da próxima aula.
 
-## O que o SDK faz por baixo
+Por isso o `sid` precisa ser guardado. Sem ele, não há como ligar um status à mensagem que o gerou.
 
-É uma requisição HTTP comum, com a chave no cabeçalho e o corpo em formato de formulário:
+## O tamanho de um SMS
 
-```http
-POST https://api.twilio.com/2010-04-01/Accounts/ACxxxx/Messages.json
-Authorization: Basic (SID da chave e segredo, em Base64)
-Content-Type: application/x-www-form-urlencoded
+No SMS, o tamanho pesa no custo. Uma mensagem comporta 160 caracteres do **alfabeto básico** (GSM-7), que inclui letras sem acento, algarismos e alguns acentos, como `é` e `à`. Ele **não** inclui `ã`, `õ`, `á`, `ê` nem o `ç` minúsculo.
 
-From=whatsapp:+14155238886&To=whatsapp:+55DDDNUMERO&ContentSid=HXxxxx
-```
+Um único caractere fora dele muda a forma de escrever o texto inteiro, e o limite cai para 70. Quando o texto passa do limite, ele é dividido em **partes**, e cada parte é cobrada. Dividir também gasta espaço: cada parte leva 153 caracteres, ou 67 no segundo caso.
 
-Saber disso ajuda no Power Automate ou em qualquer ferramenta sem SDK: basta que ela faça HTTP.
+| Texto | Alfabeto | Conta | Partes |
+|---|---|---|---|
+| 150 caracteres, sem acento | básico | cabe em 160 | 1 |
+| 170 caracteres, sem acento | básico | 170 ÷ 153 | 2 |
+| 60 caracteres, com `ã` | estendido | cabe em 70 | 1 |
+| 150 caracteres, com `ã` | estendido | 150 ÷ 67 | 3 |
 
-## Erros comuns
+A primeira e a última linha têm o mesmo tamanho e custam uma e três partes. Em português, quase todo texto cai no segundo caso. No WhatsApp essa divisão não existe.
 
-**21211, número de destino inválido.** Falta o `+`, falta o país ou sobrou um traço.
+## Confusões comuns
 
-**63007, remetente não encontrado.** O `from` está sem `whatsapp:`, ou o teste de WhatsApp não foi ativado nesta conta.
+Os códigos de erro apontam direto para o engano:
 
-**63015, destinatário fora do sandbox.** O celular não mandou o `join`, ou os três dias passaram.
+| Código | O que houve | Causa comum |
+|---|---|---|
+| 21211 | número de destino inválido | falta o `+` ou o país, ou sobrou um traço |
+| 63007 | remetente não encontrado | `from` sem `whatsapp:`, ou número sem registro |
+| 63015 | destinatário fora do sandbox | a pessoa não enviou o código, ou os três dias passaram |
+| 20003 | permissão negada | chave errada, apagada ou de outra conta |
 
-**20003, permissão negada.** Chave errada, apagada ou de outra conta. Confira também espaços copiados junto.
+**Tratar `queued` como sucesso.** É o engano mais comum em relatórios. A Twilio aceitou o pedido, e isso é tudo o que se sabe.
 
-**Enviar em um laço sem limite.** O sandbox aceita uma mensagem a cada três segundos, e um laço com defeito gasta as suas unidades em instantes.
+**Enviar em um laço sem limite.** Um defeito no laço manda centenas de mensagens em instantes, e todas são cobradas. O programa precisa de um máximo por execução.
 
 ## O que levar daqui
 
-- `from`, `to` e o conteúdo bastam para enviar; o prefixo `whatsapp:` escolhe o canal.
-- Telefone sempre em E.164, convertido na entrada.
-- `queued` quer dizer aceita; só `delivered` confirma a entrega.
-- O SID da mensagem é o que você guarda para acompanhar depois.
-- Use uma chave de API, e não o Auth Token, no programa.
+- `from`, `to` e o conteúdo bastam para enviar. O prefixo `whatsapp:` escolhe o canal.
+- Telefone vai em E.164, convertido e conferido na entrada.
+- `queued` quer dizer aceita. Só `delivered` e `read` confirmam a chegada.
+- O SDK monta uma requisição HTTP, que qualquer ferramenta pode fazer.
+- Um acento pode dobrar ou triplicar o custo de um SMS.

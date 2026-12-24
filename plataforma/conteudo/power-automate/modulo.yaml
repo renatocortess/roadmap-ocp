@@ -16,4 +16,4 @@ termosPesquisa:
   - "Power Automate approval Teams"
 trilha:
   titulo: "Do primeiro gatilho ao fluxo de aprovação"
-  descricao: "Aprenda o que dispara um fluxo, como transformar dados com expressões, como pedir aprovações e como tratar erros. Ao final, a lista \"Solicitações\" ganha um processo de aprovação completo."
+  descricao: "Aprenda a ler um fluxo: o que o dispara, o que entra e sai de cada etapa e o que o histórico conta. Ao final, você consegue prever o caminho de uma execução, escolher entre alternativas de desenho e achar a causa de uma falha, com um processo de aprovação completo como estudo de caso."

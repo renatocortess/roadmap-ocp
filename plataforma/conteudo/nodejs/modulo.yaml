@@ -2,7 +2,7 @@ slug: nodejs
 titulo: "Node.js"
 sigla: "JS"
 subtitulo: "APIs e scripts"
-descricao: "JavaScript no servidor. Usado para APIs que entregam dados ao React ou a dashboards, e para scripts de integração que vão além do que o Power Automate faz bem."
+descricao: "JavaScript no servidor. Usado para APIs que entregam dados ao React ou a dashboards, e para scripts de integração que vão além do que o Power Automate faz bem. Aqui você aprende a ler esse código e a prever o que ele responde."
 area: integracao
 periodo: "Semana 10"
 ordem: 8
@@ -15,4 +15,4 @@ termosPesquisa:
   - "Node.js env-file environment variables"
 trilha:
   titulo: "Do primeiro script à API conectada ao banco"
-  descricao: "Comece pelo runtime e pelos módulos, domine código assíncrono, monte rotas com Express e conecte ao SQL Server com segurança. Ao final, você tem a API que alimenta os módulos de React, Dashboards HTML e Twilio."
+  descricao: "Comece pelo runtime e pelos módulos, entenda a ordem em que o código assíncrono executa, leia rotas do Express e veja como uma API conversa com o SQL Server com segurança. Ao final, você sabe ler uma API pequena, prever a resposta de cada requisição e explicar as decisões por trás dela."

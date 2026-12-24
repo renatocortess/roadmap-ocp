@@ -1,14 +1,14 @@
 ---
-titulo: O JavaScript que você vai usar no React
-resumo: Arrow functions, destructuring, spread, map, filter, find e módulos, só com o que aparece em qualquer componente React.
+titulo: O JavaScript que aparece no React
+resumo: Ler arrow functions, destructuring, spread, map, filter, find e módulos, e prever o que cada trecho devolve.
 nivel: basico
 tipo: aula
-duracaoMin: 85
+duracaoMin: 65
 objetivos:
-  - Escolher entre const e let e escrever arrow functions curtas
-  - Extrair campos de objetos e copiar objetos e listas sem alterar o original
-  - Transformar, filtrar e localizar itens de uma lista com map, filter e find
-  - Separar código em módulos com export e import
+  - Prever o que uma arrow function devolve, com e sem chaves
+  - Diferenciar a cópia de um objeto de um segundo nome para o mesmo objeto
+  - Escolher entre map, filter e find de acordo com a pergunta
+  - Reconhecer as duas formas de exportar e importar código
 videos:
   - youtubeId: "mgnSSwgTiFU"
     titulo: "Curso de JavaScript #04 - Map, Filter & Reduce"
@@ -21,7 +21,7 @@ videos:
     canal: "LuizTools"
     idioma: pt
     duracaoSeg: 658
-    descricao: "Desestruturação de objetos, listas e módulos, com apelidos para os campos. É a sintaxe que você vai usar para receber os dados de um componente."
+    descricao: "Desestruturação de objetos, listas e módulos, com apelidos para os campos. É a sintaxe com que um componente recebe os dados dele."
   - youtubeId: "8xgqEBE1SKI"
     titulo: "04/10 Rest e Spread - JavaScript Antes do Framework (React ou Vue.js)"
     canal: "Origamid"
@@ -41,96 +41,109 @@ referencias:
     url: https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Array/map
     descricao: Referência do map, com links para filter e find no menu lateral.
     tipo: documentacao
-  - titulo: Módulos JavaScript
-    url: https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Guide/Modules
-    descricao: Guia de export e import, incluindo a exportação padrão.
-    tipo: documentacao
+  - titulo: Python Tutor para JavaScript
+    url: https://pythontutor.com/javascript.html
+    descricao: Mostra o código executando linha por linha, com setas ligando cada variável ao seu objeto. Cole ali o trecho sobre cópias desta aula e veja quando dois nomes apontam para a mesma coisa. Em inglês, sem cadastro.
+    tipo: ferramenta
+  - titulo: JSchallenger
+    url: https://www.jschallenger.com/javascript-practice/
+    descricao: Desafios curtos corrigidos no navegador, em inglês. Escolha os grupos "JavaScript arrays" e "JavaScript objects", que são o assunto desta aula. Parte dos exercícios é gratuita; não é preciso assinar.
+    tipo: ferramenta
 exercicios:
   - tipo: quiz
-    enunciado: "Você quer trocar o status de um objeto sem alterar o original. Qual linha faz isso?"
+    enunciado: "Qual linha cria uma versão aprovada do pedido **sem alterar** o objeto original?"
     opcoes:
+      - texto: "`const nova = pedido; nova.status = 'Aprovada';`"
+        explicacao: "A primeira parte não copia nada: `nova` e `pedido` são dois nomes para o mesmo objeto, então a mudança aparece nos dois."
       - texto: "`const nova = { ...pedido, status: 'Aprovada' };`"
         correta: true
         explicacao: "O spread copia os campos para um objeto novo, e o `status` escrito depois substitui o copiado. O original fica como estava."
-      - texto: "`const nova = pedido; nova.status = 'Aprovada';`"
-        explicacao: "A primeira parte não copia nada: `nova` e `pedido` apontam para o mesmo objeto, então os dois mudam."
       - texto: "`const nova = { status: 'Aprovada', ...pedido };`"
-        explicacao: "A ordem está invertida. O status antigo, que vem de `pedido`, é escrito por último e vence."
+        explicacao: "O original fica intacto, mas a versão nova não sai aprovada. Repare em qual dos dois status é escrito por último."
   - tipo: quiz
     enunciado: "O que `lista.map((s) => { s.titulo; })` devolve para uma lista de quatro itens?"
     opcoes:
-      - texto: "Os quatro títulos."
-        explicacao: "Seria assim sem as chaves: `(s) => s.titulo`. Com chaves, a função precisa de `return`."
+      - texto: "Uma lista com os quatro títulos."
+        explicacao: "Seria assim se a função devolvesse o título. Olhe de novo o que muda quando há chaves depois da seta."
       - texto: "Uma lista vazia."
-        explicacao: "O `map` sempre devolve a mesma quantidade de itens que recebeu. O que se perde é o conteúdo."
-      - texto: "Quatro vezes `undefined`."
+        explicacao: "O `map` devolve sempre a mesma quantidade de itens que recebeu. O problema está no conteúdo de cada posição."
+      - texto: "Uma lista com quatro `undefined`."
         correta: true
         explicacao: "Com chaves e sem `return`, a função não devolve nada, e o `map` guarda `undefined` em cada posição. Em React, o sintoma é uma lista que não aparece na tela."
+      - texto: "Um erro, porque falta o `return`."
+        explicacao: "O código é válido e não gera mensagem nenhuma. É por isso que esse engano demora a ser percebido."
   - tipo: quiz
-    enunciado: "`lista.find((s) => s.id === 99)` não encontrou nenhum item. O que ele devolve?"
-    opcoes:
-      - texto: "Uma lista vazia, `[]`."
-        explicacao: "Quem devolve lista é o `filter`. O `find` devolve um único item."
-      - texto: "`undefined`."
-        correta: true
-        explicacao: "Por isso, ler `.titulo` direto do resultado quebra quando o item não existe. Confira antes de usar."
-      - texto: "Um erro, que interrompe o programa."
-        explicacao: "O `find` em si não falha. O erro aparece na linha seguinte, se você tentar ler um campo de `undefined`."
-      - texto: "`-1`."
-        explicacao: "Esse é o retorno do `findIndex`, que procura a posição do item."
-  - tipo: pratico
     enunciado: |
-      Crie o arquivo `consultas.js` com três funções exportadas:
-
-      1. `filtrarPorStatus(lista, status)`: devolve só os itens daquele status.
-      2. `buscarPorId(lista, id)`: devolve um item.
-      3. `mudarStatus(lista, id, novoStatus)`: devolve uma **nova lista**, com o status trocado só no item indicado.
-
-      Está pronto quando este teste imprimir `true` cinco vezes:
+      O que este código imprime?
 
       ```js
-      import { solicitacoes } from './dados.js';
-      import { filtrarPorStatus, buscarPorId, mudarStatus } from './consultas.js';
+      const pedido = { id: 1, status: 'Aberta' };
+      const copia = { ...pedido };
+      const outro = pedido;
 
-      console.log(filtrarPorStatus(solicitacoes, 'Aberta').length === 2);
-      console.log(buscarPorId(solicitacoes, 3).titulo === 'Cadastro de fornecedor');
+      copia.status = 'Aprovada';
+      outro.status = 'Recusada';
 
-      const nova = mudarStatus(solicitacoes, 1, 'Aprovada');
-      console.log(nova[0].status === 'Aprovada');
-      console.log(solicitacoes[0].status === 'Aberta'); // a lista original não mudou
-      console.log(nova[1] === solicitacoes[1]);         // quem não mudou é o mesmo objeto
+      console.log(pedido.status);
       ```
-    solucao: |
+    opcoes:
+      - texto: "`Recusada`"
+        correta: true
+        explicacao: "`outro` é só um segundo nome para o objeto de `pedido`, então a alteração aparece nos dois. A mudança em `copia` ficou no objeto novo, criado pelo spread."
+      - texto: "`Aprovada`"
+        explicacao: "Essa mudança foi feita em `copia`. Veja se `copia` e `pedido` são o mesmo objeto."
+      - texto: "`Aberta`"
+        explicacao: "Isso valeria se as duas variáveis fossem cópias. Uma delas não é."
+      - texto: "Um erro, porque `const` não deixa alterar o objeto."
+        explicacao: "`const` impede que o nome receba outro valor. Os campos de dentro do objeto podem mudar."
+  - tipo: quiz
+    enunciado: "`lista.find((s) => s.id === 99)` não encontrou nenhum item. O que acontece se a linha seguinte ler `.titulo` do resultado?"
+    opcoes:
+      - texto: "O título vem como texto vazio."
+        explicacao: "O JavaScript não inventa um valor do tipo esperado. Veja o que o `find` devolve quando ninguém passa no teste."
+      - texto: "O título vem do primeiro item da lista."
+        explicacao: "O `find` devolve o primeiro que passa no teste. Aqui nenhum passou."
+      - texto: "Vem uma lista vazia, sem título."
+        explicacao: "Quem devolve lista é o `filter`. O `find` trabalha com um item só."
+      - texto: "O programa para com um erro de leitura."
+        correta: true
+        explicacao: "O `find` devolve `undefined`, e ler um campo de `undefined` gera `Cannot read properties of undefined`. Por isso se confere o resultado antes de usar."
+  - tipo: quiz
+    enunciado: "A tela precisa mostrar, só para os pedidos do Financeiro, textos como `#1 Acesso ao relatório`. Qual combinação serve?"
+    opcoes:
+      - texto: "`find` para achar os do Financeiro e `map` para montar os textos."
+        explicacao: "O `find` para no primeiro que encontra e devolve um item, não uma lista. Os outros pedidos ficariam de fora."
+      - texto: "Só `map`, com a condição dentro da função."
+        explicacao: "O `map` não descarta ninguém: a lista sairia com o mesmo tamanho, com buracos no lugar das outras áreas."
+      - texto: "`filter` para separar os do Financeiro e `map` para montar os textos."
+        correta: true
+        explicacao: "São duas perguntas diferentes. O `filter` responde quais itens ficam, e o `map`, como cada um deve aparecer."
+      - texto: "Só `filter`, devolvendo o texto no lugar da condição."
+        explicacao: "A função do `filter` responde sim ou não para cada item. O texto valeria como \"sim\", e os objetos voltariam inteiros."
+  - tipo: quiz
+    enunciado: |
+      O arquivo `dados.js` tem esta linha:
+
       ```js
-      export const filtrarPorStatus = (lista, status) => lista.filter((s) => s.status === status);
-
-      export const buscarPorId = (lista, id) => lista.find((s) => s.id === id);
-
-      export const mudarStatus = (lista, id, novoStatus) =>
-        lista.map((s) => (s.id === id ? { ...s, status: novoStatus } : s));
+      export const solicitacoes = [];
       ```
 
-      A terceira é a que mais importa. O `map` percorre todos: para o item procurado, devolve uma cópia com o status novo; para os outros, devolve o próprio item.
-
-      Se o quarto teste deu `false`, sua função alterou o objeto original. Procure uma atribuição como `s.status = novoStatus` e troque pela cópia com spread.
+      Outro arquivo escreveu `import solicitacoes from './dados.js';` e recebeu um erro. Por quê?
+    opcoes:
+      - texto: "A exportação é nomeada, e o nome precisa vir entre chaves."
+        correta: true
+        explicacao: "Sem chaves, o `import` procura a exportação padrão do arquivo, e `dados.js` não tem uma. O certo é `import { solicitacoes } from './dados.js';`."
+      - texto: "Uma lista vazia não pode ser exportada."
+        explicacao: "Qualquer valor pode ser exportado, inclusive uma lista sem itens."
+      - texto: "O nome no `import` deveria ser diferente do nome no `export`."
+        explicacao: "Escolher outro nome é possível em um dos tipos de exportação, mas nunca obrigatório."
+      - texto: "Só funções podem ser importadas; dados precisam ser copiados."
+        explicacao: "Módulos exportam funções, listas, objetos e textos do mesmo jeito."
 ---
 
-Quem abre um componente React pela primeira vez costuma tropeçar no JavaScript, e não no React. Chaves no lugar dos parâmetros, três pontos no meio de um objeto, `map` dentro da tela: é tudo sintaxe da linguagem. São poucas peças, e você vai usar todas elas em cada arquivo daqui em diante.
+Quem lê um componente React pela primeira vez costuma tropeçar no JavaScript, e não no React. Parênteses seguidos de uma seta, três pontos no meio de um objeto, `map` dentro da tela: tudo isso é sintaxe da linguagem. São poucas peças, e elas se repetem em todos os arquivos deste módulo.
 
-## Preparar uma pasta de testes
-
-Tudo aqui roda no terminal, com o Node.js instalado:
-
-```bash
-mkdir js-para-react
-cd js-para-react
-npm init -y
-npm pkg set type=module
-```
-
-A última linha liga os **módulos**, o formato em que um arquivo importa código de outro. Sem ela, o Node reclama do `import`.
-
-Crie o arquivo `dados.js`:
+Os exemplos usam sempre esta lista de solicitações:
 
 ```js
 export const solicitacoes = [
@@ -141,11 +154,9 @@ export const solicitacoes = [
 ];
 ```
 
-O `export` deixa a lista disponível para outros arquivos.
-
 ## const, let e arrow functions
 
-Use `const` por padrão. Ela impede que o nome receba outro valor. Quando o valor precisar mudar, como em um contador, use `let`. O `var` antigo tem regras de escopo confusas, e você não precisa dele.
+`const` cria um nome que não pode receber outro valor. `let` cria um nome que pode, como um contador. O costume é usar `const` em tudo e deixar `let` para quando o valor muda de verdade. O `var`, comum em código antigo, tem regras confusas sobre onde o nome vale, e quase não aparece em projetos atuais.
 
 Uma **arrow function** é um jeito curto de escrever função:
 
@@ -156,9 +167,18 @@ const saudar = (nome) => {
   const texto = `Olá, ${nome}`;
   return texto;
 };
+
+somar(2, 3);    // 5
+saudar('Ana');  // 'Olá, Ana'
 ```
 
-Na primeira, o que vem depois da seta já é a resposta. Na segunda há chaves, então o `return` é obrigatório. Guarde essa diferença: ela causa boa parte dos erros de quem está começando.
+Na primeira, o que vem depois da seta já é a resposta. Na segunda há chaves, então a resposta só sai se houver `return`. Sem ele, a função termina e devolve `undefined`, que significa "nada foi definido aqui".
+
+| Código | O que devolve para `{ titulo: 'Troca' }` |
+|---|---|
+| `(s) => s.titulo` | `'Troca'` |
+| `(s) => { return s.titulo; }` | `'Troca'` |
+| `(s) => { s.titulo; }` | `undefined` |
 
 O texto entre crases é um **template literal**. O que está em `${}` é substituído pelo valor.
 
@@ -170,29 +190,43 @@ O texto entre crases é um **template literal**. O que está em `${}` é substit
 const pedido = { id: 1, titulo: 'Troca de notebook', status: 'Aberta' };
 
 const { titulo, status } = pedido;
-console.log(titulo, status); // Troca de notebook Aberta
+// titulo vale 'Troca de notebook' e status vale 'Aberta'
 ```
 
-Funciona também no parâmetro da função, e é assim que um componente React recebe os dados dele. Com listas, usam-se colchetes, e o que vale é a posição:
+A mesma sintaxe funciona no parâmetro de uma função. É assim que um componente React recebe os dados dele: `function Cartao({ titulo, status })`.
+
+Com listas usam-se colchetes, e o que vale é a posição:
 
 ```js
-const [primeiro, segundo] = ['Ana', 'Bruno'];
+const [primeiro, segundo] = ['Ana', 'Bruno']; // primeiro é 'Ana', segundo é 'Bruno'
 ```
 
-## Copiar em vez de alterar
+## Copiar é diferente de dar outro nome
 
-Os três pontos são o **spread**: espalham o conteúdo de um objeto ou lista dentro de outro.
+Uma variável que guarda um objeto guarda, na verdade, o caminho até ele. Por isso `const outro = pedido` não cria um segundo pedido: cria um segundo nome para o mesmo.
+
+Para copiar, usa-se o **spread**, os três pontos que espalham o conteúdo de um objeto ou lista dentro de outro:
 
 ```js
-const aprovado = { ...pedido, status: 'Aprovada' }; // cópia com um campo trocado
-const comNovo = [...['Ana', 'Bruno'], 'Carla'];     // cópia com um item a mais
+const outro = pedido;                               // mesmo objeto, dois nomes
+const aprovado = { ...pedido, status: 'Aprovada' }; // objeto novo, com um campo trocado
+const comNovo = [...['Ana', 'Bruno'], 'Carla'];     // ['Ana', 'Bruno', 'Carla']
 ```
 
-Por que não mudar o original? O React compara o valor antigo com o novo para saber se precisa redesenhar a tela. Se você altera o mesmo objeto, ele compara uma coisa com ela mesma e conclui que nada mudou. Copiar é o que faz a tela atualizar.
+| Expressão | Resultado |
+|---|---|
+| `outro === pedido` | `true`: é o mesmo objeto |
+| `aprovado === pedido` | `false`: é outro objeto |
+| `pedido.status` | `'Aberta'`: não foi alterado |
+| `aprovado.status` | `'Aprovada'` |
 
-## Trabalhar com listas
+A ordem dentro das chaves importa, porque o campo escrito por último vence. Em `{ status: 'Aprovada', ...pedido }`, o status antigo é escrito depois e cobre o novo.
 
-Três funções das listas resolvem quase tudo, e nenhuma delas altera a lista original:
+Por que tanto cuidado em não alterar o original? O React compara o valor antigo com o novo para saber se precisa redesenhar a tela. Se o código altera o mesmo objeto, ele compara uma coisa com ela mesma e conclui que nada mudou. Uma cópia deixa a mudança visível.
+
+## map, filter e find
+
+Três funções das listas resolvem quase tudo, e nenhuma altera a lista original:
 
 | Função | Pergunta que responde | Devolve |
 |---|---|---|
@@ -200,44 +234,42 @@ Três funções das listas resolvem quase tudo, e nenhuma delas altera a lista o
 | `map` | Como fica cada item transformado? | Lista do mesmo tamanho |
 | `find` | Qual é o primeiro que passa no teste? | Um item, ou `undefined` |
 
-Crie o `principal.js`, que usa todas as peças juntas:
+Veja as três sobre a lista de solicitações, com o resultado ao lado:
 
 ```js
-import { solicitacoes } from './dados.js';
-
-// 1. filter: fica só com quem passa no teste
 const abertas = solicitacoes.filter((s) => s.status === 'Aberta');
+// 2 itens: os de id 1 e 4
 
-// 2. map: transforma cada item em outra coisa, na mesma quantidade
 const linhas = abertas.map(({ id, titulo, solicitante }) => `#${id} ${titulo} (${solicitante})`);
+// ['#1 Acesso ao relatório de vendas (Ana)', '#4 Licença do Power BI (Bruno)']
 
-// 3. find: devolve o primeiro que passa no teste, ou undefined
 const notebook = solicitacoes.find((s) => s.id === 2);
+// { id: 2, titulo: 'Troca de notebook', ... }
 
-// 4. spread: copia o objeto e troca um campo, sem mexer no original
-const aprovada = { ...notebook, status: 'Aprovada' };
+const inexistente = solicitacoes.find((s) => s.id === 99);
+// undefined
 
-console.log(linhas);
-console.log(notebook.status, '->', aprovada.status);
-console.log(solicitacoes.length, 'itens na lista original');
+solicitacoes.length;
+// 4: a lista original continua inteira
 ```
 
-Execute com `node principal.js`:
+Combinadas com o spread, elas trocam um item sem mexer nos outros. Este padrão aparece em toda tela que edita uma lista:
 
-```text
-[
-  '#1 Acesso ao relatório de vendas (Ana)',
-  '#4 Licença do Power BI (Bruno)'
-]
-Em análise -> Aprovada
-4 itens na lista original
+```js
+const nova = solicitacoes.map((s) => (s.id === 1 ? { ...s, status: 'Aprovada' } : s));
 ```
 
-Troque `solicitacoes.filter` por outra condição, como a área, e rode de novo antes de seguir.
+Leia assim: para o item de id 1, devolva uma cópia com o status novo; para os outros, devolva o próprio item. O sinal `?` com `:` é o **operador ternário**, um "se, senão" que cabe em uma linha.
 
 ## Dois tipos de exportação
 
-O `dados.js` usa a exportação **nomeada**: quem importa escreve o nome exato, entre chaves. A outra forma é a exportação **padrão**, uma por arquivo:
+Cada arquivo é um **módulo**: o que está nele só é visto por fora se for exportado. A lista do começo da aula usa a exportação **nomeada**. Quem importa escreve o nome exato, entre chaves:
+
+```js
+import { solicitacoes } from './dados.js';
+```
+
+A outra forma é a exportação **padrão**, uma por arquivo. Quem importa não usa chaves e pode escolher o nome:
 
 ```js
 // saudacao.js
@@ -247,28 +279,25 @@ export default function saudar(nome) {
 ```
 
 ```js
-// outro arquivo: sem chaves, e o nome é você quem escolhe
+// outro arquivo
 import saudar from './saudacao.js';
 ```
 
 Em projetos React, o comum é um componente por arquivo com exportação padrão, e funções de apoio com exportação nomeada.
 
-## Erros comuns
+## Confusões comuns
 
-**`Cannot use import statement outside a module`.** Faltou o `"type": "module"` no `package.json`. Rode `npm pkg set type=module`.
+**"`const` congela o objeto."** Ela impede só trocar o nome por outro valor. `const pedido = {…}` seguido de `pedido.status = 'Recusada'` funciona, e altera o objeto.
 
-**`ERR_MODULE_NOT_FOUND` com o caminho do seu arquivo.** No Node, o `import` de um arquivo seu precisa da extensão: `./dados.js`, e não `./dados`.
+**Devolver um objeto e receber `undefined`.** Em `() => { nome: 'Ana' }`, o JavaScript lê as chaves como início de um bloco de código. O objeto precisa de parênteses em volta: `() => ({ nome: 'Ana' })`.
 
-**`Cannot read properties of undefined (reading 'titulo')`.** O `find` não encontrou nada, e o código tentou ler um campo mesmo assim. Trate o caso em que o item não existe.
+**`Cannot read properties of undefined (reading 'titulo')`.** O `find` não encontrou nada, e o código tentou ler um campo mesmo assim. O caso em que o item não existe precisa de tratamento.
 
-**Devolver um objeto e receber `undefined`.** Em `() => { nome: 'Ana' }`, o JavaScript lê as chaves como bloco de código. Envolva o objeto em parênteses: `() => ({ nome: 'Ana' })`.
-
-**Achar que o spread copia tudo.** Ele copia só o primeiro nível. Se um campo é outro objeto, a cópia e o original continuam dividindo esse objeto interno.
+**"O spread copia tudo."** Ele copia só o primeiro nível. Se um campo é outro objeto, a cópia e o original continuam dividindo esse objeto interno.
 
 ## O que levar daqui
 
-- `const` por padrão, `let` quando o valor muda.
 - Arrow function com chaves precisa de `return`; sem chaves, a expressão já é a resposta.
-- Spread cria cópias, e o campo escrito por último vence.
-- `filter` escolhe, `map` transforma, `find` localiza. Os três deixam a lista original intacta.
+- Atribuir um objeto a outra variável não copia. O spread copia, e o campo escrito por último vence.
+- `filter` escolhe, `map` transforma, `find` localiza um. Os três deixam a lista original intacta.
 - `import { nome }` para exportação nomeada, `import nome` para a padrão.

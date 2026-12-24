@@ -1,4 +1,7 @@
 {
+  "https://dbfiddle.uk/": {
+    "verificadoEm": "2026-12-24"
+  },
   "https://developers.google.com/assistant/conversation-design/errors?hl=pt-br": {
     "verificadoEm": "2026-12-23"
   },
@@ -16,6 +19,12 @@
   },
   "https://docs.cloud.google.com/dialogflow/cx/docs/concept/webhook?hl=pt-br": {
     "verificadoEm": "2026-12-23"
+  },
+  "https://excalidraw.com/": {
+    "verificadoEm": "2026-12-24"
+  },
+  "https://httpbin.org/": {
+    "verificadoEm": "2026-12-24"
   },
   "https://learn.microsoft.com/pt-br/microsoft-copilot-studio/advanced-entities-slot-filling": {
     "verificadoEm": "2026-12-23"
@@ -53,8 +62,11 @@
   "https://learn.microsoft.com/pt-br/microsoft-copilot-studio/guidance/topic-authoring-best-practices": {
     "verificadoEm": "2026-12-23"
   },
-  "https://mermaid.js.org/syntax/flowchart.html": {
-    "verificadoEm": "2026-12-23"
+  "https://learn.microsoft.com/pt-br/training/modules/power-virtual-agents-entities/": {
+    "verificadoEm": "2026-12-24"
+  },
+  "https://learn.microsoft.com/pt-br/training/modules/responsible-conversational-ai/": {
+    "verificadoEm": "2026-12-24"
   },
   "https://www.youtube.com/watch?v=398bgbkKHkM": {
     "verificadoEm": "2026-12-23"

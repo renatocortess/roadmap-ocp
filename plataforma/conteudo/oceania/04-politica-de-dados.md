@@ -1,14 +1,14 @@
 ---
 titulo: "Política de dados: o que pode ser colado"
-resumo: Decidir o que pode ir para uma ferramenta de IA, anonimizar o que precisa ir e saber o que confirmar com o mentor.
+resumo: Decidir o que pode ir para uma ferramenta de IA e reescrever um pedido sem expor pessoas nem a empresa.
 nivel: intermediario
 tipo: aula
-duracaoMin: 85
+duracaoMin: 50
 objetivos:
   - Reconhecer dado pessoal, dado sensível e informação confidencial em um texto de trabalho
-  - Trocar dados reais por dados inventados sem perder o sentido da pergunta
   - Explicar por que apagar só o nome não anonimiza um registro
-  - Levantar com o mentor as regras de dados da ferramenta da empresa
+  - Escolher a versão de um pedido que dispensa dados reais
+  - Decidir o que fazer quando uma informação indevida já foi enviada
 videos:
   - youtubeId: "HPQkuHh9oDo"
     titulo: "O que você NÃO deve compartilhar com o ChatGPT"
@@ -37,57 +37,79 @@ referencias:
     tipo: documentacao
 exercicios:
   - tipo: quiz
-    enunciado: "Uma planilha teve a coluna de nome apagada, mas ainda tem cargo, área, cidade e data de nascimento. Ela está anonimizada?"
+    enunciado: "Uma planilha de uma área com oito pessoas teve a coluna de nome apagada, mas ainda tem cargo, cidade e data de nascimento. Ela está anonimizada?"
     opcoes:
       - texto: "Sim, porque sem o nome o dado deixa de ser pessoal."
         explicacao: "A lei fala em pessoa identificada **ou identificável**. O nome é só um dos caminhos."
       - texto: "Sim, desde que o arquivo não saia da empresa."
         explicacao: "O lugar onde o arquivo fica não muda a natureza do dado."
-      - texto: "Só se a planilha tiver mais de cem linhas."
-        explicacao: "Não existe esse número na lei. Mesmo em tabelas grandes, uma combinação rara aponta para uma pessoa."
-      - texto: "Provavelmente não, porque a combinação das colunas pode apontar para uma pessoa."
+      - texto: "Sim, se a pessoa que recebe não conhecer ninguém da área."
+        explicacao: "O critério é a possibilidade de identificar com esforços razoáveis, e não quem está lendo naquele momento."
+      - texto: "Não, porque a combinação das colunas pode apontar para uma pessoa."
         correta: true
-        explicacao: "Em uma área pequena, cargo e data de nascimento bastam para identificar alguém."
+        explicacao: "Em um grupo pequeno, cargo e data de nascimento bastam para saber de quem é a linha."
   - tipo: quiz
-    enunciado: "Você quer ajuda com uma consulta que falha ao converter CPF em número. O que colar?"
+    enunciado: "Uma consulta falha ao converter CPF em número. O que colar para pedir ajuda?"
     opcoes:
-      - texto: "A consulta, a mensagem de erro, os tipos das colunas e dois valores inventados no mesmo formato."
+      - texto: "A consulta, o erro, os tipos das colunas e dois valores inventados no mesmo formato."
         correta: true
         explicacao: "O erro depende do formato e do tipo, e não da pessoa. Valores inventados reproduzem o problema."
       - texto: "Dez linhas reais, porque o erro pode depender do dado."
-        explicacao: "Se depender do dado, descubra qual característica causa a falha e invente um valor com ela."
-      - texto: "O arquivo completo com aviso de que é confidencial."
+        explicacao: "Se depender do dado, o que importa é a característica que causa a falha. Dá para inventar um valor com ela."
+      - texto: "O arquivo completo, com um aviso de que é confidencial."
         explicacao: "O aviso não impede o compartilhamento. Ele já aconteceu no envio."
-  - tipo: pratico
+      - texto: "Linhas reais com os CPFs, mas sem a coluna de nome."
+        explicacao: "O CPF identifica a pessoa sozinho. Tirar o nome não resolve."
+  - tipo: quiz
     enunciado: |
-      Reescreva o texto abaixo para poder pedir ajuda a uma ferramenta de IA. Os dados são inventados, mas trate como se fossem reais.
-
-      ```text
-      Oi, a Carla Mendes (carla.mendes@exemplo.com, ramal 4021), única analista de custos do Financeiro,
-      está afastada por uma cirurgia no joelho desde 02/03. A solicitação 8841, de R$ 18.450,00, para o
-      fornecedor Alfa, está parada em "Em análise" há 9 dias. Como escrevo para o gestor pedindo que outra
-      pessoa aprove?
-      ```
-
-      Está pronto quando não der para descobrir a pessoa, o fornecedor nem o valor, e a pergunta ainda puder ser respondida.
-    solucao: |
-      ```text
-      Uma solicitação interna está parada em "Em análise" há mais de uma semana porque a pessoa responsável
-      está ausente. Escreva uma mensagem curta e cordial para o gestor, pedindo que indique outra pessoa
-      para analisar. Use [SOLICITAÇÃO] no lugar do número.
-      ```
-
-      O que saiu e por quê:
-
-      - Nome, e-mail e ramal identificam a pessoa diretamente.
-      - "Única analista de custos" identifica mesmo sem o nome.
-      - A cirurgia é dado de saúde, que a lei trata como sensível. E o motivo da ausência nem é necessário para a mensagem.
-      - Fornecedor e valor não são dados pessoais, mas são informação comercial da empresa.
-
-      Você preenche o número da solicitação depois, no seu editor. O modelo não precisava de nenhum desses dados para escrever um bom texto.
+      Alguém quer ajuda para escrever ao gestor sobre um pedido parado. O texto original diz que a única analista de custos do Financeiro está afastada por uma cirurgia. Qual versão protege a pessoa e ainda permite uma boa resposta?
+    opcoes:
+      - texto: "\"A única analista de custos do Financeiro está ausente, e um pedido parou. Escreva ao gestor.\""
+        explicacao: "O nome não aparece, mas \"a única analista de custos\" aponta para uma pessoa só."
+      - texto: "\"C. M., do Financeiro, está em licença médica, e um pedido parou. Escreva ao gestor.\""
+        explicacao: "Iniciais e área identificam, e o motivo da ausência é dado de saúde."
+      - texto: "\"A pessoa responsável está ausente, e um pedido parou há mais de uma semana. Escreva ao gestor.\""
+        correta: true
+        explicacao: "O modelo só precisa saber que a pessoa está ausente e que o pedido parou. Nem quem é nem o motivo fazem falta."
+      - texto: "\"Escreva um e-mail ao gestor.\""
+        explicacao: "Protege tudo, mas não diz sobre o que é a mensagem. A resposta sairia genérica."
+  - tipo: quiz
+    enunciado: "Os nomes de uma base foram trocados por códigos, `P001`, `P002`, e a lista que liga código e nome ficou guardada. Como a lei trata essa base?"
+    opcoes:
+      - texto: "Como dado anonimizado, porque ninguém vê os nomes."
+        explicacao: "Ainda existe um caminho de volta para a pessoa. Veja a diferença entre os dois termos da aula."
+      - texto: "Como dado pessoal, porque a correspondência permite voltar à pessoa."
+        correta: true
+        explicacao: "Isso é pseudonimização. Reduz a exposição, mas a ligação continua possível."
+      - texto: "Como dado sensível, porque passou a usar códigos."
+        explicacao: "Sensível é o conteúdo, como saúde ou religião. Trocar nomes por códigos não muda o assunto do dado."
+  - tipo: quiz
+    enunciado: "Qual destes itens nunca entra em um prompt, seja qual for a ferramenta?"
+    opcoes:
+      - texto: "O nome das colunas de uma tabela interna."
+        explicacao: "É informação interna, e a regra da empresa decide. Há algo bem mais grave na lista."
+      - texto: "Linhas do AdventureWorks, o banco de exemplo da Microsoft."
+        explicacao: "São dados públicos de exemplo, criados para estudo."
+      - texto: "Uma mensagem de erro do SQL Server com nomes de objetos inventados."
+        explicacao: "Com os nomes trocados, ela serve bem para pedir ajuda."
+      - texto: "O texto de conexão do banco, com usuário e senha."
+        correta: true
+        explicacao: "É uma credencial. Quem a tiver entra no banco, e para pedir ajuda basta escrever `senha=***`."
+  - tipo: quiz
+    enunciado: "Uma chave de API foi colada por engano em uma conversa com IA. A pessoa apagou a conversa logo depois. O que falta fazer?"
+    opcoes:
+      - texto: "Avisar o responsável e pedir a troca da chave."
+        correta: true
+        explicacao: "Apagar do histórico não garante que a informação saiu dos sistemas. Só a troca faz a chave antiga perder o valor."
+      - texto: "Nada, porque a conversa apagada não pode mais ser lida."
+        explicacao: "Isso depende de como a ferramenta guarda e descarta os dados, e não dá para supor."
+      - texto: "Observar o uso da chave por uns dias e agir só se algo estranho aparecer."
+        explicacao: "Enquanto se observa, a chave continua válida para quem a tiver."
+      - texto: "Pedir ao modelo que esqueça a chave."
+        explicacao: "O modelo não controla os registros da ferramenta. O pedido não apaga nada."
 ---
 
-Falta meia hora para a reunião e a planilha não fecha. Colar o arquivo inteiro na IA resolveria em um minuto. Também colocaria nomes, e-mails e valores de contrato em outro sistema. Depois de enviado, não há garantia de que dê para desfazer.
+Falta meia hora para a reunião, e a planilha não fecha. Colar o arquivo inteiro na IA resolveria em um minuto. Também colocaria nomes, e-mails e valores de contrato em outro sistema. Depois de enviado, não há garantia de que dê para desfazer.
 
 A decisão precisa ser rápida, então o critério tem que estar pronto antes. Esta aula dá uma base geral, e não um parecer jurídico. A regra que vale para você é a da empresa.
 
@@ -111,28 +133,66 @@ A Lei Geral de Proteção de Dados (LGPD) define **dado pessoal** como informaç
 
 Para a lei, **tratamento** é qualquer operação com dados pessoais, incluindo acesso, reprodução e transmissão. Colar um texto em uma ferramenta se encaixa nisso.
 
-A ANPD, agência responsável por proteção de dados no Brasil, estudou o tema no volume 3 da série Radar Tecnológico. O estudo observa que prompts e anexos podem carregar dados pessoais. E que quem compartilha dados de outras pessoas com o sistema pode, a depender do contexto, ser considerado agente de tratamento, ou seja, ter responsabilidade sobre eles. O documento é um estudo, e não uma norma.
+A ANPD, agência responsável por proteção de dados no Brasil, estudou o tema no volume 3 da série Radar Tecnológico. O estudo observa que prompts e anexos podem carregar dados pessoais. Diz também que quem compartilha dados de outras pessoas com o sistema pode, a depender do contexto, ter responsabilidade sobre eles. O documento é um estudo, e não uma norma.
 
-Dois princípios do artigo 6º ajudam no dia a dia. **Finalidade**: o dado foi coletado para um propósito, e o seu uso combina com ele? **Necessidade**: este é o mínimo de dado para a tarefa? Quase sempre a resposta à segunda pergunta é "não preciso de dado real".
+Dois princípios do artigo 6º ajudam no dia a dia:
 
-## Anonimizar sem perder a pergunta
+- **Finalidade**: o dado foi coletado para um propósito. O uso que você quer dar combina com ele?
+- **Necessidade**: este é o mínimo de dado para a tarefa? Quase sempre a resposta é "não preciso de dado real".
 
-**Anonimizar** é fazer com que o dado não possa mais ser ligado a uma pessoa. Se alguém consegue reverter com esforços razoáveis, a lei continua a tratá-lo como pessoal. Trocar o nome por um código e guardar a lista de correspondência é **pseudonimização**: ajuda, mas ainda é dado pessoal.
+## Um pedido reescrito
 
-Para pedir ajuda com código, há um caminho melhor: inventar. Você não limpa o dado real, você cria um novo que reproduz o problema. Este script funciona sozinho no SQL Server e pode ser colado inteiro:
+O texto abaixo é inventado, mas imagine que fosse real:
+
+```text
+Oi, a Carla Mendes (carla.mendes@exemplo.com, ramal 4021), única analista de custos
+do Financeiro, está afastada por uma cirurgia no joelho desde 02/03. A solicitação
+8841, de R$ 18.450,00, para o fornecedor Alfa, está parada há 9 dias. Como escrevo
+para o gestor pedindo que outra pessoa aprove?
+```
+
+A versão que pode ser enviada:
+
+```text
+Uma solicitação interna está parada há mais de uma semana porque a pessoa responsável
+está ausente. Escreva uma mensagem curta e cordial para o gestor, pedindo que indique
+outra pessoa para analisar. Use [SOLICITAÇÃO] no lugar do número.
+```
+
+O que saiu e por quê:
+
+| Trecho | Motivo |
+|---|---|
+| Nome, e-mail e ramal | Identificam a pessoa diretamente |
+| "Única analista de custos do Financeiro" | Identifica mesmo sem o nome |
+| Cirurgia no joelho | Dado de saúde, sensível, e desnecessário para a mensagem |
+| Fornecedor e valor | Não são dados pessoais, mas são informação comercial |
+| Número 8841 | O marcador basta. O número é preenchido depois, fora da ferramenta |
+
+A pergunta continua de pé. O modelo não precisava de nenhum desses dados para escrever um bom texto.
+
+## Anonimizar não é trocar o nome
+
+**Anonimizar** é fazer com que o dado não possa mais ser ligado a uma pessoa. Se alguém consegue reverter com esforços razoáveis, a lei continua a tratá-lo como pessoal.
+
+Trocar o nome por um código e guardar a lista de correspondência é **pseudonimização**. Ajuda, mas ainda é dado pessoal. E tirar só o nome pode não adiantar nada:
+
+| Cargo | Cidade | Nascimento | Observação |
+|---|---|---|---|
+| Analista de custos | Santos | 14/08/1991 | Quantas pessoas da empresa cabem nesta linha? |
+
+Se a resposta é "uma", a linha identifica alguém.
+
+## Para código, inventar é melhor que limpar
+
+Em dúvidas técnicas há um caminho mais seguro: em vez de limpar o dado real, criar um novo que reproduza o problema.
 
 ```sql
 -- Dados inventados que reproduzem o problema
-DECLARE @Solicitacoes TABLE (
-    Id INT,
-    Solicitante NVARCHAR(100),
-    Area NVARCHAR(50) NULL
-);
+DECLARE @Solicitacoes TABLE (Id INT, Solicitante NVARCHAR(100), Area NVARCHAR(50) NULL);
 
 INSERT INTO @Solicitacoes (Id, Solicitante, Area)
-VALUES (1, N'Ana',   N'TI'),
-       (2, N'Bruno', NULL),
-       (3, N'Carla', N'Financeiro');
+VALUES (1, N'Ana', N'TI'), (2, N'Bruno', NULL), (3, N'Carla', N'Financeiro');
 
 -- Esperado: 2 linhas (Bruno e Carla). Obtido: só Carla
 SELECT Id, Solicitante
@@ -140,9 +200,9 @@ FROM @Solicitacoes
 WHERE Area <> N'TI';
 ```
 
-Repare no que foi preservado: os tipos das colunas, o nulo que causa o problema e a diferença entre esperado e obtido. Isso basta para receber a explicação correta: comparar com nulo não resulta em verdadeiro, e a linha do Bruno é descartada. Um bônus é que montar um exemplo mínimo muitas vezes já revela o erro.
+Repare no que foi preservado: os tipos das colunas, o nulo que causa o problema e a diferença entre esperado e obtido. Isso basta para receber a explicação certa. Comparar com nulo não resulta em verdadeiro, e a linha do Bruno é descartada. Nenhuma pessoa real aparece.
 
-Antes de enviar, passe por esta lista:
+Antes de um envio, cinco perguntas cobrem quase tudo:
 
 1. Há nome, e-mail, telefone, documento, matrícula ou foto?
 2. A combinação do que sobrou aponta para alguém?
@@ -150,39 +210,30 @@ Antes de enviar, passe por esta lista:
 4. Há senha, chave, token ou endereço interno?
 5. A pergunta continua de pé sem isso? Se sim, retire.
 
-## O que confirmar com o mentor
+## O que só a empresa responde
 
-Leve estas perguntas e guarde as respostas com data:
+Estas respostas não estão na lei nem nesta aula: se existe política escrita de uso de IA, que classes de informação a ferramenta interna aceita, se o uso de ferramentas externas é permitido, por quanto tempo as conversas ficam guardadas e se o conteúdo é usado para treinar modelos. Quem sabe é o mentor, ou o **encarregado de dados**, a pessoa indicada como canal entre a organização, os titulares e a ANPD.
 
-| Pergunta | Resposta | Quem confirmou e quando |
-|---|---|---|
-| Existe política escrita de uso de IA? Onde está? | | |
-| Que classes de informação são permitidas na ferramenta interna? | | |
-| E em ferramentas externas, com conta pessoal? | | |
-| As conversas ficam guardadas? Por quanto tempo? | | |
-| O conteúdo é usado para treinar modelos? | | |
-| Quem é o encarregado de dados da empresa? | | |
+Enquanto não houver resposta, a escolha segura é usar só dados inventados ou públicos.
 
-O **encarregado** é a pessoa indicada como canal entre a organização, os titulares dos dados e a ANPD. Vale saber quem é antes de precisar.
+## Quando o que não devia já foi enviado
 
-Enquanto não houver resposta, use só dados inventados ou públicos.
+O caminho é avisar logo, com o que foi colado, onde e quando. Se foi uma senha ou chave, ela precisa ser **trocada**, mesmo que a conversa seja apagada. Apagar do histórico não garante que a informação saiu dos sistemas. O aviso cedo dá tempo de agir, e o silêncio tira essa opção.
 
-## Se você colou o que não devia
+## Confusões comuns
 
-Avise o mentor logo, com o que foi colado, onde e quando. Se foi uma senha ou chave, ela precisa ser trocada, mesmo que você apague a conversa. Apagar do histórico não garante que a informação saiu dos sistemas. O aviso cedo dá tempo de agir, e o silêncio tira essa opção.
+**"Tirei o nome, então pode."** Se um colega leria o texto e saberia de quem se trata, a pessoa continua identificável.
 
-## Erros comuns
+**Esquecer o que vem junto.** Uma captura de tela mostra abas, e-mails e nomes. Um arquivo Excel pode ter planilhas ocultas. Um trecho em texto expõe menos.
 
-**Tirar só o nome.** Dá para reconhecer quando um colega leria o texto e saberia de quem se trata. Generalize o cargo, a data e o lugar.
+**"A ferramenta é interna, então qualquer dado pode."** Mesmo dentro da empresa, nem todas as pessoas podem ver tudo. A regra precisa ser confirmada, e não deduzida.
 
-**Esquecer o que vem junto.** Uma captura de tela mostra abas, e-mails e nomes. Um arquivo Excel pode ter planilhas ocultas. Cole o trecho em texto.
-
-**Achar que "ferramenta interna" libera qualquer dado.** Mesmo dentro da empresa, nem todas as pessoas podem ver tudo. Confirme a regra.
+**"É só para testar."** O envio de um teste é igual ao envio de verdade.
 
 ## O que levar daqui
 
 - Dado pessoal inclui o que torna alguém identificável, e não só o nome.
 - Colar em uma ferramenta já é uma forma de tratar o dado.
-- Para pedir ajuda com código, invente dados que reproduzam o problema.
-- Senhas e chaves nunca entram em um prompt.
-- Na dúvida, não cole. Pergunte ao mentor e registre a resposta.
+- Para pedir ajuda com código, dados inventados que reproduzem o problema bastam.
+- Senhas e chaves nunca entram em um prompt. Se entraram, são trocadas.
+- Na dúvida, não cole. Pergunte antes.

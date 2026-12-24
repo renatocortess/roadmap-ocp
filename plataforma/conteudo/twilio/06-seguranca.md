@@ -1,132 +1,167 @@
 ---
 titulo: "Segurança: chaves e assinatura de webhooks"
-resumo: "Proteger as credenciais da conta e garantir que só a Twilio consiga chamar os seus webhooks."
+resumo: "Entender o alcance de cada credencial e como a assinatura prova que um webhook veio mesmo da Twilio."
 nivel: avancado
 tipo: aula
-duracaoMin: 85
+duracaoMin: 60
 objetivos:
   - "Escolher entre Auth Token, chave padrão e chave restrita"
-  - "Validar a assinatura de um webhook com o SDK"
+  - "Explicar o que a assinatura de um webhook prova e o que ela não prova"
+  - "Prever se uma assinatura será aceita quando algo muda na requisição"
   - "Diagnosticar uma assinatura recusada por diferença de endereço"
-  - "Agir na ordem certa quando uma credencial vaza"
+  - "Escolher a primeira ação quando uma credencial vaza"
 videos:
   - youtubeId: "I2ZYUulreI4"
     titulo: "Implementing Signature Verification for Webhooks (GitHub HMAC verification)"
     canal: "Hookdeck"
     idioma: en
     duracaoSeg: 687
-    descricao: "Em inglês. Demonstra o ataque a um webhook sem proteção e a correção com assinatura HMAC, o mesmo princípio que a Twilio usa. O exemplo é com o GitHub; o código da Twilio está na aula."
+    descricao: "Em inglês. Demonstra o ataque a um webhook sem proteção e a correção com assinatura HMAC, o mesmo princípio que a Twilio usa. O exemplo é com o GitHub; o caso da Twilio está no texto da aula."
 referencias:
   - titulo: "Segurança de webhooks"
     url: https://www.twilio.com/docs/usage/api-security-reference-guide/webhook
     descricao: "Recomendações oficiais: HTTPS, assinatura, repetição e resposta rápida. Em inglês."
     tipo: documentacao
-  - titulo: "Proteger uma aplicação Express validando requisições"
-    url: https://www.twilio.com/docs/usage/tutorials/how-to-secure-your-express-app-by-validating-incoming-twilio-requests
-    descricao: "O middleware pronto do SDK e o cuidado com túneis. Em inglês."
-    tipo: documentacao
   - titulo: "Chaves de API"
     url: https://www.twilio.com/docs/iam/api-keys
-    descricao: "Tipos de chave, o que cada uma acessa e como criar. Em inglês."
+    descricao: "Tipos de chave e o que cada uma acessa. Em inglês."
     tipo: documentacao
   - titulo: "Promover o Auth Token secundário"
     url: https://www.twilio.com/docs/iam/api/authtoken
-    descricao: "Como trocar o Auth Token e o que isso afeta. Em inglês."
+    descricao: "Como a troca do Auth Token funciona e o que isso afeta. Em inglês."
     tipo: documentacao
+  - titulo: "CyberChef: calcular um HMAC"
+    url: "https://gchq.github.io/CyberChef/#recipe=HMAC(%7B'option':'UTF8','string':'segredo'%7D,'SHA1')&input=bWVuc2FnZW0"
+    descricao: "Opcional, em inglês e sem cadastro. O link já abre com um HMAC pronto. Troque uma letra do texto ou do segredo e veja o resultado mudar por inteiro. Use só valores inventados."
+    tipo: ferramenta
 exercicios:
   - tipo: quiz
-    enunciado: "A validação funciona com o `simular.js` e recusa as chamadas reais da Twilio, que passam por um túnel. Qual é a causa mais provável?"
+    enunciado: "Um programa só envia avisos por WhatsApp. Qual credencial limita mais o estrago se vazar?"
     opcoes:
-      - texto: "A Twilio não assina mensagens do sandbox."
-        explicacao: "Ela assina todos os webhooks, inclusive os do sandbox."
-      - texto: "O túnel altera o corpo da requisição."
-        explicacao: "Um túnel comum repassa o corpo sem mexer. O que costuma mudar é a forma como a sua API enxerga o endereço."
-      - texto: "A `URL_PUBLICA` não é igual à cadastrada no console."
+      - texto: "O Auth Token da conta"
+        explicacao: "Ele abre tudo na conta, e trocá-lo afeta todos os sistemas que dependem dele."
+      - texto: "Uma chave padrão, criada só para esse programa"
+        explicacao: "Ser exclusiva ajuda na hora de revogar. Mas ela ainda acessa quase tudo na conta."
+      - texto: "Uma chave restrita ao envio de mensagens"
         correta: true
-        explicacao: "O endereço completo entra no cálculo. Se o túnel reiniciou com outro nome, ou se sobrou uma barra no fim, a assinatura não bate."
+        explicacao: "Quem a obtiver só consegue enviar. Não lê registros, não mexe em números nem cria chaves."
+      - texto: "Uma chave principal, guardada fora do código"
+        explicacao: "Guardar bem reduz a chance de vazar. O alcance dela, se vazar, é total."
   - tipo: quiz
-    enunciado: "Por que o seu programa deve usar uma chave de API, e não o Auth Token, para enviar mensagens?"
+    enunciado: "A API mudou de `https://api.exemplo.com` para `https://avisos.exemplo.com`. O endereço foi atualizado no cadastro da Twilio, mas não na configuração da API. O que acontece com os webhooks?"
     opcoes:
-      - texto: "Porque a chave pode ser revogada sozinha."
+      - texto: "São recusados com 403, porque a assinatura não confere."
         correta: true
-        explicacao: "Se ela vazar, você a apaga e cria outra, e os demais sistemas seguem funcionando. Trocar o Auth Token afeta tudo o que depende dele."
-      - texto: "Porque o Auth Token só serve para entrar no console."
-        explicacao: "Ele também autentica na API, com acesso total. É justamente esse alcance que torna o vazamento grave."
-      - texto: "Porque a chave deixa o envio mais rápido e barato que o Auth Token."
-        explicacao: "Preço e velocidade são os mesmos. A diferença está no controle."
+        explicacao: "A Twilio assina com o endereço novo, e a API refaz a conta com o antigo. O endereço faz parte do cálculo."
+      - texto: "São aceitos, porque o corpo e o segredo não mudaram."
+        explicacao: "Faltou um ingrediente do cálculo. Reveja o que a Twilio junta antes de assinar."
+      - texto: "Nem chegam, porque a Twilio usa o endereço antigo."
+        explicacao: "O cadastro na Twilio foi atualizado, então a chamada chega. O problema aparece depois."
+      - texto: "São aceitos, mas a resposta volta para o endereço errado."
+        explicacao: "A resposta volta pela mesma conexão da chamada. Ela não usa o endereço da configuração."
   - tipo: quiz
-    enunciado: "Qual das medidas **não** substitui a validação de assinatura, embora pareça?"
+    enunciado: "Alguém copia uma requisição verdadeira da Twilio, com a assinatura, troca `Body=Sim` por `Body=Cancelar tudo` e a envia ao webhook. O que a validação responde?"
     opcoes:
-      - texto: "Comparar o `AccountSid` recebido com o da sua conta"
+      - texto: "Aceita, porque a assinatura é verdadeira."
+        explicacao: "Ela é verdadeira para outro conteúdo. Pense no que a API calcula ao receber esta requisição."
+      - texto: "Aceita, porque só o endereço entra no cálculo."
+        explicacao: "O endereço entra, e não está sozinho. Veja os três ingredientes."
+      - texto: "Recusa, porque a assinatura vale só por alguns segundos."
+        explicacao: "O cálculo não leva em conta a hora. O motivo da recusa é outro."
+      - texto: "Recusa, porque o cálculo com o novo texto dá outro resultado."
         correta: true
-        explicacao: "O Account SID não é secreto e aparece no corpo. Quem forja a requisição escreve o valor certo. Vale como conferência extra, depois da assinatura."
-      - texto: "Usar o middleware `twilio.webhook()` do SDK"
-        explicacao: "Esse middleware **é** a validação de assinatura, já pronta. Ele serve bem quando o Express enxerga o mesmo endereço que a Twilio."
-      - texto: "Recalcular o HMAC com o Auth Token e comparar"
-        explicacao: "É exatamente o que a validação faz por dentro. Prefira a função do SDK a escrever a sua."
-  - tipo: pratico
-    enunciado: |
-      Proteja as duas rotas do `webhook.js` e comprove com o `simular.js`. Depois, altere uma letra do `Body` **depois** de calcular a assinatura e rode de novo.
-
-      Está pronto quando você tiver os resultados dos quatro casos (certa, errada, ausente e corpo alterado) e souber explicar o último.
-    solucao: |
-      | Caso | Status |
-      |---|---|
-      | assinatura certa | 200 |
-      | assinatura errada | 403 |
-      | assinatura ausente | 403 |
-      | corpo alterado | 403 |
-
-      Para o quarto caso, mude os dados depois do cálculo:
-
-      ```js
-      const adulterado = await fetch(`http://localhost:3000${caminho}`, {
-        method: 'POST',
-        headers: { 'X-Twilio-Signature': assinatura },
-        body: new URLSearchParams({ ...dados, Body: 'Ola' }),
-      });
-      console.log('corpo alterado:', adulterado.status);
-      ```
-
-      A assinatura cobre o endereço e todos os campos. Mudou um caractere, o resultado do cálculo é outro. Por isso, quem intercepta uma requisição não consegue aproveitar a assinatura dela com outro conteúdo.
+        explicacao: "Os campos do formulário fazem parte da conta. Sem o segredo, não há como refazer a assinatura para o texto novo."
+  - tipo: quiz
+    enunciado: "Um colega propõe aceitar o webhook se o `AccountSid` do corpo for o da empresa, sem validar a assinatura. Por que isso não basta?"
+    opcoes:
+      - texto: "Porque o `AccountSid` muda a cada requisição."
+        explicacao: "Ele é fixo, e é justamente por isso que parece uma boa conferência."
+      - texto: "Porque o `AccountSid` não é secreto, e quem forja a requisição o escreve."
+        correta: true
+        explicacao: "Ele identifica a conta e circula em logs e chamados. Serve como conferência extra, depois da assinatura."
+      - texto: "Porque a Twilio não envia esse campo em mensagens de WhatsApp."
+        explicacao: "O campo vem no corpo. A questão é se dá para confiar nele."
+      - texto: "Porque comparar textos é mais lento que calcular um HMAC."
+        explicacao: "A comparação é até mais rápida. O problema é o que ela prova."
+  - tipo: quiz
+    enunciado: "A assinatura foi validada, e o `Body` contém `'); DROP TABLE Mensagens; --`. O que a API deve fazer?"
+    opcoes:
+      - texto: "Confiar no texto, porque a Twilio o assinou."
+        explicacao: "A assinatura prova por onde a mensagem passou. Quem escreveu o texto foi uma pessoa qualquer."
+      - texto: "Responder 403, porque a assinatura não protege textos com SQL."
+        explicacao: "A requisição é autêntica, e o 403 diria o contrário. O texto pode até ser guardado, se for do jeito certo."
+      - texto: "Gravar o texto como dado, com consulta parametrizada."
+        correta: true
+        explicacao: "Assinatura e parâmetro cuidam de problemas diferentes. Com o parâmetro, esse texto é só um texto estranho no banco."
+      - texto: "Remover apóstrofos e gravar o que sobrar."
+        explicacao: "Isso estraga nomes e frases legítimas e depende de lembrar de todos os casos."
+  - tipo: quiz
+    enunciado: "Uma chave de API apareceu em um repositório público, e já há envios que ninguém reconhece. O que fazer primeiro, depois de avisar o mentor?"
+    opcoes:
+      - texto: "Analisar os logs para saber quem usou a chave."
+        explicacao: "Essa análise vem depois. Enquanto ela acontece, os envios continuam."
+      - texto: "Apagar o arquivo do repositório em um novo commit."
+        explicacao: "A chave continua no histórico e na mão de quem já a copiou."
+      - texto: "Reduzir o limite de mensagens por minuto do programa."
+        explicacao: "O limite está no código da empresa. Quem usa a chave por fora não passa por ele."
+      - texto: "Apagar a chave na Twilio, mesmo que o envio de avisos pare."
+        correta: true
+        explicacao: "A partir daí, a chave exposta não abre mais nada. Uma chave nova devolve o serviço, e a investigação segue com calma."
 ---
 
-O seu webhook está na internet e grava no banco o que recebe. Quem descobrir o endereço pode enviar um POST dizendo que a Carla respondeu "pode cancelar tudo". Do outro lado, quem conseguir a sua credencial envia milhares de mensagens com o nome e a conta da empresa. São dois problemas, com duas soluções.
+O webhook da empresa está na internet e grava no banco o que recebe. Quem descobrir o endereço pode enviar um POST dizendo que a Carla respondeu "pode cancelar tudo". Do outro lado, quem conseguir a credencial da Twilio envia milhares de mensagens com o nome e a conta da empresa. São dois problemas, com duas soluções.
 
 ## Credenciais: cada uma com o seu alcance
 
-| Credencial | O que acessa | Onde usar |
+| Credencial | O que acessa | Onde faz sentido |
 |---|---|---|
-| Auth Token | tudo na conta | validar webhooks; nada mais |
+| Auth Token | tudo na conta | validar webhooks, e nada mais |
 | Chave principal (*main*) | tudo, como o Auth Token | evitar |
 | Chave padrão (*standard*) | tudo, menos contas e outras chaves | programas em geral |
-| Chave restrita (*restricted*) | só o que você marcar | programas com uma tarefa definida |
+| Chave restrita (*restricted*) | só o que for marcado | programas com uma tarefa definida |
 
-Um programa que só envia avisos deve ter uma chave restrita ao envio de mensagens. Se ela vazar, o estrago tem limite. É o mesmo privilégio mínimo que você aplicou ao usuário do banco.
+Um programa que só envia avisos deve ter uma chave restrita ao envio de mensagens. Se ela vazar, o estrago tem limite. É o mesmo privilégio mínimo do usuário do banco, no módulo de Node.js.
 
-Crie uma chave **por sistema e por ambiente**, com um nome que diga de quem é, como `api-solicitacoes-dev`. No dia em que for preciso revogar, você sabe o que vai parar.
+As chaves ainda têm outra vantagem sobre o Auth Token: cada uma pode ser apagada sozinha. O costume é ter uma chave **por sistema e por ambiente**, com um nome que diga de quem é, como `api-solicitacoes-dev`. Compare o que acontece em um vazamento:
 
-As regras do módulo de Node.js continuam valendo: valores no `.env`, `.env` no `.gitignore`, nada em log nem em captura de tela. E nenhuma credencial da Twilio vai para o código do navegador. A página chama a sua API, e a API chama a Twilio.
+| | Todos os sistemas usam o Auth Token | Cada sistema tem a sua chave |
+|---|---|---|
+| O que trocar | o token da conta | uma chave |
+| O que para | tudo, até cada sistema ser atualizado | só o sistema daquela chave |
+| Dá para saber por onde vazou? | não | sim, pelo nome da chave |
+
+Nenhuma credencial da Twilio vai para o código do navegador. A página chama a API da empresa, e a API chama a Twilio.
 
 ## Como a assinatura funciona
 
-A Twilio assina cada webhook. Ela junta o endereço completo e os campos do formulário e calcula um **HMAC**: um resumo do conteúdo que só pode ser produzido por quem tem o segredo. O resultado vai no cabeçalho `X-Twilio-Signature`.
+A Twilio assina cada webhook. Ela junta três ingredientes e calcula um **HMAC**, um resumo do conteúdo que só pode ser produzido por quem tem o segredo:
 
-A sua API refaz a conta com o mesmo segredo e compara. Se bater, a requisição veio da Twilio e ninguém a alterou no caminho. O segredo, por padrão, é o Auth Token, e é por isso que ele ainda aparece no `.env`:
+1. o **endereço** completo que ela chamou;
+2. os **campos** do formulário;
+3. o **segredo**, que por padrão é o Auth Token.
 
-```text
-TWILIO_AUTH_TOKEN=o-token-da-conta
-URL_PUBLICA=https://SEU-ENDERECO
-```
+O resultado vai no cabeçalho `X-Twilio-Signature`. A API refaz a conta com os mesmos ingredientes e compara. Se bater, a requisição veio da Twilio e ninguém a alterou no caminho.
 
-O SDK tem a função pronta. Este middleware a aplica:
+O que dá força ao método é que qualquer mudança altera o resultado por inteiro. Estes valores foram calculados com um segredo inventado:
+
+| Endereço | Campo `Body` | Segredo | Assinatura |
+|---|---|---|---|
+| `https://api.exemplo.com/webhooks/mensagens` | `Sim` | o certo | `A8NRuErN…` |
+| o mesmo | `sim` | o certo | `vpg3y3G9…` |
+| o mesmo, com `/` no fim | `Sim` | o certo | `F/F3S9aj…` |
+| o mesmo | `Sim` | outro | `ft6dEXRc…` |
+
+Uma letra minúscula ou uma barra a mais bastam. Por isso, quem copia uma requisição verdadeira não consegue aproveitar a assinatura com outro conteúdo.
+
+O segredo nunca viaja. Só o resultado do cálculo passa pela rede, e dele não se volta ao segredo.
+
+## A conferência na API
+
+O SDK da Twilio tem a função pronta. Este middleware a aplica:
 
 ```js
-// assinatura.js
-import twilio from 'twilio';
-
 // Só deixa passar requisições assinadas com o Auth Token da nossa conta.
-export function exigirAssinatura({ authToken, urlPublica }) {
+function exigirAssinatura({ authToken, urlPublica }) {
   return (req, res, next) => {
     const valida = twilio.validateRequest(
       authToken,
@@ -138,95 +173,64 @@ export function exigirAssinatura({ authToken, urlPublica }) {
     next();
   };
 }
+
+app.use(express.urlencoded({ extended: false }));                // 1. lê o formulário
+app.use('/webhooks', exigirAssinatura({ authToken, urlPublica })); // 2. confere
+app.post('/webhooks/mensagens', /* … */);                        // 3. só então a rota
 ```
 
-No `webhook.js`, aplique o middleware a todos os webhooks, **depois** do leitor de formulário e **antes** das rotas:
+A ordem importa: a conferência precisa dos campos já lidos em `req.body`. E a rota só executa se a assinatura bater:
 
-```js
-import { exigirAssinatura } from './assinatura.js';
-
-app.use(express.urlencoded({ extended: false }));
-app.use('/webhooks', exigirAssinatura({
-  authToken: process.env.TWILIO_AUTH_TOKEN,
-  urlPublica: process.env.URL_PUBLICA,
-}));
-```
-
-A ordem importa: a validação precisa dos campos já lidos em `req.body`.
+| Requisição | Status |
+|---|---|
+| assinatura certa | 200, com a resposta da rota |
+| assinatura errada | 403 |
+| sem o cabeçalho | 403 |
+| assinatura certa, corpo alterado depois | 403 |
 
 ## Por que o endereço vem da configuração
 
-O endereço faz parte da conta. A Twilio usou `https://SEU-ENDERECO/webhooks/mensagens`, mas a sua API, atrás do túnel ou de um servidor de borda, pode enxergar `http://localhost:3000/webhooks/mensagens`. A assinatura não confere, e tudo é recusado.
-
-O SDK traz um middleware pronto, `twilio.webhook()`, que deduz o endereço da requisição e às vezes erra nesse cenário. Informar a parte pública pela configuração elimina a dúvida. Ela precisa ser idêntica à do console, sem barra no fim.
-
-## Testar com assinaturas de verdade
-
-O SDK também calcula a assinatura, o que permite testar sem a Twilio:
-
-```js
-// simular.js
-// Imita a Twilio: assina os dados e chama o webhook local.
-import twilio from 'twilio';
-
-const caminho = '/webhooks/mensagens';
-const dados = { MessageSid: 'SM1', From: 'whatsapp:+5500000000000', Body: 'Olá' };
-
-const assinatura = twilio.getExpectedTwilioSignature(
-  process.env.TWILIO_AUTH_TOKEN,
-  process.env.URL_PUBLICA + caminho,
-  dados,
-);
-
-for (const [caso, valor] of [['certa', assinatura], ['errada', 'abc'], ['ausente', null]]) {
-  const resposta = await fetch(`http://localhost:3000${caminho}`, {
-    method: 'POST',
-    headers: valor ? { 'X-Twilio-Signature': valor } : {},
-    body: new URLSearchParams(dados),
-  });
-  console.log(`assinatura ${caso}: ${resposta.status}`);
-}
-```
-
-Com `node --env-file=.env webhook.js` em um terminal e `node --env-file=.env simular.js` em outro:
+O endereço faz parte do cálculo, e os dois lados podem enxergá-lo de formas diferentes. A Twilio chamou `https://api.exemplo.com/webhooks/mensagens`. Entre ela e a API há um servidor de borda, que recebe a chamada e a repassa para dentro. O que a API vê é `http://localhost:3000/webhooks/mensagens`:
 
 ```text
-assinatura certa: 200
-assinatura errada: 403
-assinatura ausente: 403
+Twilio calcula com   https://api.exemplo.com/webhooks/mensagens
+API calcularia com   http://localhost:3000/webhooks/mensagens      → não confere
 ```
 
-## Depois da assinatura
+O resultado é um 403 em requisições verdadeiras. A solução é informar à API o endereço público, em uma variável como `URL_PUBLICA`. Ela precisa ser idêntica à que está cadastrada na Twilio: mesmo protocolo, mesmo domínio, sem barra no fim. Quando o endereço muda, muda nos dois lugares.
+
+## O que a assinatura não prova
 
 Uma requisição autêntica ainda pode trazer problema:
 
-- **Repetição.** O mesmo webhook pode chegar mais de uma vez. Trate pelo `MessageSid`.
-- **Conteúdo.** A assinatura prova que veio da Twilio, e não que o texto é inofensivo. Quem escreveu o `Body` foi um desconhecido. Use parâmetros no SQL e nunca trate o texto como comando.
-- **Campos novos.** A Twilio acrescenta campos sem aviso. Não recuse uma requisição porque veio algo a mais.
+- **Repetição.** O mesmo webhook pode chegar mais de uma vez. O `MessageSid` resolve, como na terceira aula.
+- **Conteúdo.** A assinatura prova que veio da Twilio, e não que o texto é inofensivo. Quem escreveu o `Body` foi um desconhecido. Ele entra no banco por parâmetro e nunca é tratado como comando.
+- **Campos novos.** A Twilio acrescenta campos sem aviso. Um campo a mais não é motivo para recusar.
 
-Para sistemas novos em produção, a documentação recomenda assinar com uma **chave compartilhada**, separada do Auth Token e com HMAC-SHA256. O princípio é o mesmo. Assim, trocar o segredo dos webhooks não mexe no resto da conta.
+Para sistemas novos em produção, a documentação recomenda assinar com uma **chave compartilhada**, separada do Auth Token e com um cálculo mais forte (HMAC-SHA256). O princípio é o mesmo. Assim, trocar o segredo dos webhooks não mexe no resto da conta.
 
 ## Se uma credencial vazar
 
-1. Avise o mentor na hora.
-2. **Chave de API**: apague-a no console e crie outra. O efeito é imediato.
-3. **Auth Token**: crie o secundário, atualize os sistemas e **promova** o secundário a principal. O antigo deixa de valer na promoção. Se já há uso indevido, não espere: promova primeiro e corrija os sistemas depois.
-4. Confira os logs e o consumo do período, procurando envios que ninguém fez.
+1. **Avisar o mentor** na hora.
+2. **Invalidar a credencial.** Uma chave de API é apagada, e outra a substitui. O efeito é imediato.
+3. **Conferir o consumo e os logs** do período, procurando envios que ninguém fez.
 
-## Erros comuns
+Com o Auth Token, o passo 2 tem um cuidado a mais. A Twilio permite criar um token **secundário**, atualizar os sistemas e só então promovê-lo a principal. O antigo deixa de valer na promoção. Se já há uso indevido, a ordem se inverte: promove-se primeiro, e os sistemas são corrigidos depois. Ficar algum tempo sem avisos custa menos que pagar pelos envios de outra pessoa.
 
-**Desligar a validação "só para testar".** Ela costuma ficar desligada. Use o `simular.js`.
+## Confusões comuns
 
-**Escrever a própria conferência.** Ordem dos campos, codificação e comparação têm detalhes que a biblioteca já resolve.
+**Conferir só o `AccountSid`.** Ele não é secreto e vem no corpo. Quem forja a requisição escreve o valor certo.
 
-**Responder 403 e registrar o corpo inteiro no log.** O corpo tem telefone e texto de pessoas. Registre só o horário e a rota.
+**Desligar a validação "só para testar".** Ela costuma ficar desligada. O SDK também calcula assinaturas, e um teste automático pode assinar a própria requisição.
 
-**Confiar no segredo do endereço.** Um caminho difícil de adivinhar ajuda, mas não substitui a assinatura.
+**Confiar no segredo do endereço.** Um caminho difícil de adivinhar ajuda, mas aparece em logs. Não substitui a assinatura.
+
+**Registrar o corpo inteiro das requisições recusadas.** O corpo pode ter telefone e texto de pessoas. O horário e a rota bastam.
 
 ## O que levar daqui
 
 - Chave restrita para enviar, Auth Token só para validar.
-- Toda rota de webhook confere a assinatura antes de fazer qualquer coisa.
-- O endereço usado no cálculo é o público, idêntico ao do console.
+- A assinatura combina endereço, campos e segredo. Mudou um, mudou tudo.
+- O endereço do cálculo é o público, idêntico ao cadastrado na Twilio.
 - Assinatura válida não torna o conteúdo confiável.
-- Vazou, troca-se a credencial primeiro e investiga-se depois.
+- Vazou: primeiro a credencial deixa de valer, depois se investiga.

@@ -1,21 +1,21 @@
 ---
 titulo: "Modelo estrela: fatos no centro, dimensões em volta"
-resumo: Separar fatos de dimensões, evitar a tabela única e montar a estrela de vendas a partir do AdventureWorks.
+resumo: Separar fatos de dimensões, definir o que é uma linha da tabela fato e entender por que a tabela única infla os totais.
 nivel: basico
 tipo: aula
-duracaoMin: 130
+duracaoMin: 60
 objetivos:
   - Classificar uma tabela como fato ou dimensão
   - Definir o grão de uma tabela fato em uma frase
-  - Explicar por que a tabela única produz totais errados
-  - Montar a estrela de vendas do AdventureWorks no Power Query
+  - Prever o total errado que uma tabela única produz
+  - Explicar por que produto, subcategoria e categoria viram uma dimensão só
 videos:
   - youtubeId: "uAxEtj2uobk"
     titulo: "[Power BI] - Criando tabelas FATO e DIMENSÃO no Power BI (Star Schema)"
     canal: "Inova BI"
     idioma: pt
     duracaoSeg: 1324
-    descricao: "Constrói tabelas fato e dimensão no Power BI e liga as duas em um modelo estrela. É de 2020 e a tela mudou um pouco, mas o raciocínio é o mesmo desta aula."
+    descricao: "Constrói tabelas fato e dimensão no Power BI e liga as duas em um modelo estrela. É de 2020 e a tela mudou um pouco, mas o raciocínio é o mesmo desta aula. Acompanhe a decisão de cada coluna, e não os cliques."
 referencias:
   - titulo: Entender o esquema em estrela e a importância para o Power BI
     url: https://learn.microsoft.com/pt-br/power-bi/guidance/star-schema
@@ -23,107 +23,98 @@ referencias:
     tipo: documentacao
   - titulo: Técnicas de redução de dados para modelos de importação
     url: https://learn.microsoft.com/pt-br/power-bi/guidance/import-modeling-data-reduction
-    descricao: Como manter o modelo pequeno, tirando colunas e linhas que ninguém usa.
+    descricao: Por que tirar colunas e linhas que ninguém usa deixa o modelo menor e mais rápido.
     tipo: documentacao
+  - titulo: Estruturar um modelo semântico no Power BI (Microsoft Learn)
+    url: https://learn.microsoft.com/pt-br/training/modules/design-model-power-bi/
+    descricao: Leia as unidades sobre tabelas, dimensões e granularidade e responda ao "Verifique o seu conhecimento". O texto está em português de Portugal. Pule a unidade de exercício, que pede o Desktop.
+    tipo: ferramenta
 exercicios:
   - tipo: quiz
-    enunciado: "Qual destas tabelas é uma **dimensão** no modelo de vendas?"
+    enunciado: "Qual destas tabelas é uma **dimensão** em um modelo de vendas?"
     opcoes:
-      - texto: "Uma linha por item vendido, com quantidade, preço unitário, desconto e valor"
-        explicacao: "Isso é um acontecimento que se mede. É a tabela fato."
-      - texto: "Uma linha por território, com nome, país e grupo"
+      - texto: "Uma linha por item vendido, com quantidade, desconto e valor."
+        explicacao: "Isso é um acontecimento que se mede, e cresce a cada venda."
+      - texto: "Uma linha por território, com nome, país e grupo."
         correta: true
         explicacao: "Ela descreve algo e tem uma linha por item descrito. Serve para filtrar e agrupar as vendas."
-      - texto: "Uma linha por devolução, com data, produto e quantidade devolvida"
-        explicacao: "Devolução também é acontecimento, com data e quantidade. Seria uma segunda tabela fato."
+      - texto: "Uma linha por devolução, com data, produto e quantidade."
+        explicacao: "Devolução também é um acontecimento, com data e quantidade."
+      - texto: "Uma linha por visita ao site, com hora e duração."
+        explicacao: "Cada visita acontece uma vez e tem um número para medir. Procure a tabela que descreve alguma coisa."
   - tipo: quiz
-    enunciado: "Você juntou pedidos e itens em uma tabela só. O pedido 43659 tem 12 itens, e a coluna `SubTotal` do pedido aparece nas 12 linhas. O que acontece ao somar `SubTotal`?"
+    enunciado: |
+      Alguém juntou pedidos e itens em uma tabela só:
+
+      | Pedido | Item | ValorItem | SubTotalDoPedido |
+      |---|---|---|---|
+      | 201 | Mesa | 300 | 500 |
+      | 201 | Cadeira | 200 | 500 |
+      | 202 | Luminária | 100 | 100 |
+
+      A empresa vendeu 600. Quanto dá a soma de `SubTotalDoPedido`?
     opcoes:
-      - texto: "O Power BI percebe a repetição e conta uma vez só."
+      - texto: "600, porque o Power BI conta cada pedido uma vez."
         explicacao: "A soma percorre todas as linhas. O Power BI não sabe que aquele valor pertence ao pedido."
-      - texto: "A soma dá erro, porque o valor não pertence ao grão da tabela."
-        explicacao: "Não há erro nenhum, e esse é o perigo. O número aparece, errado."
-      - texto: "O valor do pedido entra 12 vezes no total."
+      - texto: "500, porque só o maior valor é considerado."
+        explicacao: "Uma soma não escolhe o maior. Percorra as três linhas da coluna."
+      - texto: "Nenhum valor: a coluna dá erro, por ser de outro grão."
+        explicacao: "Não há erro nenhum, e esse é o perigo. O número aparece."
+      - texto: "1.100, porque o pedido 201 entra duas vezes."
         correta: true
-        explicacao: "O grão da tabela é o item, mas a coluna é do pedido. Some uma coluna do mesmo grão, como `LineTotal`."
+        explicacao: "São 500 + 500 + 100. O valor do pedido se repete em cada item. A coluna certa para somar é `ValorItem`, que está no grão da tabela."
   - tipo: quiz
-    enunciado: "`Product`, `ProductSubcategory` e `ProductCategory` são três tabelas no banco. No modelo do Power BI, o que a recomendação do esquema estrela sugere?"
+    enunciado: "Uma tabela fato de solicitações tem o grão \"uma linha por solicitação\". Qual coluna **não** cabe nela?"
     opcoes:
+      - texto: "A quantidade de solicitações que a área fez no ano."
+        correta: true
+        explicacao: "Esse número é da área no ano, e não de uma solicitação. Ele se repetiria em todas as linhas da área, e somá-lo daria um total sem sentido."
+      - texto: "A data em que a solicitação foi criada."
+        explicacao: "Cada solicitação tem uma data de criação, então a coluna está no grão."
+      - texto: "A chave da área que pediu."
+        explicacao: "Cada solicitação é de uma área. A chave é o que liga o fato à dimensão."
+      - texto: "O valor estimado da compra."
+        explicacao: "É um número que pertence àquela solicitação. Pode ser somado sem repetição."
+  - tipo: quiz
+    enunciado: "No banco, produto, subcategoria e categoria são três tabelas. O que o esquema estrela recomenda no modelo do Power BI?"
+    opcoes:
+      - texto: "Manter as três ligadas em sequência, como estão no banco."
+        explicacao: "Isso é um floco de neve. Funciona, mas o filtro atravessa mais relacionamentos, e os campos ficam espalhados."
+      - texto: "Copiar o nome da categoria para cada linha de venda."
+        explicacao: "O texto se repetiria em cada item vendido, e o modelo voltaria na direção da tabela única."
       - texto: "Juntar as três em uma dimensão `Produto`."
         correta: true
-        explicacao: "Uma dimensão só tem menos relacionamentos para o filtro atravessar e deixa categoria, subcategoria e produto na mesma lista de campos."
-      - texto: "Manter as três separadas e ligadas em sequência, exatamente como estão no banco."
-        explicacao: "Isso é um floco de neve. Funciona, mas cria mais tabelas, mais relacionamentos e impede uma hierarquia única."
-      - texto: "Copiar categoria e subcategoria para dentro da tabela de vendas."
-        explicacao: "O texto se repetiria em cada item vendido, e o modelo voltaria a ser uma tabela única."
-  - tipo: pratico
-    enunciado: |
-      Monte as consultas `Vendas`, `Produto`, `Territorio` e `Cliente` descritas nesta aula e carregue as quatro.
-
-      Está pronto quando:
-
-      - `Vendas` tiver 121.317 linhas;
-      - um cartão com a soma de `ValorVenda` mostrar 109.846.381,40 (aumente as casas decimais na formatação);
-      - `Produto` tiver 504 linhas e nenhuma categoria vazia.
-    solucao: |
-      `Vendas` e `Produto` estão completas no texto. Faltam as duas menores.
-
-      `Territorio`:
-
-      ```m
-      let
-          Fonte = Sql.Database("localhost", "AdventureWorks2025"),
-          Tabela = Fonte{[Schema = "Sales", Item = "SalesTerritory"]}[Data],
-          Colunas = Table.SelectColumns(Tabela, {"TerritoryID", "Name", "CountryRegionCode", "Group"}),
-          Nomes = Table.RenameColumns(
-              Colunas,
-              {
-                  {"TerritoryID", "TerritorioID"},
-                  {"Name", "Territorio"},
-                  {"CountryRegionCode", "Pais"},
-                  {"Group", "Grupo"}
-              }
-          )
-      in
-          Nomes
-      ```
-
-      `Cliente`, com uma classificação simples: se há loja ligada ao cadastro, é uma revenda.
-
-      ```m
-      let
-          Fonte = Sql.Database("localhost", "AdventureWorks2025"),
-          Tabela = Fonte{[Schema = "Sales", Item = "Customer"]}[Data],
-          Colunas = Table.SelectColumns(Tabela, {"CustomerID", "StoreID"}),
-          ComTipo = Table.AddColumn(
-              Colunas,
-              "TipoCliente",
-              each if [StoreID] = null then "Pessoa" else "Loja",
-              type text
-          ),
-          Final = Table.RenameColumns(Table.SelectColumns(ComTipo, {"CustomerID", "TipoCliente"}), {{"CustomerID", "ClienteID"}})
-      in
-          Final
-      ```
-
-      Para conferir os números no banco:
-
-      ```sql
-      SELECT COUNT(*) AS Linhas, SUM(LineTotal) AS ValorVenda
-      FROM Sales.SalesOrderDetail;
-      ```
-
-      Se `Vendas` tem mais de 121.317 linhas, a junção multiplicou itens: confira se você usou `SalesOrderID` dos dois lados. Se tem menos, algum filtro sobrou.
+        explicacao: "Uma dimensão só tem menos relacionamentos para o filtro atravessar e deixa os três níveis na mesma lista de campos."
+  - tipo: quiz
+    enunciado: "O gerente pergunta quais produtos **não** venderam nada no mês. Por que uma tabela única de vendas não responde?"
+    opcoes:
+      - texto: "Porque ela só tem linhas do que foi vendido."
+        correta: true
+        explicacao: "O produto que não vendeu não gerou linha e, portanto, não existe ali. Ele só aparece em uma dimensão com o cadastro completo."
+      - texto: "Porque ela não guarda a data de cada venda."
+        explicacao: "Ela pode ter a data. O problema continua mesmo com todas as colunas do pedido."
+      - texto: "Porque uma tabela única não aceita filtros por produto."
+        explicacao: "Aceita: basta existir a coluna. O que falta são linhas, e não um filtro."
+  - tipo: quiz
+    enunciado: "A dimensão `Produto` foi montada com uma junção **interna** entre produto e subcategoria. No relatório, parte das vendas caiu em \"(Em branco)\". Qual é a causa mais provável?"
+    opcoes:
+      - texto: "Os produtos sem subcategoria ficaram fora da dimensão."
+        correta: true
+        explicacao: "A junção interna descarta quem não tem par. As vendas desses produtos ficam sem linha correspondente na dimensão. A junção à esquerda manteria todos."
+      - texto: "A subcategoria deveria estar na tabela de vendas."
+        explicacao: "O texto no fato não traria de volta um produto que sumiu do cadastro."
+      - texto: "Alguns produtos aparecem repetidos na dimensão."
+        explicacao: "Repetição impediria o relacionamento de um para muitos. \"(Em branco)\" indica que faltou uma linha, e não que sobrou."
 ---
 
-A ideia parece ótima: um SELECT gigante com pedido, item, produto e cliente em uma tabela só, e o relatório inteiro em cima dela. Na primeira soma aparece um faturamento de 2,6 bilhões, quando a empresa vendeu 110 milhões. O modelo de dados é o que separa um relatório confiável de um chute bem desenhado.
+A ideia parece ótima: juntar pedido, item, produto e cliente em uma tabela só e montar o relatório inteiro em cima dela. No banco de exemplo AdventureWorks, a primeira soma feita assim mostra um faturamento de 2,6 bilhões, quando a empresa vendeu 110 milhões. Nenhuma mensagem de erro aparece. O modelo de dados é o que separa um relatório confiável de um chute bem desenhado.
 
 ## Fato registra, dimensão descreve
 
-- **Tabela fato**: guarda acontecimentos que se medem. Uma venda, uma solicitação, uma leitura de sensor. Tem muitas linhas, números e chaves. Cresce todos os dias.
-- **Tabela dimensão**: descreve quem, o quê, onde e quando. Produto, cliente, território, data. Tem uma linha por item e muitas colunas de texto.
+- **Tabela fato**: guarda acontecimentos que se medem. Uma venda, uma solicitação, uma leitura de sensor. Tem muitas linhas, números e chaves, e cresce todos os dias.
+- **Tabela dimensão**: descreve quem, o quê, onde e quando. Produto, cliente, território, data. Tem uma linha por item e várias colunas de texto.
 
-O teste é a pergunta de negócio: "**valor vendido** por **categoria** e por **mês**". O que você soma vem do fato. O que vem depois do "por" vem das dimensões.
+O teste é a pergunta de negócio: "**valor vendido** por **categoria** e por **mês**". O que se soma vem do fato. O que vem depois do "por" vem das dimensões.
 
 Desenhado, o fato fica no centro e as dimensões em volta, como pontas de uma estrela:
 
@@ -131,125 +122,99 @@ Desenhado, o fato fica no centro e as dimensões em volta, como pontas de uma es
               Calendario
                   |
   Produto ---- Vendas ---- Territorio
-                  |
-               Cliente
 ```
+
+## A loja que vamos usar
+
+As próximas aulas usam esta loja, pequena o bastante para conferir cada conta de cabeça. O fato `Vendas`:
+
+| ItemID | PedidoID | DataPedido | DataEnvio | ProdutoID | TerritorioID | Quantidade | ValorVenda |
+|---|---|---|---|---|---|---|---|
+| 1 | 101 | 10/01/2025 | 14/01/2025 | 1 | 1 | 1 | 1.000 |
+| 2 | 101 | 10/01/2025 | 14/01/2025 | 3 | 1 | 2 | 100 |
+| 3 | 102 | 25/01/2025 | 03/02/2025 | 2 | 2 | 1 | 800 |
+| 4 | 103 | 08/02/2025 | 12/02/2025 | 4 | 1 | 2 | 100 |
+| 5 | 103 | 08/02/2025 | 12/02/2025 | 3 | 1 | 4 | 200 |
+| 6 | 104 | 20/02/2025 | 05/03/2025 | 1 | 3 | 1 | 1.000 |
+| 7 | 105 | 12/03/2025 | 15/03/2025 | 2 | 2 | 1 | 800 |
+
+A soma de `ValorVenda` é **4.000**.
+
+A dimensão `Produto`:
+
+| ProdutoID | Produto | Categoria | Cor | CustoPadrao |
+|---|---|---|---|---|
+| 1 | Bicicleta de trilha | Bicicletas | Preta | 800 |
+| 2 | Bicicleta urbana | Bicicletas | Vermelha | 640 |
+| 3 | Capacete | Acessórios | Vermelha | 20 |
+| 4 | Camiseta | Roupas | Preta | 30 |
+| 5 | Garrafa | Acessórios | Azul | 5 |
+
+A dimensão `Territorio`:
+
+| TerritorioID | Territorio | Regiao |
+|---|---|---|
+| 1 | Santos | Sudeste |
+| 2 | Curitiba | Sul |
+| 3 | Recife | Nordeste |
+
+Repare que `Vendas` não tem nomes. Ela tem chaves, que apontam para as dimensões, e números. O nome "Bicicleta de trilha" está escrito uma vez, embora tenha sido vendida duas.
 
 ## O grão: o que é uma linha?
 
-**Grão** é o que cada linha da tabela fato representa. Defina em uma frase antes de criar qualquer coisa. Aqui: "uma linha por item de pedido".
+**Grão** é o que cada linha da tabela fato representa. Ele se define em uma frase, antes de qualquer coluna. Aqui: "uma linha por item de pedido". Por isso o pedido 101 ocupa duas linhas.
 
-O grão decide quais colunas podem entrar. Quantidade e valor do item, sim. O frete não: ele é do pedido inteiro, e se repetiria em cada item.
+O grão decide que colunas podem entrar. Quantidade e valor do item, sim. O frete não: ele é do pedido inteiro e se repetiria em cada item.
 
-## Por que não uma tabela única
+O teste de cada coluna é perguntar: "este valor pertence a **uma linha** deste grão?". Se ele pertence a algo maior, como o pedido, a área ou o ano, somar vai contar em dobro.
 
-**Totais errados.** `SubTotal` pertence ao pedido. Em uma tabela no grão do item, somar essa coluna dá 2.596.470.456,68, cerca de 24 vezes o valor certo, 109.846.381,40.
+## O que dá errado com a tabela única
 
-**Peso.** O nome da categoria se repetiria em 121 mil linhas. Na dimensão, ele aparece uma vez por produto.
+**Os totais inflam.** Suponha que cada item traga também o subtotal do pedido:
 
-**Mais de um fato.** Quando entrar uma tabela de metas ou de devoluções, as duas compartilham as mesmas dimensões. Com tabela única, não há onde ligar.
+| ItemID | PedidoID | ValorVenda | SubTotalDoPedido |
+|---|---|---|---|
+| 1 | 101 | 1.000 | 1.100 |
+| 2 | 101 | 100 | 1.100 |
+| 3 | 102 | 800 | 800 |
+| 4 | 103 | 100 | 300 |
+| 5 | 103 | 200 | 300 |
+| 6 | 104 | 1.000 | 1.000 |
+| 7 | 105 | 800 | 800 |
+| **Soma** | | **4.000** | **5.400** |
 
-**Itens que não venderam.** O AdventureWorks tem 504 produtos e só 266 foram vendidos. Na tabela única, os outros 238 não existem, e a pergunta "o que está parado?" fica sem resposta.
+Os pedidos 101 e 103 têm dois itens cada, então o subtotal deles entrou duas vezes. O excesso é 1.100 + 300 = 1.400. É o mesmo defeito que leva o AdventureWorks de 110 milhões a 2,6 bilhões.
 
-## Montar o fato de vendas
+**O que não vendeu some.** A Garrafa existe no cadastro e não aparece em nenhuma venda. Em uma tabela única, ela não teria linha nenhuma, e a pergunta "o que está parado?" ficaria sem resposta.
 
-O valor está em `Sales.SalesOrderDetail`, e a data, o cliente e o território estão em `Sales.SalesOrderHeader`. Crie uma consulta em branco, abra o **Editor Avançado** e cole:
+**Não há onde ligar um segundo fato.** Quando entrar uma tabela de metas ou de devoluções, ela pode usar as mesmas dimensões. Com a tabela única, seria preciso repetir tudo.
 
-```m
-let
-    Fonte = Sql.Database("localhost", "AdventureWorks2025"),
-    Itens = Fonte{[Schema = "Sales", Item = "SalesOrderDetail"]}[Data],
-    ItensColunas = Table.SelectColumns(
-        Itens,
-        {"SalesOrderID", "SalesOrderDetailID", "ProductID", "OrderQty", "UnitPrice", "LineTotal"}
-    ),
-    Pedidos = Fonte{[Schema = "Sales", Item = "SalesOrderHeader"]}[Data],
-    PedidosColunas = Table.SelectColumns(
-        Pedidos,
-        {"SalesOrderID", "OrderDate", "ShipDate", "CustomerID", "TerritoryID"}
-    ),
-    // Cada item encontra exatamente um pedido, então a junção não multiplica linhas
-    Juntas = Table.NestedJoin(ItensColunas, {"SalesOrderID"}, PedidosColunas, {"SalesOrderID"}, "Pedido", JoinKind.Inner),
-    Expandida = Table.ExpandTableColumn(Juntas, "Pedido", {"OrderDate", "ShipDate", "CustomerID", "TerritoryID"}),
-    // Só a data: a hora atrapalharia o relacionamento com o calendário
-    Tipos = Table.TransformColumnTypes(Expandida, {{"OrderDate", type date}, {"ShipDate", type date}}),
-    Nomes = Table.RenameColumns(
-        Tipos,
-        {
-            {"SalesOrderID", "PedidoID"},
-            {"SalesOrderDetailID", "ItemID"},
-            {"ProductID", "ProdutoID"},
-            {"OrderQty", "Quantidade"},
-            {"UnitPrice", "PrecoUnitario"},
-            {"LineTotal", "ValorVenda"},
-            {"OrderDate", "DataPedido"},
-            {"ShipDate", "DataEnvio"},
-            {"CustomerID", "ClienteID"},
-            {"TerritoryID", "TerritorioID"}
-        }
-    )
-in
-    Nomes
-```
+**O peso aumenta.** Em 7 linhas não faz diferença. Em milhões, repetir o nome da categoria em cada venda ocupa memória à toa.
 
-Chame a consulta de `Vendas`. O cliente e o território entram só como chave. Os nomes ficam nas dimensões.
+## Várias tabelas do banco, uma dimensão
 
-## Montar a dimensão de produto
+No banco, o produto costuma apontar para a subcategoria, que aponta para a categoria. No modelo, as três viram uma tabela só. A forma em sequência se chama **floco de neve**. Ela funciona, mas obriga o filtro a atravessar mais ligações e espalha os campos por três lugares.
 
-No banco, o produto aponta para a subcategoria, que aponta para a categoria. No modelo, as três viram uma tabela:
+A união é feita no Power Query, com o mesmo raciocínio do `LEFT JOIN`:
 
-```m
-let
-    Fonte = Sql.Database("localhost", "AdventureWorks2025"),
-    Produtos = Table.SelectColumns(
-        Fonte{[Schema = "Production", Item = "Product"]}[Data],
-        {"ProductID", "Name", "Color", "StandardCost", "ListPrice", "ProductSubcategoryID"}
-    ),
-    Subcategorias = Table.SelectColumns(
-        Fonte{[Schema = "Production", Item = "ProductSubcategory"]}[Data],
-        {"ProductSubcategoryID", "ProductCategoryID", "Name"}
-    ),
-    Categorias = Table.SelectColumns(
-        Fonte{[Schema = "Production", Item = "ProductCategory"]}[Data],
-        {"ProductCategoryID", "Name"}
-    ),
-    // LeftOuter mantém os produtos sem subcategoria
-    ComSub = Table.NestedJoin(Produtos, {"ProductSubcategoryID"}, Subcategorias, {"ProductSubcategoryID"}, "S", JoinKind.LeftOuter),
-    AbreSub = Table.ExpandTableColumn(ComSub, "S", {"ProductCategoryID", "Name"}, {"ProductCategoryID", "Subcategoria"}),
-    ComCat = Table.NestedJoin(AbreSub, {"ProductCategoryID"}, Categorias, {"ProductCategoryID"}, "C", JoinKind.LeftOuter),
-    AbreCat = Table.ExpandTableColumn(ComCat, "C", {"Name"}, {"Categoria"}),
-    Colunas = Table.SelectColumns(
-        AbreCat,
-        {"ProductID", "Name", "Subcategoria", "Categoria", "Color", "StandardCost", "ListPrice"}
-    ),
-    Nomes = Table.RenameColumns(
-        Colunas,
-        {{"ProductID", "ProdutoID"}, {"Name", "Produto"}, {"Color", "Cor"}, {"StandardCost", "CustoPadrao"}, {"ListPrice", "PrecoLista"}}
-    ),
-    SemVazios = Table.ReplaceValue(Nomes, null, "Sem classificação", Replacer.ReplaceValue, {"Subcategoria", "Categoria"}),
-    CorPreenchida = Table.ReplaceValue(SemVazios, null, "Sem cor", Replacer.ReplaceValue, {"Cor"})
-in
-    CorPreenchida
-```
+| Junção | Produto sem subcategoria |
+|---|---|
+| Externa esquerda (`JoinKind.LeftOuter`) | Fica, com a subcategoria nula, que pode virar `Sem classificação` |
+| Interna (`JoinKind.Inner`) | Some da dimensão, e as vendas dele ficam sem dono |
 
-Repare que é o mesmo raciocínio do `LEFT JOIN`: com junção interna, os 209 produtos sem subcategoria sumiriam. Se você fez a consulta `Produto` da aula anterior, substitua o código dela por este.
+## Confusões comuns
 
-`Territorio` e `Cliente` são simples e ficam para o exercício. O calendário começa na próxima aula e fica completo na aula 7.
+**"Tem número, então é fato."** `CustoPadrao` é número e está na dimensão, porque descreve o produto. Somar os custos do cadastro não responde a nenhuma pergunta. O que define o fato é registrar um acontecimento.
 
-## Erros comuns
+**"Ponho uma linha de total por pedido, para facilitar."** Linhas de item e linhas de total na mesma tabela fazem qualquer soma contar duas vezes. Um fato, um grão.
 
-**Colocar números na dimensão e somar.** `PrecoLista` descreve o produto. Somar preços de lista não responde a pergunta nenhuma. Quantidade e valor vendidos vêm do fato.
+**"A dimensão pode ter o produto repetido, um por preço."** A chave precisa ser única na dimensão. Se `ProdutoID` aparece duas vezes, a ligação da próxima aula deixa de ser de um para muitos.
 
-**Misturar grãos no mesmo fato.** Linhas de item e linhas de total do pedido na mesma tabela fazem qualquer soma contar duas vezes. Um fato, um grão.
-
-**Dimensão com chave repetida.** Se `Produto` tiver o mesmo `ProdutoID` duas vezes, o relacionamento da próxima aula não será de um para muitos. Confira com **Distribuição de colunas**: distintos e exclusivos precisam ser iguais ao total de linhas.
-
-**Trazer coluna "por via das dúvidas".** Cada coluna pesa no arquivo e polui a lista de campos. É fácil acrescentar depois.
+**"Trago todas as colunas, por garantia."** Cada coluna pesa e polui a lista de campos. Acrescentar depois é fácil.
 
 ## O que levar daqui
 
 - Fato registra acontecimentos e guarda números. Dimensão descreve e serve para filtrar e agrupar.
-- Escreva o grão em uma frase antes de montar o fato, e só aceite colunas desse grão.
-- Tabela única repete valores e infla somas sem avisar.
-- Junte produto, subcategoria e categoria em uma dimensão só.
-- Confira linhas e total contra o banco antes de desenhar qualquer gráfico.
+- O grão se escreve em uma frase, e só entram colunas que pertencem a ele.
+- A tabela única repete valores e infla somas sem avisar.
+- Produto, subcategoria e categoria viram uma dimensão só, com junção à esquerda.

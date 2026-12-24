@@ -34,6 +34,9 @@ const LINGUAGENS = new Set(
   'sql js jsx ts tsx json bash html css yaml python dax powerfx m http text diff powershell xml'.split(' '),
 );
 const TEXTO_PROVISORIO = /(?<!\p{L})(TODO|FIXME|XXX|[Ll]orem ipsum|[Ee]m breve|[Ii]nserir aqui)(?!\p{L})|\[([Ii]nserir|[Nn]ome|[Ll]ink|url|URL)[^\]]*\](?!\()/u;
+/** Sinais de que a aula virou manual de instalação. Só avisa: o termo pode aparecer em uma explicação. */
+const MONTAGEM_DE_AMBIENTE =
+  /(?<!\p{L})(instale|npm (?:install|i|create|init)|npx |brew install|winget|pip install|crie (?:uma|a sua|sua) conta|baixe o instalador|peça ao mentor|envie ao mentor)(?!\p{L})/iu;
 const EMOJI = /\p{Extended_Pictographic}/u;
 
 interface Relatorio {
@@ -59,7 +62,7 @@ function conferirAula(aula: AulaLida, { erros, avisos }: Relatorio): void {
   const tudo = [corpo, aula.resumo, ...aula.objetivos, JSON.stringify(aula.exercicios)].join('\n');
 
   const palavras = contarPalavras(corpo);
-  const minimo = aula.tipo === 'projeto' ? 250 : 450;
+  const minimo = aula.tipo === 'projeto' ? 600 : 450;
   if (palavras < minimo) erro(`o texto tem ${palavras} palavras; o mínimo é ${minimo}.`);
   if (palavras > 1900) aviso(`o texto tem ${palavras} palavras; considere dividir ou enxugar.`);
 
@@ -87,13 +90,21 @@ function conferirAula(aula: AulaLida, { erros, avisos }: Relatorio): void {
   if (provisorio) erro(`texto provisório: "${provisorio[0]}".`);
   if (EMOJI.test(tudo.replace(/[©®™↔↕↖↗↘↙▶◀✔✓✗✖]/gu, ''))) erro('não use emojis.');
 
+  const montagem = MONTAGEM_DE_AMBIENTE.exec([corpo, JSON.stringify(aula.exercicios)].join('\n'));
+  if (montagem) aviso(`"${montagem[0].trim()}" parece montagem de ambiente; a aula é para estudar, sem instalar nada.`);
+
+  const perguntas = aula.exercicios.filter((e) => e.tipo === 'quiz');
+  const minimoPerguntas = aula.tipo === 'projeto' ? 8 : 5;
+  if (perguntas.length < minimoPerguntas) erro(`a aula tem ${perguntas.length} perguntas; o mínimo é ${minimoPerguntas}.`);
+  if (perguntas.some((p) => p.opcoes.length < 3)) erro('há pergunta com menos de 3 opções.');
+  if (perguntas.length < aula.exercicios.length) erro('há exercício prático; a validação é feita só com perguntas.');
+  if (aula.tipo === 'projeto' && !aula.titulo.startsWith('Estudo de caso: ')) erro('o título deve começar com "Estudo de caso: ".');
+
   if (aula.tipo === 'aula') {
     if (aula.objetivos.length < 2) erro('defina pelo menos 2 objetivos.');
     if (aula.videos.length === 0) erro('falta pelo menos 1 vídeo.');
     else if (!aula.videos.some((v) => v.idioma === 'pt')) aviso('nenhum vídeo em português.');
     if (aula.referencias.length < 2) erro('faltam referências; use pelo menos 2.');
-    if (aula.exercicios.filter((e) => e.tipo === 'quiz').length < 2) erro('faltam perguntas; use pelo menos 2.');
-    if (!aula.exercicios.some((e) => e.tipo === 'pratico')) erro('falta um exercício prático com solução.');
   }
   if (!aula.referencias.some((r) => r.tipo === 'documentacao')) erro('falta uma referência de documentação.');
 

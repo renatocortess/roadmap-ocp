@@ -15,4 +15,4 @@ termosPesquisa:
   - "JSON column formatting SharePoint"
 trilha:
   titulo: "Da primeira lista à fonte de dados"
-  descricao: "Entenda sites, listas e bibliotecas, modele colunas do jeito certo, controle quem vê o quê e prepare a lista \"Solicitações\", que será usada nos módulos de Power Apps e Power Automate."
+  descricao: "Entenda sites, listas e bibliotecas, saiba escolher o tipo de cada coluna, explicar quem vê o quê e prever o que acontece quando a lista cresce ou alimenta um aplicativo. Ao final, você analisa a lista \"Solicitações\", que volta como exemplo nos módulos de Power Apps e Power Automate."

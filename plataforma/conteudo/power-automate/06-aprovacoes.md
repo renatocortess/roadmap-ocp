@@ -1,13 +1,13 @@
 ---
 titulo: Aprovações com Teams e e-mail
-resumo: Pedir uma aprovação, agir conforme a resposta e decidir o que acontece quando ninguém responde.
+resumo: Entender como um fluxo espera uma decisão, escolher o tipo de aprovação e prever o que acontece quando ninguém responde.
 nivel: intermediario
 tipo: aula
-duracaoMin: 120
+duracaoMin: 65
 objetivos:
-  - Configurar a ação Iniciar e aguardar uma aprovação
+  - Explicar o que acontece com a execução enquanto a aprovação está pendente
   - Escolher o tipo de aprovação conforme a regra de negócio
-  - Tratar aprovação, rejeição e falta de resposta em caminhos separados
+  - Prever o caminho seguido em caso de aprovação, recusa e falta de resposta
   - Explicar o que o limite de 30 dias muda no desenho do fluxo
 videos:
   - youtubeId: "3_ttekdUs1Q"
@@ -15,11 +15,11 @@ videos:
     canal: "Disruptivos na Prática"
     idioma: pt
     duracaoSeg: 1758
-    descricao: "Constrói uma aprovação com SharePoint e Teams, gravada em 2025. Vai além da aula ao usar vários aprovadores em sequência. Assista depois de fazer o exemplo com um aprovador."
+    descricao: "Mostra uma aprovação com SharePoint e Teams funcionando, gravada em 2025. Vai além da aula ao usar vários aprovadores em sequência. Assista depois de ler o exemplo com um aprovador."
 referencias:
   - titulo: Introdução às aprovações
     url: https://learn.microsoft.com/pt-br/power-automate/get-started-approvals
-    descricao: Tipos de aprovação, pré-requisitos e onde responder.
+    descricao: Tipos de aprovação e os lugares onde a pessoa pode responder.
     tipo: documentacao
   - titulo: Principais cenários com aprovações
     url: https://learn.microsoft.com/pt-br/power-automate/approvals-howto
@@ -27,11 +27,15 @@ referencias:
     tipo: documentacao
   - titulo: Conector Aprovações
     url: https://learn.microsoft.com/pt-br/connectors/approvals/
-    descricao: Limitações conhecidas, formato do destinatário e saídas de cada ação.
+    descricao: Limitações conhecidas e saídas de cada ação.
     tipo: documentacao
+  - titulo: Criar fluxos de aprovação com o Power Automate
+    url: https://learn.microsoft.com/pt-br/training/modules/build-approval-flows/
+    descricao: Módulo em português do Microsoft Learn com simulações clicáveis no navegador, que mostram a tela sem precisar de um ambiente, e um teste no fim.
+    tipo: ferramenta
 exercicios:
   - tipo: quiz
-    enunciado: "Uma compra precisa do aval do gestor **e** do financeiro. Se um deles recusar, ela para na hora. Qual tipo de aprovação usar?"
+    enunciado: "Uma compra precisa do aval do gestor **e** do financeiro. Se um deles recusar, ela para na hora. Qual tipo de aprovação traduz essa regra?"
     opcoes:
       - texto: "Aprovar/Rejeitar – Responder primeiro"
         explicacao: "A primeira resposta encerra o pedido. Bastaria o gestor aprovar para a compra seguir sem o financeiro."
@@ -39,140 +43,201 @@ exercicios:
         correta: true
         explicacao: "O pedido só é aprovado com a concordância de todos, e uma única rejeição já o encerra."
       - texto: "Respostas personalizadas – Aguardar todas as respostas"
-        explicacao: "Esse tipo espera todas as respostas, mesmo depois de uma recusa, e obriga você a interpretar o conjunto."
+        explicacao: "Esse tipo espera todo mundo responder, mesmo depois de uma recusa, e o fluxo ainda teria de interpretar o conjunto."
+      - texto: "Duas aprovações \"Responder primeiro\" ao mesmo tempo, uma para cada pessoa"
+        explicacao: "Uma recusa em uma delas não encerra a outra. A regra pede que tudo pare."
   - tipo: quiz
-    enunciado: "O fluxo tem uma **Condição** que testa se o Resultado é igual a `approve`. Todas as solicitações aprovadas caem no caminho False. Qual é a causa?"
-    opcoes:
-      - texto: "O Resultado só fica disponível depois de 30 dias."
-        explicacao: "Ele fica disponível assim que a aprovação termina, e a Condição só roda depois disso."
-      - texto: "A aprovação foi respondida pelo Teams, e o fluxo só lê respostas de e-mail."
-        explicacao: "A resposta vale por qualquer canal: Teams, Outlook ou portal."
-      - texto: "O valor é `Approve`, com inicial maiúscula."
-        correta: true
-        explicacao: "As respostas diferenciam maiúsculas de minúsculas. Confira o valor exato nas saídas da execução, em vez de digitar de memória."
-  - tipo: quiz
-    enunciado: "Uma aprovação com tempo limite `P3D` não foi respondida. As ações seguintes estão com a configuração padrão. O que acontece?"
-    opcoes:
-      - texto: "Elas são ignoradas, e a execução termina com falha."
-        correta: true
-        explicacao: "Por padrão, uma ação só roda se a anterior teve êxito. Para reagir à falta de resposta, marque também \"atingiu o tempo limite\" em **Executar após**."
-      - texto: "Elas rodam com o Resultado igual a `Reject`."
-        explicacao: "Falta de resposta não é recusa. O Resultado fica sem valor."
-      - texto: "O fluxo envia o pedido outra vez."
-        explicacao: "Não há reenvio automático. Se você quer um lembrete, precisa construí-lo."
-  - tipo: pratico
     enunciado: |
-      Monte o exemplo da aula com você como aprovador. Execute três vezes: aprove uma, recuse outra com um comentário e deixe a terceira sem resposta, com o tempo limite em `PT5M` (cinco minutos).
+      Leia o trecho do fluxo:
 
-      Está pronto quando as três execuções terminarem com êxito, cada uma por um caminho diferente do Switch, e a recusa mostrar o seu comentário no e-mail.
-    solucao: |
-      Pontos que costumam travar:
+      ```text
+      1. Atualizar item             Status = "Em análise"
+      2. Iniciar e aguardar uma aprovação
+      3. Enviar um email (V2)       "Recebemos sua solicitação"
+      ```
 
-      - A ação de aprovação se chama `Pedir_aprovacao`, e a expressão usa esse nome.
-      - O tempo limite fica em **Configurações** da ação de aprovação, e não na do Switch.
-      - No Switch, em **Executar após**, estão marcados "com êxito" e "atingiu o tempo limite".
+      Quando o solicitante recebe o e-mail da etapa 3?
+    opcoes:
+      - texto: "Logo depois de criar o pedido, porque a aprovação corre em paralelo."
+        explicacao: "As etapas estão em sequência. Releia o que a ação de aprovação faz com a execução."
+      - texto: "Ao mesmo tempo que o gestor recebe o pedido de aprovação."
+        explicacao: "Enviar o pedido é só o começo da etapa 2. Ela ainda não terminou nesse momento."
+      - texto: "Depois que o gestor responder."
+        correta: true
+        explicacao: "A etapa 2 pausa a execução até a resposta. Um aviso de recebimento deveria vir antes dela."
+      - texto: "Só se o gestor aprovar."
+        explicacao: "Uma recusa também conclui a etapa 2 com êxito, e a etapa 3 rodaria do mesmo jeito."
+  - tipo: quiz
+    enunciado: "Uma **Condição** testa se o Resultado da aprovação é igual a `approve`. Todas as solicitações aprovadas seguem pelo caminho False. Qual é a causa?"
+    opcoes:
+      - texto: "O valor devolvido é `Approve`, com inicial maiúscula."
+        correta: true
+        explicacao: "A comparação diferencia maiúsculas de minúsculas. O valor exato aparece nas saídas da etapa, no histórico."
+      - texto: "O Resultado só fica disponível no fim dos 30 dias."
+        explicacao: "Ele fica disponível assim que a aprovação termina, e a Condição só roda depois disso."
+      - texto: "A resposta veio pelo Teams, e o fluxo só lê respostas de e-mail."
+        explicacao: "A resposta vale por qualquer canal: Teams, Outlook ou portal."
+      - texto: "O valor vem em português, como `Aprovado`."
+        explicacao: "O idioma da tela não muda o valor interno, que fica em inglês. O detalhe é outro."
+  - tipo: quiz
+    enunciado: "Uma aprovação com tempo limite de três dias não foi respondida. A etapa seguinte está com a configuração padrão. O que acontece?"
+    opcoes:
+      - texto: "Ela roda, com o Resultado igual a `Reject`."
+        explicacao: "Falta de resposta não é recusa. O Resultado fica sem valor."
+      - texto: "O pedido é enviado outra vez ao aprovador."
+        explicacao: "Não há reenvio automático. Um lembrete precisa ser desenhado no fluxo."
+      - texto: "A execução continua esperando até completar 30 dias."
+        explicacao: "O tempo limite da ação vence antes e encerra a espera."
+      - texto: "Ela é ignorada, e a execução termina com falha."
+        correta: true
+        explicacao: "Por padrão, uma ação só roda se a anterior teve êxito. Para reagir à falta de resposta, a etapa seguinte precisa aceitar também o status de tempo limite atingido."
+  - tipo: quiz
+    enunciado: |
+      No fluxo da aula, o Switch avalia:
 
       ```text
       coalesce(outputs('Pedir_aprovacao')?['body/outcome'], 'Sem resposta')
       ```
 
-      Na recusa, o comentário vem da primeira resposta:
-
-      ```text
-      first(outputs('Pedir_aprovacao')?['body/responses'])?['comments']
-      ```
-
-      Se a terceira execução terminou com falha, o Switch foi ignorado: volte ao **Executar após**. Ao terminar, troque `PT5M` pelo prazo real.
+      O gestor recusou com o comentário "Fora do orçamento". Qual caso é executado?
+    opcoes:
+      - texto: "`Sem resposta`, porque a solicitação não foi aprovada."
+        explicacao: "Esse caso cobre a ausência de decisão. Aqui houve uma."
+      - texto: "`Reject`"
+        correta: true
+        explicacao: "O Resultado veio preenchido, então o `coalesce` devolve ele mesmo. O comentário fica em outro campo, dentro das respostas."
+      - texto: "`Fora do orçamento`"
+        explicacao: "Esse é o comentário. O Resultado guarda a decisão, e não o texto digitado."
+      - texto: "Padrão, porque a recusa traz um comentário junto."
+        explicacao: "O comentário não altera o valor do Resultado, que combina com um dos casos previstos."
+  - tipo: quiz
+    enunciado: "Uma área quer dar 45 dias para o aprovador responder. O que isso significa para o fluxo?"
+    opcoes:
+      - texto: "Basta definir o tempo limite da ação em 45 dias."
+        explicacao: "O tempo limite da ação não estica a duração máxima da execução, que é menor que isso."
+      - texto: "Basta usar uma licença premium, que retira o limite de duração."
+        explicacao: "A licença muda outros limites. A duração máxima de uma execução vale para todas."
+      - texto: "Uma execução só não basta. O processo precisa ser dividido, por exemplo com um segundo pedido."
+        correta: true
+        explicacao: "Uma execução dura no máximo 30 dias, incluindo a espera. Um prazo maior pede outra execução ou uma regra de escalonamento antes disso."
 ---
 
 "Aprovado, pode seguir." A frase está em algum e-mail de três semanas atrás, ou no chat, ou foi dita no corredor. Quando alguém pergunta quem autorizou a compra, ninguém acha. Um fluxo de aprovação registra quem respondeu, quando e com qual comentário, e ainda dispara o próximo passo.
 
-## O que a ação de aprovação faz
+## A execução para e espera
 
 A ação **Iniciar e aguardar uma aprovação** (Start and wait for an approval) envia o pedido e **pausa a execução** até a resposta. As etapas seguintes só rodam depois.
 
-O pedido chega ao aprovador em três lugares: em um e-mail do Outlook com botões, no aplicativo **Aprovações** do Teams e na página **Aprovações** do portal. Ele responde onde preferir, e a resposta vale para todos. O aplicativo móvel do Power Automate foi descontinuado em agosto de 2026, então no celular o caminho é o Teams ou o Outlook.
+```text
+10/12 09:00  Pedido enviado ao gestor        execução em andamento
+10/12 a 12/12                                execução parada, esperando
+12/12 16:40  Gestor responde "Aprovar"       a etapa seguinte começa
+```
 
-O conector é padrão. As aprovações ficam guardadas no Dataverse, o banco de dados da plataforma. No ambiente padrão isso é preparado sozinho. Em outros ambientes, o primeiro uso pode depender de um administrador.
+O pedido chega ao aprovador em três lugares: em um e-mail do Outlook com botões, no aplicativo **Aprovações** do Teams e na página **Aprovações** do portal. Ele responde onde preferir, e a resposta vale para todos.
 
-## Escolher o tipo conforme a regra
+O conector é padrão. O registro das aprovações fica no Dataverse, o banco de dados da plataforma.
+
+## O tipo de aprovação traduz a regra
 
 | Tipo | Quando termina |
 |---|---|
 | Aprovar/Rejeitar – Todos devem aprovar | Quando todos aprovam, ou na primeira rejeição |
 | Aprovar/Rejeitar – Responder primeiro | Na primeira resposta de qualquer pessoa |
-| Respostas personalizadas | Conforme a opção: uma resposta ou todas, com botões que você define |
+| Respostas personalizadas | Conforme a opção: uma resposta ou todas, com botões definidos por quem criou |
 | Aprovação sequencial | Depois de passar por cada etapa, em ordem |
 
-Com um único aprovador, use "Responder primeiro". Para vários, separe os endereços com ponto e vírgula em **Atribuído a**.
+Com Ana e Bruno como aprovadores, a mesma sequência de respostas leva a finais diferentes:
 
-## Exemplo completo: aprovar, recusar ou ficar sem resposta
+| O que aconteceu | Todos devem aprovar | Responder primeiro |
+|---|---|---|
+| Ana aprova, Bruno ainda não respondeu | Continua esperando | Aprovado |
+| Ana recusa, Bruno ainda não respondeu | Recusado | Recusado |
+| Ana aprova, depois Bruno recusa | Recusado | Aprovado (a resposta do Bruno nem chega a contar) |
 
-1. Crie um fluxo instantâneo chamado `Estudo - Aprovação`, com uma entrada de texto `Título`.
-2. Adicione **Iniciar e aguardar uma aprovação** e renomeie a ação para `Pedir_aprovacao`.
-3. Preencha:
-   - **Tipo de aprovação**: Aprovar/Rejeitar – Responder primeiro
-   - **Título**: `Solicitação:` seguido da entrada `Título`
-   - **Atribuído a**: o seu e-mail
-   - **Detalhes**: o que a pessoa precisa para decidir sem abrir outro sistema
-4. Nas **Configurações** da ação, em **Tempo limite da ação**, escreva `P3D`. Esse é o formato ISO 8601 para durações: `P3D` são três dias, `PT5M` são cinco minutos.
-5. Adicione um **Switch**. No valor, use a expressão:
+A escolha não é técnica. Ela sai da frase de quem pediu o fluxo: "precisa dos dois" ou "qualquer um dos dois resolve".
+
+## Três finais, e não dois
+
+É comum desenhar só o "sim" e o "não". Falta o terceiro: ninguém respondeu. Este fluxo cobre os três:
 
 ```text
-coalesce(outputs('Pedir_aprovacao')?['body/outcome'], 'Sem resposta')
+Gatilho: Acionar um fluxo manualmente (entrada: Título)
+  1. Iniciar e aguardar uma aprovação  "Pedir_aprovacao"
+       tipo: Responder primeiro
+       tempo limite: P3D
+  2. Switch sobre
+       coalesce(outputs('Pedir_aprovacao')?['body/outcome'], 'Sem resposta')
+       executar após: com êxito OU tempo limite atingido
+         caso "Approve"       → e-mail: pedido aprovado
+         caso "Reject"        → e-mail: pedido recusado, com o comentário
+         caso "Sem resposta"  → e-mail: ninguém respondeu no prazo
 ```
 
-6. Nas **Configurações** do Switch, em **Executar após** (Run after), abra `Pedir_aprovacao` e marque "com êxito" e "atingiu o tempo limite".
-7. Crie três casos, cada um com **Enviar um email (V2)** para você:
-   - `Approve`: pedido aprovado
-   - `Reject`: pedido recusado, com o comentário
-   - `Sem resposta`: ninguém respondeu no prazo
-8. Salve e teste.
+`P3D` é o formato ISO 8601 para durações: três dias. `PT5M` seriam cinco minutos. O **Resultado** (outcome) é o campo que traz a decisão.
 
-A expressão do passo 5 junta os três destinos. Quando há resposta, o **Resultado** (outcome) traz `Approve` ou `Reject`. Quando o prazo vence, ele vem nulo, e o `coalesce` coloca `Sem resposta` no lugar.
+| O que o gestor fez | Status da etapa 1 | Resultado | Valor do Switch |
+|---|---|---|---|
+| Aprovou | Com êxito | `Approve` | `Approve` |
+| Recusou | Com êxito | `Reject` | `Reject` |
+| Não respondeu em 3 dias | Tempo limite atingido | nulo | `Sem resposta` |
 
-O passo 6 é o que permite chegar ao terceiro caso. Sem ele, o Switch seria ignorado quando o tempo acabasse.
+Duas peças fazem a terceira linha funcionar. O `coalesce` troca o nulo por um texto que o Switch reconhece. E a configuração **Executar após** (Run after) autoriza o Switch a rodar mesmo quando a etapa anterior estourou o tempo. Sem ela, o Switch seria ignorado e a execução terminaria em falha, porque o padrão é continuar só após êxito.
 
-Os valores `Approve` e `Reject` ficam em inglês mesmo com a tela em português. Confira nas saídas da sua primeira execução, porque as respostas diferenciam maiúsculas.
+Repare também na segunda linha: uma recusa é uma etapa **com êxito**. A ação fez o trabalho dela, que era obter uma decisão.
+
+Os valores `Approve` e `Reject` ficam em inglês mesmo com a tela em português, e a comparação diferencia maiúsculas. `approve` não combina com `Approve`.
 
 ## Quem respondeu e o que disse
 
-Uma aprovação pode ter várias respostas, por isso **Respostas** é uma lista. Se você escolher um campo dela no conteúdo dinâmico, o designer cria um **Aplicar a cada**. Com um único aprovador, dá para pegar a primeira resposta direto:
+Uma aprovação pode ter várias respostas, por isso **Respostas** é uma lista:
 
-```text
-first(outputs('Pedir_aprovacao')?['body/responses'])?['responder/displayName']
+```json
+{
+  "outcome": "Reject",
+  "responses": [
+    { "responder": { "displayName": "Bruno" }, "comments": "Fora do orçamento" }
+  ]
+}
 ```
 
-Se esse caminho vier vazio, abra as saídas da ação no histórico e siga os nomes que aparecem lá. As datas da aprovação vêm em UTC. Para exibi-las, converta como na aula 3.
+Com um único aprovador, `first` pega a primeira resposta direto, sem laço:
+
+```text
+first(outputs('Pedir_aprovacao')?['body/responses'])?['comments']
+→ Fora do orçamento
+```
+
+As datas da aprovação vêm em UTC, como todas as outras do Power Automate.
 
 ## Quando ninguém responde
 
-Uma execução dura no máximo **30 dias**, incluindo o tempo parado na aprovação. Depois disso, as etapas pendentes expiram. Se você não fizer nada, a solicitação fica esquecida com o status `Em análise`.
+Uma execução dura no máximo **30 dias**, incluindo o tempo parado na aprovação. Depois disso, as etapas pendentes expiram. Se o fluxo não prevê nada, a solicitação fica esquecida com o status `Em análise`.
 
-Defina um prazo menor e um destino para ele. As opções comuns:
+Por isso se define um prazo menor e um destino para ele:
 
-- **Avisar o responsável** pelo processo, que cobra pessoalmente.
-- **Escalar**, enviando uma nova aprovação para outra pessoa.
-- **Lembrar** o aprovador e abrir um novo prazo.
+| Destino | O que faz | Bom quando |
+|---|---|---|
+| Avisar o responsável pelo processo | Uma pessoa cobra a resposta | Há poucos pedidos |
+| Escalar | Envia uma nova aprovação a outra pessoa | O prazo é importante, e existe um substituto |
+| Lembrar | Avisa o mesmo aprovador e abre novo prazo | O atraso costuma ser só esquecimento |
 
-Qual delas adotar é uma decisão da área, e não sua. Leve a pergunta ao mentor e à pessoa que pediu o fluxo.
+Qual delas adotar é uma decisão da área, e não de quem monta o fluxo.
 
-## Erros comuns
+## Confusões comuns
 
 **Tratar falta de resposta como recusa.** São situações diferentes, e quem pediu merece saber qual aconteceu.
 
-**Aprovador que saiu de férias.** Quem recebeu pode **reatribuir** o pedido, na página **Aprovações**. Quem criou não pode reatribuir, mas pode cancelar.
+**Colocar o aviso de recebimento depois da aprovação.** Como a execução para, o "recebemos seu pedido" chegaria dias depois, junto com a decisão.
 
-**Detalhes com formatação elaborada.** O campo aceita Markdown, mas o aplicativo Aprovações do Teams não mostra a formatação. Escreva de um jeito que se leia bem como texto simples.
+**Esperar que o pedido saia em nome do solicitante.** O criador do fluxo sempre aparece nos detalhes. O nome do solicitante precisa estar no texto.
 
-**Esperar que o pedido saia em nome do solicitante.** O criador do fluxo sempre aparece nos detalhes. Por isso, coloque o nome do solicitante no texto.
-
-**Editar o fluxo com aprovações pendentes.** Não conte com a mudança valendo para pedidos já enviados. Teste com um item novo e acompanhe os antigos até o fim.
+**Achar que quem criou o fluxo pode trocar o aprovador.** Quem recebeu o pedido pode **reatribuir** a outra pessoa. Quem criou só pode cancelar.
 
 ## O que levar daqui
 
 - **Iniciar e aguardar uma aprovação** pausa a execução até a resposta.
-- O tipo de aprovação traduz a regra de negócio: todos, o primeiro ou em sequência.
+- O tipo de aprovação traduz a regra: todos, o primeiro ou em sequência.
 - Existem três finais: aprovado, recusado e sem resposta.
-- Tempo limite e **Executar após** tratam a falta de resposta.
+- Tempo limite, **Executar após** e `coalesce` tratam juntos a falta de resposta.
 - Nenhuma execução passa de 30 dias.

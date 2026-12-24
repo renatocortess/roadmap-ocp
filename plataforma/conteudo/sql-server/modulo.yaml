@@ -3,9 +3,9 @@ titulo: SQL Server
 sigla: SQL
 subtitulo: Banco relacional
 descricao: >-
-  É onde mora boa parte dos dados estruturados. Quase tudo que você construir (app, fluxo,
-  relatório ou API) vai ler ou gravar aqui. Por isso SQL é a habilidade com mais retorno de
-  toda a jornada: aprendida uma vez, serve para Power BI, Databricks, Power Apps e Node.js.
+  É onde mora boa parte dos dados estruturados. Quase todo app, fluxo, relatório ou API lê ou
+  grava aqui. Por isso SQL é a habilidade com mais retorno de toda a jornada: aprendida uma
+  vez, serve para Power BI, Databricks, Power Apps e Node.js.
 area: fontes
 periodo: Semanas 2–3
 ordem: 3
@@ -23,5 +23,5 @@ termosPesquisa:
 trilha:
   titulo: Do primeiro SELECT ao plano de execução
   descricao: >-
-    Comece preparando o ambiente com um banco de exemplo, aprenda a ler, juntar e resumir
-    dados, e termine alterando dados com segurança e entendendo por que uma consulta fica lenta.
+    Entenda como um banco relacional é organizado, aprenda a ler, juntar e resumir dados, e
+    termine sabendo como uma alteração é feita com segurança e por que uma consulta fica lenta.

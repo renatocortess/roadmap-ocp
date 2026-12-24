@@ -1,27 +1,27 @@
 ---
 titulo: Galerias e formulários
-resumo: Listar registros em uma galeria e usar formulários para ver, criar e editar itens da lista Solicitações.
+resumo: Entender como a galeria lista registros, como ela se liga ao formulário e o que acontece quando alguém cria, edita ou falha ao salvar.
 nivel: basico
 tipo: aula
-duracaoMin: 120
+duracaoMin: 65
 objetivos:
-  - Mostrar registros de uma lista em uma galeria
-  - Ligar a galeria a um formulário por meio da propriedade Selected
-  - Criar e editar registros com NewForm, EditForm e SubmitForm
-  - Mostrar ao usuário se a gravação deu certo ou falhou
+  - Prever o que uma galeria mostra a partir das propriedades Items e ThisItem
+  - Explicar o papel da propriedade Selected
+  - Diferenciar os modos de um formulário e o efeito de SubmitForm em cada um
+  - Escolher onde colocar o que acontece depois de salvar
 videos:
   - youtubeId: "0mJ4EaIo0As"
     titulo: "[Power Apps] Aprenda a Editar Dados com Formulários e Galerias"
     canal: "Karine Lago"
     idioma: pt
     duracaoSeg: 1854
-    descricao: "Liga galeria e formulário com Selected, ViewForm, EditForm, NewForm e SubmitForm, exatamente o caminho desta aula. É de 2022; o estúdio mudou de aparência, as funções não."
+    descricao: "Liga galeria e formulário com Selected, ViewForm, EditForm, NewForm e SubmitForm, exatamente o caminho desta aula. É de 2022; o editor mudou de aparência, as funções não."
   - youtubeId: "V3pUyGXCelw"
     titulo: "Power Apps - Como Criar um App de Cadastro do Zero"
     canal: "Bruno Rogatto"
     idioma: pt
     duracaoSeg: 1073
-    descricao: "Monta um app de cadastro completo. Bom para rever a sequência inteira depois de fazer o exemplo da aula."
+    descricao: "Mostra um app de cadastro completo, do começo ao fim. Bom para ver a sequência inteira funcionando depois de ler a aula."
 referencias:
   - titulo: Compreender formulários em aplicativos de tela
     url: https://learn.microsoft.com/pt-br/power-apps/maker/canvas-apps/working-with-forms
@@ -35,188 +35,212 @@ referencias:
     url: https://learn.microsoft.com/pt-br/power-apps/maker/canvas-apps/controls/control-gallery
     descricao: Propriedades e limitações da galeria.
     tipo: documentacao
+  - titulo: Microsoft Learn - Fórmulas com tabelas e registros
+    url: https://learn.microsoft.com/pt-br/training/modules/author-basic-formula-tables-records-powerapps/
+    descricao: Módulo em português, no navegador, sobre a diferença entre tabela e registro. Leia "Registros e tabelas" e "Filtrar sua tabela", pule o exercício prático e responda à "Avaliação do módulo". Entrar com uma conta gratuita só é preciso para registrar o resultado.
+    tipo: ferramenta
 exercicios:
   - tipo: quiz
-    enunciado: "A pessoa toca em **Nova solicitação** e o formulário abre com os dados do último item visto. Ao salvar, esse item é alterado. O que faltou?"
+    enunciado: |
+      A lista Solicitações tem estes itens:
+
+      | ID | Título | Data |
+      |---|---|---|
+      | 1 | Trocar monitor | 02/03/2026 |
+      | 2 | Comprar cadeiras | 03/03/2026 |
+      | 3 | Nota fiscal em atraso | 05/03/2026 |
+      | 4 | Trocar teclado | 09/03/2026 |
+
+      A propriedade `Items` da galeria é `Sort(Solicitações; Data; SortOrder.Descending)`. A pessoa toca na **segunda** linha. O que devolve `galSolicitacoes.Selected.Título`?
     opcoes:
-      - texto: "Chamar `ResetForm(frmSolicitacao)` antes de abrir a tela."
-        explicacao: "`ResetForm` descarta alterações e deixa o formulário no modo de edição. Ele continuaria apontando para o item selecionado."
+      - texto: "`Comprar cadeiras`"
+        explicacao: "Esse é o segundo item na ordem da lista. A galeria mostra os registros na ordem que `Items` define."
+      - texto: "`Trocar teclado`"
+        explicacao: "Esse item é o mais recente. Confira em que linha ele aparece."
+      - texto: "`Nota fiscal em atraso`"
+        correta: true
+        explicacao: "Da data mais recente para a mais antiga, a ordem é teclado, nota fiscal, cadeiras e monitor. `Selected` guarda o registro da linha tocada."
+      - texto: "Os quatro títulos, porque `Selected` aponta para a galeria inteira."
+        explicacao: "`Selected` é um registro só. A tabela com todos fica em `Items`."
+  - tipo: quiz
+    enunciado: "A pessoa toca em **Nova solicitação**, e o formulário abre com os dados do último item visto. Ao salvar, esse item é alterado. O que faltou no botão?"
+    opcoes:
       - texto: "Chamar `NewForm(frmSolicitacao)` antes de abrir a tela."
         correta: true
-        explicacao: "`NewForm` põe o formulário no modo de criação. Nesse modo, a propriedade `Item` é ignorada e `SubmitForm` cria um registro."
-      - texto: "Chamar `Refresh(Solicitações)` antes de abrir a tela."
-        explicacao: "`Refresh` busca dados atualizados na lista. O modo do formulário não muda."
+        explicacao: "`NewForm` põe o formulário no modo de criação. Nesse modo, a propriedade `Item` é ignorada, e `SubmitForm` cria um registro."
+      - texto: "Chamar `ResetForm(frmSolicitacao)` antes de abrir a tela."
+        explicacao: "`ResetForm` descarta alterações, mas o formulário continua apontando para o item selecionado."
+      - texto: "Chamar `EditForm(frmSolicitacao)` antes de abrir a tela."
+        explicacao: "Esse é o modo em que o formulário já está, e é por isso que ele altera o item existente."
+      - texto: "Chamar `SubmitForm(frmSolicitacao)` antes de abrir a tela."
+        explicacao: "`SubmitForm` pede a gravação. Chamado antes, ele gravaria o que já estava no formulário."
   - tipo: quiz
     enunciado: "Onde colocar `Back()` para que a tela só feche se a gravação der certo?"
     opcoes:
-      - texto: "No `OnSelect` do botão, depois de `SubmitForm(frmSolicitacao);;`."
-        explicacao: "A segunda ação roda mesmo que a primeira falhe. A tela fecharia e a pessoa perderia a mensagem de erro."
+      - texto: "No `OnSelect` do botão, logo depois de `SubmitForm(frmSolicitacao);;`."
+        explicacao: "A segunda ação roda mesmo que a primeira falhe. A tela fecharia, e a pessoa perderia a mensagem de erro."
       - texto: "Na propriedade `OnVisible` da tela do formulário."
         explicacao: "`OnVisible` roda ao entrar na tela. A pessoa seria mandada de volta sem preencher nada."
+      - texto: "Na propriedade `OnFailure` do formulário."
+        explicacao: "Essa propriedade roda no caso contrário ao que se quer."
       - texto: "Na propriedade `OnSuccess` do formulário."
         correta: true
-        explicacao: "`OnSuccess` só roda depois que a fonte de dados confirma a gravação. Em caso de falha, roda `OnFailure`."
+        explicacao: "`OnSuccess` só roda depois que a fonte de dados confirma a gravação."
   - tipo: quiz
-    enunciado: "Dentro da galeria, um rótulo tem `Text` igual a `ThisItem.Status` e aparece com erro. Como corrigir, se Status é uma coluna de escolha?"
+    enunciado: "Status é uma coluna de escolha. Dentro da galeria, um rótulo com `Text` igual a `ThisItem.Status` dá erro. Como corrigir?"
     opcoes:
+      - texto: "Usar `Text(ThisItem.Status)`."
+        explicacao: "`Text` converte números e datas. Ele não sabe qual campo do registro mostrar."
       - texto: "Usar `ThisItem.Status.Value`."
         correta: true
         explicacao: "Uma coluna de escolha chega como um registro. O texto da opção está no campo `Value`."
-      - texto: "Usar `Text(ThisItem.Status)`."
-        explicacao: "`Text` converte números e datas. Ele não sabe qual campo do registro você quer mostrar."
+      - texto: "Usar `ThisItem.Status.DisplayName`."
+        explicacao: "Esse campo existe em outro tipo de coluna. Reveja qual campo cada tipo oferece."
       - texto: "Usar `galSolicitacoes.Selected.Status`."
-        explicacao: "Isso apontaria para o item selecionado em todas as linhas, e ainda faltaria o campo `Value`."
-  - tipo: pratico
-    enunciado: |
-      Sobre o exemplo da aula, acrescente a edição:
-
-      - Na tela de detalhe, um botão **Editar** abre `telaFormulario` com os dados do item.
-      - Na tela do formulário, um botão **Cancelar** descarta as mudanças e volta.
-      - O título da tela mostra "Nova solicitação" ou "Editar solicitação", conforme o caso.
-
-      Está pronto quando você editar um título, cancelar e ver o valor antigo; editar de novo, salvar e encontrar o valor novo na lista do SharePoint, sem item duplicado.
-    solucao: |
-      `OnSelect` do botão Editar:
-
-      ```powerfx
-      EditForm(frmSolicitacao);;
-      Navigate(telaFormulario)
-      ```
-
-      `OnSelect` do botão Cancelar:
-
-      ```powerfx
-      ResetForm(frmSolicitacao);;
-      Back()
-      ```
-
-      `Text` do rótulo de título:
-
-      ```powerfx
-      If(
-          frmSolicitacao.Mode = FormMode.New;
-          "Nova solicitação";
-          "Editar solicitação"
-      )
-      ```
-
-      O mesmo formulário serve aos dois casos, porque o modo decide se `SubmitForm` cria ou altera. Se apareceu um item duplicado, o formulário estava no modo de criação: confira se o botão Editar chama `EditForm` antes de navegar.
+        explicacao: "Todas as linhas mostrariam o item selecionado, e o valor continuaria sendo um registro."
+  - tipo: quiz
+    enunciado: "Área é obrigatória e ficou vazia. A pessoa toca em Salvar, que executa `SubmitForm(frmSolicitacao)`. O que acontece?"
+    opcoes:
+      - texto: "O item é criado sem a área, e a lista mostra o campo em branco."
+        explicacao: "`SubmitForm` confere os campos obrigatórios antes de enviar qualquer coisa."
+      - texto: "O formulário é limpo, para a pessoa começar de novo."
+        explicacao: "Uma falha não apaga o que foi digitado. O modo do formulário também não muda."
+      - texto: "Nada é gravado, `OnFailure` roda, e os campos continuam preenchidos."
+        correta: true
+        explicacao: "A validação barra o envio. A pessoa vê o erro, completa o campo e tenta de novo."
+      - texto: "O item é criado, e `OnFailure` avisa que falta a área."
+        explicacao: "`OnFailure` indica que a gravação não aconteceu. As duas coisas não ocorrem juntas."
+  - tipo: quiz
+    enunciado: "Logo depois de criar uma solicitação com sucesso, um menu abre a tela do formulário só com `Navigate(telaFormulario)`. Em que modo o formulário aparece?"
+    opcoes:
+      - texto: "Criação, porque foi o último modo usado."
+        explicacao: "Foi o último modo pedido, mas uma gravação com sucesso muda o modo do formulário."
+      - texto: "Somente leitura, porque o registro já foi salvo."
+        explicacao: "Esse modo só entra em cena quando alguém chama `ViewForm`."
+      - texto: "Edição, porque ele volta a esse modo depois de gravar."
+        correta: true
+        explicacao: "Depois do sucesso em modo de criação, o formulário passa para edição. Por isso `NewForm` precisa ser chamado toda vez que alguém for criar."
+      - texto: "Nenhum, porque navegar reinicia o formulário."
+        explicacao: "Navegar não reinicia nada. Os controles de uma tela mantêm o estado."
 ---
 
-A maioria dos aplicativos de negócio repete quatro movimentos: ver a lista, abrir um item, criar e corrigir. No Power Apps, dois controles dão conta disso. A **galeria** mostra muitos registros, e o **formulário** trabalha com um só.
+A maioria dos aplicativos de negócio repete quatro movimentos: ver a lista, abrir um item, criar e corrigir. No Power Apps, dois controles dão conta disso. A **galeria** mostra muitos registros, e o **formulário** trabalha com um só. Os defeitos mais comuns nascem no caminho entre os dois.
 
-## Conectar a lista e mostrar na galeria
+## Tabela, registro e campo
 
-Use o app da aula anterior. À esquerda, abra **Dados > Adicionar dados**, procure **SharePoint**, escolha o site e marque a lista "Solicitações". A partir daí, `Solicitações` é uma tabela que você pode citar nas fórmulas.
+Três palavras aparecem em toda fórmula de dados:
 
-Em `telaLista`, insira uma galeria vertical em branco, chame de `galSolicitacoes` e defina `Items`:
+- **Tabela**: o conjunto. `Solicitações` é a lista inteira do SharePoint.
+- **Registro**: uma linha, com todos os seus campos.
+- **Campo**: um valor dentro da linha, como o Título.
+
+A galeria recebe uma tabela. O formulário recebe um registro. Trocar um pelo outro é um erro de tipo, e o editor recusa.
+
+## A galeria repete um modelo
+
+A propriedade `Items` diz qual tabela a galeria mostra e em que ordem:
 
 ```powerfx
 Sort(Solicitações; Data; SortOrder.Descending)
 ```
 
-Selecione a primeira linha da galeria, que é o **modelo**. O que você desenha nela se repete em todas. Insira três rótulos, com estas propriedades `Text`:
+Com estes três itens na lista:
 
-```powerfx
-ThisItem.Título
-```
+| ID | Título | Solicitante | Status | Data |
+|---|---|---|---|---|
+| 1 | Trocar monitor | Ana | Aberta | 02/03/2026 |
+| 2 | Comprar cadeiras | Bruno | Em análise | 03/03/2026 |
+| 3 | Nota fiscal em atraso | Carla | Aberta | 05/03/2026 |
 
-```powerfx
-ThisItem.Status.Value
-```
+a galeria mostra o 3, depois o 2, depois o 1. A lista no SharePoint não muda de ordem: `Sort` devolve uma tabela nova.
 
-```powerfx
-ThisItem.Solicitante.DisplayName
-```
+A primeira linha da galeria é o **modelo**. O que se desenha nela se repete em todas. Dentro do modelo, `ThisItem` é o registro da linha:
 
-`ThisItem` é o registro da linha. Status é uma coluna de escolha e Solicitante é uma coluna de pessoa, então cada uma chega como um **registro**, um pacote de campos. Você precisa dizer qual campo quer: `Value` para escolha e pesquisa, `DisplayName` ou `Email` para pessoa.
+| Fórmula no rótulo | Na linha do item 2 |
+|---|---|
+| `ThisItem.Título` | Comprar cadeiras |
+| `ThisItem.Status.Value` | Em análise |
+| `ThisItem.Solicitante.DisplayName` | Bruno |
 
-O nome da primeira coluna depende do idioma do site: pode aparecer como `Título` ou `Title`. Use o que o preenchimento automático mostrar.
+Por que `.Value` e `.DisplayName`? Status é uma coluna de escolha, e Solicitante é uma coluna de pessoa. Cada uma chega como um registro, um pacote de campos, e é preciso dizer qual deles mostrar. Escolha e pesquisa usam `Value`. Pessoa usa `DisplayName` ou `Email`. Texto, número e data são valores simples e não precisam disso.
 
-## Selected liga a galeria ao detalhe
+## Selected liga a lista ao detalhe
 
-Quando alguém toca em uma linha, a galeria guarda o registro em `galSolicitacoes.Selected`. É essa propriedade que conecta as telas.
+Quando alguém toca em uma linha, a galeria guarda aquele registro em `galSolicitacoes.Selected`. As outras telas leem dali.
 
-No `OnSelect` da galeria:
+A tela de detalhe tem um formulário de exibição com duas propriedades:
 
-```powerfx
-Navigate(telaDetalhe; ScreenTransition.Cover)
-```
+- `DataSource`, a fonte: `Solicitações`.
+- `Item`, o registro a mostrar: `galSolicitacoes.Selected`.
 
-Em `telaDetalhe`, insira um **Formulário de exibição** e defina `DataSource` como `Solicitações` e `Item` como:
+Ninguém copia dados de uma tela para a outra. O formulário aponta para a seleção, e quando ela muda, ele muda junto.
 
-```powerfx
-galSolicitacoes.Selected
-```
+## O modo decide o que o formulário faz
 
-O formulário cria um **cartão** (card) para cada campo. Em **Editar campos**, escolha quais aparecem e em que ordem.
+O **formulário de edição** serve para criar e para alterar. O que muda é o **modo**:
 
-## Criar um registro com o formulário de edição
+| Função | Modo | O que aparece | Efeito de `SubmitForm` |
+|---|---|---|---|
+| `NewForm` | Criação | Valores padrão; `Item` é ignorado | Cria um registro |
+| `EditForm` | Edição | O registro de `Item` | Altera o registro |
+| `ViewForm` | Somente leitura | O registro de `Item` | Nenhum |
 
-Crie `telaFormulario`, insira um **Formulário de edição** e chame de `frmSolicitacao`. O `DataSource` é `Solicitações`, e o `Item` é `galSolicitacoes.Selected`. Deixe os campos Título, Solicitante, Data e Área. O Status fica de fora, porque a lista já usa `Aberta` como valor padrão.
-
-O formulário tem três **modos**:
-
-| Função | Modo | Efeito de `SubmitForm` |
-|---|---|---|
-| `NewForm` | Criação, com valores padrão | Cria um registro |
-| `EditForm` | Edição do registro em `Item` | Altera o registro |
-| `ViewForm` | Somente leitura | Nenhum |
-
-No botão "Nova solicitação" da lista, prepare o modo antes de abrir a tela:
+O botão "Nova solicitação" prepara o modo e só depois abre a tela:
 
 ```powerfx
 NewForm(frmSolicitacao);;
 Navigate(telaFormulario)
 ```
 
-No botão Salvar, o `OnSelect` só pede a gravação:
+O botão "Editar" faz o mesmo com `EditForm`. O formulário é um só, e o título da tela pode ler o modo:
+
+```powerfx
+If(frmSolicitacao.Mode = FormMode.New; "Nova solicitação"; "Editar solicitação")
+```
+
+Um detalhe causa muita confusão: depois de criar com sucesso, o formulário volta sozinho para o modo de edição. Quem confia no "último modo usado" acaba alterando um item no lugar de criar outro.
+
+`ResetForm` descarta o que a pessoa digitou. É o que faz o botão Cancelar, seguido de `Back()`. Se o formulário estava em criação, ele também volta para edição.
+
+## Salvar é um pedido, e a resposta vem depois
+
+O botão Salvar só pede a gravação:
 
 ```powerfx
 SubmitForm(frmSolicitacao)
 ```
 
-O que vem depois depende do resultado, e por isso mora em duas propriedades do próprio formulário. Em `OnSuccess`:
+Primeiro, `SubmitForm` confere os campos obrigatórios. Se estiver tudo certo, envia os dados à fonte. O que vem depois depende do resultado, e por isso mora em duas propriedades do formulário:
 
-```powerfx
-Notify("Solicitação salva"; NotificationType.Success);;
-Back()
-```
+| Propriedade | Quando roda | Fórmula do exemplo |
+|---|---|---|
+| `OnSuccess` | A fonte confirmou | `Notify("Solicitação salva"; NotificationType.Success);; Back()` |
+| `OnFailure` | A validação ou a gravação falhou | `Notify(frmSolicitacao.Error; NotificationType.Error)` |
 
-Em `OnFailure`:
+Acompanhe uma tentativa que falha e depois dá certo:
 
-```powerfx
-Notify(frmSolicitacao.Error; NotificationType.Error)
-```
+| Passo | O que acontece | Modo |
+|---|---|---|
+| Toque em Nova solicitação | Campos vazios | Criação |
+| Salvar sem a Área | `OnFailure` mostra o erro, e o texto digitado fica | Criação |
+| Preencher a Área e salvar | O item é criado, `OnSuccess` avisa e volta | Edição |
 
-`SubmitForm` valida os campos obrigatórios antes de gravar. Se algo falta, nada vai para o SharePoint, `OnFailure` roda e a pessoa continua na tela com o que digitou.
+## Confusões comuns
 
-Teste: aperte F5, crie uma solicitação e abra a lista no SharePoint. O item precisa estar lá com Status `Aberta`. A mensagem na tela não substitui essa conferência.
+**Navegar no botão Salvar.** Em `SubmitForm(frmSolicitacao);; Back()`, a segunda ação não espera nem pergunta se a primeira deu certo. A tela fecha com erro e tudo.
 
-Se quiser evitar dois toques seguidos em Salvar, desative o botão enquanto não há nada para enviar. Na propriedade `DisplayMode`:
+**Confiar na mensagem, e não na lista.** "Solicitação salva" escrito no `OnSelect` do botão aparece até quando nada foi gravado. A mensagem de sucesso só diz a verdade em `OnSuccess`.
 
-```powerfx
-If(frmSolicitacao.Unsaved; DisplayMode.Edit; DisplayMode.Disabled)
-```
+**O formulário vazio com "Nenhum item a exibir".** Ele está em modo de edição, sem registro em `Item`. Falta uma seleção na galeria ou a chamada a `NewForm`.
 
-## Erros comuns
+**Usar `ThisItem` fora da galeria.** Ele só existe dentro de cada linha. Nas outras telas, quem guarda o registro é `Selected`.
 
-**O formulário aparece vazio com "Nenhum item a exibir".** Ele está no modo de edição sem um registro em `Item`. Chame `NewForm` para criar, ou selecione uma linha.
-
-**Navegar no botão Salvar.** Em `SubmitForm(frm);; Back()`, a tela fecha mesmo com erro. Deixe a navegação em `OnSuccess`.
-
-**Esquecer de trocar o modo.** Depois de uma gravação bem-sucedida, o formulário volta sozinho para o modo de edição. Chame `NewForm` toda vez que for criar.
-
-**Cartão bloqueado.** Para mudar certas propriedades de um cartão, selecione-o e use **Desbloquear para alterar propriedades** na guia **Avançado**. Faça isso só quando precisar: desbloqueado, ele deixa de acompanhar ajustes automáticos.
-
-**Coluna nova não aparece.** O app guarda uma cópia da estrutura da lista. Em **Dados**, abra os três pontos da fonte e escolha **Atualizar**.
-
-**Usar formulário dentro de uma galeria.** Não é suportado. O formulário fica na tela ou em um contêiner.
+**Colocar um formulário dentro da galeria.** Não é suportado. A galeria repete o modelo, e o formulário trabalha com um registro só.
 
 ## O que levar daqui
 
-- A galeria mostra vários registros, e o formulário trabalha com um.
+- A galeria recebe uma tabela, e o formulário recebe um registro.
 - `galeria.Selected` é o elo entre a lista e o detalhe.
 - Escolha e pesquisa usam `.Value`. Pessoa usa `.DisplayName` ou `.Email`.
-- Defina o modo com `NewForm` ou `EditForm` antes de abrir o formulário.
-- O que acontece depois de salvar fica em `OnSuccess` e `OnFailure`.
+- O modo decide se `SubmitForm` cria ou altera, e ele volta para edição depois de criar.
+- O que depende do resultado fica em `OnSuccess` e `OnFailure`.

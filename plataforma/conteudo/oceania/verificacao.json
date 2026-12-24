@@ -2,6 +2,9 @@
   "https://cloud.google.com/discover/what-is-prompt-engineering?hl=pt-br": {
     "verificadoEm": "2026-12-23"
   },
+  "https://dbfiddle.uk/": {
+    "verificadoEm": "2026-12-24"
+  },
   "https://developers.google.com/machine-learning/crash-course/llm?hl=pt-br": {
     "verificadoEm": "2026-12-23"
   },
@@ -29,13 +32,13 @@
   "https://learn.microsoft.com/pt-br/dax/calculate-function-dax": {
     "verificadoEm": "2026-12-23"
   },
+  "https://learn.microsoft.com/pt-br/dax/divide-function-dax": {
+    "verificadoEm": "2026-12-24"
+  },
   "https://learn.microsoft.com/pt-br/dax/keepfilters-function-dax": {
     "verificadoEm": "2026-12-23"
   },
   "https://learn.microsoft.com/pt-br/dotnet/ai/conceptual/how-genai-and-llms-work": {
-    "verificadoEm": "2026-12-23"
-  },
-  "https://learn.microsoft.com/pt-br/dotnet/ai/conceptual/understanding-tokens": {
     "verificadoEm": "2026-12-23"
   },
   "https://learn.microsoft.com/pt-br/microsoft-copilot-studio/azure-openai-human-review": {
@@ -50,8 +53,11 @@
   "https://learn.microsoft.com/pt-br/sql/t-sql/queries/from-transact-sql": {
     "verificadoEm": "2026-12-23"
   },
-  "https://learn.microsoft.com/pt-br/training/modules/fundamentals-generative-ai/6-writing-prompts": {
-    "verificadoEm": "2026-12-23"
+  "https://learn.microsoft.com/pt-br/training/modules/fundamentals-generative-ai/": {
+    "verificadoEm": "2026-12-24"
+  },
+  "https://learnprompting.org/pt/docs/prompt_hacking/injection": {
+    "verificadoEm": "2026-12-24"
   },
   "https://platform.claude.com/docs/pt-BR/about-claude/models/choosing-a-model": {
     "verificadoEm": "2026-12-23"
@@ -68,11 +74,20 @@
   "https://platform.claude.com/docs/pt-BR/test-and-evaluate/strengthen-guardrails/reduce-hallucinations": {
     "verificadoEm": "2026-12-23"
   },
+  "https://sqlbolt.com/lesson/select_queries_with_outer_joins": {
+    "verificadoEm": "2026-12-24"
+  },
+  "https://tiktokenizer.vercel.app/": {
+    "verificadoEm": "2026-12-24"
+  },
   "https://www.gov.br/anpd/pt-br/assuntos/noticias/ia-generativa-e-tema-do-3o-volume-da-serie-radar-tecnologico-da-anpd": {
     "verificadoEm": "2026-12-23"
   },
   "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm": {
     "verificadoEm": "2026-12-23"
+  },
+  "https://www.promptingguide.ai/pt/introduction/examples": {
+    "verificadoEm": "2026-12-24"
   },
   "https://www.youtube.com/watch?v=4ljgdjj2izQ": {
     "verificadoEm": "2026-12-23"

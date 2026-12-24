@@ -1,192 +1,242 @@
 ---
-titulo: "Integrar lista, app, fluxo e relatório"
-resumo: Ligar as entregas dos módulos em uma ordem segura, testando cada ligação antes de passar à próxima.
+titulo: "Integração: como as seis peças trabalham juntas"
+resumo: Seguir uma solicitação por lista, app, fluxo, banco, API e relatório, e localizar em qual ligação uma falha aconteceu.
 nivel: intermediario
 tipo: aula
-duracaoMin: 180
+duracaoMin: 90
 objetivos:
-  - Seguir uma ordem de integração em que cada passo pode ser testado sozinho
-  - Ligar o app e o fluxo pela lista, sem aprovações em dobro
-  - Conectar o Power BI à lista do SharePoint e modelar os status
-  - Localizar em qual ligação uma falha aconteceu
+  - Descrever o caminho de uma solicitação e o atraso de cada ligação
+  - Explicar por que cada dado precisa ter um único dono
+  - Prever o efeito de repetir uma gravação com e sem chave de correspondência
+  - Localizar em qual ligação uma falha aconteceu, comparando as peças
 videos:
   - youtubeId: "0e3jS1_lSFg"
     titulo: "Como Criar Apps no Power Apps e Integrar ao Power BI! + Power Automate para atualizar seu dataset"
     canal: "Rudimar | Microsoft MVP"
     idioma: pt
     duracaoSeg: 2848
-    descricao: "Junta as três ferramentas em um exemplo só. O cenário é outro e a gravação é de 2022, mas ajuda a ver como uma peça passa o trabalho para a outra."
+    descricao: "Junta as três ferramentas em um exemplo só. O cenário é outro e a gravação é de 2022, mas ajuda a ver como uma peça passa o trabalho para a outra. Assista reparando em quem grava e em quem só lê."
 referencias:
+  - titulo: Conector do SQL Server
+    url: https://learn.microsoft.com/pt-br/connectors/sql/
+    descricao: O que um fluxo consegue fazer com um banco local, inclusive chamar procedimentos, e os limites por gateway.
+    tipo: documentacao
   - titulo: Conector de lista do SharePoint Online no Power Query
     url: https://learn.microsoft.com/pt-br/power-query/connectors/sharepoint-online-list
-    descricao: Como informar o endereço do site, autenticar e escolher a implementação 2.0.
+    descricao: Como o Power BI leria a lista direto, a alternativa que o caso descartou.
     tipo: documentacao
   - titulo: Referências de conexão em uma solução
     url: https://learn.microsoft.com/pt-br/power-apps/maker/data-platform/create-connection-reference
     descricao: Como o app e o fluxo guardam a ligação com cada conector sem prender à conta de quem criou.
     tipo: documentacao
-  - titulo: Configurar a atualização agendada
-    url: https://learn.microsoft.com/pt-br/power-bi/connect-data/refresh-scheduled-refresh
-    descricao: Para manter o relatório em dia depois de publicado.
-    tipo: documentacao
 exercicios:
   - tipo: quiz
-    enunciado: "Depois da integração, o gestor recebe **dois** pedidos de aprovação para cada solicitação. Qual é a causa mais provável?"
+    enunciado: |
+      A mesma solicitação aparece assim em quatro lugares:
+
+      | Lista | Banco | API | Relatório |
+      |---|---|---|---|
+      | `Aprovada` | `Em análise` | `Em análise` | `Em análise` |
+
+      Em qual ligação está a falha?
     opcoes:
-      - texto: "O app chama um fluxo, e o gatilho da lista dispara outro."
+      - texto: "Entre o banco e a API, que devolveu um valor antigo."
+        explicacao: "A API mostra exatamente o que está no banco. Ela está certa em relação à sua fonte."
+      - texto: "Entre o fluxo e o banco, na gravação da decisão."
         correta: true
-        explicacao: "São duas portas de entrada para a mesma aprovação. Escolha uma. Neste projeto, a recomendada é o gatilho da lista."
-      - texto: "O relatório do Power BI está atualizando a lista a cada carga agendada."
-        explicacao: "O Power BI só lê a lista. A atualização dele não cria nem altera itens."
-      - texto: "O status começa como `Aberta`."
-        explicacao: "Esse é o valor esperado, e é ele que faz a aprovação começar uma vez."
+        explicacao: "A lista já tem a decisão, e o banco não. O fluxo atualizou a primeira e falhou na segunda. API e relatório só repetem o que o banco diz."
+      - texto: "Entre o app e a lista, na criação do pedido."
+        explicacao: "O pedido chegou à lista e foi aprovado. Essa ligação funcionou no começo."
+      - texto: "Entre o banco e o relatório, que não foi atualizado."
+        explicacao: "Mesmo atualizado, o relatório mostraria o valor do banco. Procure a primeira peça que diverge."
   - tipo: quiz
-    enunciado: "A solicitação foi aprovada, a lista mostra `Aprovada`, mas o relatório publicado ainda mostra `Em análise`. O que verificar primeiro?"
+    enunciado: "Lista, banco e API mostram `Aprovada`. O relatório ainda mostra `Em análise`. O que verificar primeiro?"
     opcoes:
-      - texto: "Se o fluxo falhou na etapa de atualização do item."
-        explicacao: "A lista já está certa, então essa etapa funcionou."
-      - texto: "Se o app tem permissão de leitura."
-        explicacao: "O relatório não passa pelo app. Os dois leem a lista de forma independente."
-      - texto: "Se é preciso refazer o relacionamento entre as tabelas do modelo no Desktop."
-        explicacao: "Um relacionamento errado afetaria os totais, e não o status de um item recém-mudado."
       - texto: "Quando foi a última atualização do modelo."
         correta: true
-        explicacao: "Em modo Importar, o relatório mostra a cópia da última carga. Atualize e confira a data exibida na página."
+        explicacao: "O relatório importa uma cópia por dia. Uma decisão tomada depois da carga só aparece na próxima."
+      - texto: "Se o fluxo parou antes de avisar Ana."
+        explicacao: "Lista e banco já têm a decisão, então as gravações do fluxo funcionaram. O aviso não influi no relatório."
+      - texto: "Se o app tem permissão de leitura na lista."
+        explicacao: "O relatório não passa pelo app. As duas peças leem fontes diferentes."
+      - texto: "Se a medida de contagem está com defeito."
+        explicacao: "O que está errado é o status de um item recente, e não uma soma."
   - tipo: quiz
-    enunciado: "Você vai trocar o nome da coluna `Área` da lista, com tudo já integrado. Qual é a atitude mais segura?"
-    opcoes:
-      - texto: "Trocar direto, porque as ferramentas acompanham o nome novo automaticamente em todas as peças."
-        explicacao: "O SharePoint tem um nome interno e um nome de exibição, e cada ferramenta usa um deles. Parte pode continuar funcionando, e parte não."
-      - texto: "Listar quem usa a coluna, trocar em teste e conferir cada peça."
-        correta: true
-        explicacao: "A lista é o contrato entre as peças. Mudar o contrato exige verificar todos os lados."
-      - texto: "Excluir a coluna e criar outra com o nome certo."
-        explicacao: "Os dados da coluna antiga se perderiam, e todas as ligações quebrariam de uma vez."
-  - tipo: pratico
     enunciado: |
-      Integre as quatro peças na ordem desta aula e faça uma solicitação percorrer o caminho inteiro. Registre em uma tabela o horário em que ela passou por cada etapa.
+      O fluxo grava no banco com este procedimento, e a rede falha logo depois da gravação. O Power Automate tenta de novo com os mesmos dados.
 
-      Está pronto quando **uma** solicitação criada no app gerar **um** pedido de aprovação, mudar de status na lista e aparecer com o status final no relatório, depois de atualizado.
-    solucao: |
-      Exemplo de registro (os seus horários serão outros):
+      ```sql
+      UPDATE dbo.Solicitacoes
+      SET Status = @Status, DecididaEm = @DecididaEm
+      WHERE IdLista = @IdLista;
 
-      | Etapa | Onde olhar | Horário | Resultado |
-      |---|---|---|---|
-      | Criação no app | Mensagem de sucesso | 10:02 | Salva |
-      | Item na lista | Lista "Solicitações" | 10:02 | Status `Aberta` |
-      | Início do fluxo | Histórico de execuções | 10:04 | Uma execução |
-      | Status intermediário | Lista | 10:04 | `Em análise` |
-      | Resposta do gestor | Teams | 10:09 | Aprovada, com comentário |
-      | Status final | Lista | 10:09 | `Aprovada` |
-      | Relatório | Página de visão geral | 10:15 | Contada em `Aprovada` após atualizar |
+      IF @@ROWCOUNT = 0
+          INSERT INTO dbo.Solicitacoes (IdLista, Titulo, Solicitante, Area, Status, CriadaEm, DecididaEm)
+          VALUES (@IdLista, @Titulo, @Solicitante, @Area, @Status, @CriadaEm, @DecididaEm);
+      ```
 
-      Guarde a tabela: ela entra no README e responde à pergunta "quanto tempo demora?".
-
-      Se o fluxo teve duas execuções, procure outro fluxo ligado à mesma lista ou uma chamada `.Run(` no app. Se não teve nenhuma, confira a condição de gatilho e se o Status chegou como `Aberta`.
+      Quantas linhas essa solicitação tem no fim?
+    opcoes:
+      - texto: "Duas, uma para cada tentativa."
+        explicacao: "Isso aconteceria com um `INSERT` sozinho. Veja o que a primeira instrução encontra na segunda tentativa."
+      - texto: "Nenhuma, porque a falha desfaz a gravação."
+        explicacao: "A falha veio depois da gravação. O que se perdeu foi a resposta, e não o dado."
+      - texto: "Uma."
+        correta: true
+        explicacao: "Na segunda tentativa, o `UPDATE` encontra a linha pelo `IdLista` e a atualiza com os mesmos valores. O `INSERT` nem roda."
+  - tipo: quiz
+    enunciado: "Depois da integração, Bruno passou a receber **dois** pedidos de aprovação por solicitação. Qual é a causa mais provável?"
+    opcoes:
+      - texto: "O relatório reenvia os itens à lista a cada carga."
+        explicacao: "O relatório só lê, e lê do banco. A carga dele não cria itens."
+      - texto: "O painel web consulta a API duas vezes."
+        explicacao: "Consultar não altera nada. Uma leitura repetida não gera aprovação."
+      - texto: "O Status começa como `Aberta` em vez de `Em análise`."
+        explicacao: "`Aberta` é o valor esperado, e é ele que faz a aprovação começar uma vez."
+      - texto: "O app chama um fluxo, e o gatilho da lista dispara outro."
+        correta: true
+        explicacao: "São duas portas de entrada para a mesma aprovação. O caso ficou só com o gatilho da lista."
+  - tipo: quiz
+    enunciado: "Um pedido criado em 30/11 às 22:30, em Brasília, foi contado em dezembro no relatório. O que explica isso?"
+    opcoes:
+      - texto: "O relatório usa a data da decisão, e não a da criação."
+        explicacao: "O volume é contado pela criação. Repare no horário do pedido e no fuso."
+      - texto: "A data foi gravada em UTC, em que já eram 01:30 de 01/12."
+        correta: true
+        explicacao: "UTC está três horas à frente de Brasília. A correção foi converter o horário no fluxo, antes de gravar."
+      - texto: "A lista arredonda horários depois das 22:00."
+        explicacao: "Nenhuma das peças arredonda datas. A diferença é de fuso."
+      - texto: "O calendário do modelo não tinha o mês de novembro."
+        explicacao: "Uma data sem par cairia em \"(Em branco)\", e não no mês seguinte."
+  - tipo: quiz
+    enunciado: "Alguém sugere um botão no app para o gestor mudar o Status direto na lista, mantendo o fluxo. Qual é o risco principal?"
+    opcoes:
+      - texto: "O app ficaria mais lento ao abrir a lista."
+        explicacao: "Um botão a mais não pesa nisso. Pense em quem passa a poder mudar o mesmo dado."
+      - texto: "A lista deixaria de aceitar a coluna de escolha."
+        explicacao: "A coluna continuaria igual. O problema é de responsabilidade, e não de tipo."
+      - texto: "O Status teria dois donos, e o banco poderia não saber da mudança."
+        correta: true
+        explicacao: "O fluxo é quem grava a cópia e avisa Ana. Uma mudança por fora dele deixa as peças discordando, sem que se saiba qual está certa."
 ---
 
-Separadas, as quatro peças funcionam. Juntas, o gestor recebe dois e-mails, o status não muda e o relatório mostra outro total. O problema raramente está em uma peça. Está na ligação entre elas, e só dá para achar a ligação ruim se você ligou uma de cada vez.
+Separadas, as seis peças funcionavam. Na primeira vez em que foram ligadas, o gestor recebeu dois pedidos, o banco ficou com linhas repetidas e o relatório mostrou outro total. O problema raramente estava em uma peça. Estava na **ligação** entre duas.
 
-## A lista é o contrato
+## O caminho de uma solicitação
 
-Todas as peças combinam o que existe na lista "Solicitações": nomes das colunas, tipos e valores de status. Antes de ligar qualquer coisa, confira:
+Ana pede um monitor novo. Este é o registro do pedido, com o horário em cada peça:
 
-| Coluna | Tipo | Quem grava | Quem lê |
+| Horário | Peça | O que aconteceu |
+|---|---|---|
+| 03/11, 10:02 | App e lista | Item 1 criado com Status `Aberta` |
+| 03/11, 10:04 | Fluxo | O gatilho dispara. Status vira `Em análise` |
+| 03/11, 10:04 | Banco | O fluxo grava a cópia, com `Em análise` |
+| 03/11, 10:05 | Teams | Bruno recebe o pedido de aprovação |
+| 04/11, 15:30 | Fluxo e lista | Bruno aprova. Status vira `Aprovada` |
+| 04/11, 15:30 | Banco | A cópia vira `Aprovada`, com `DecididaEm` preenchida |
+| 04/11, 15:31 | API e painel | O pedido sai da lista de pendências |
+| 05/11, 07:00 | Relatório | A carga do dia traz a decisão |
+
+Cada ligação tem o seu atraso. O gatilho leva alguns minutos, o painel lê na hora em que é aberto, e o relatório espera a próxima carga. Às 16:00 do dia 4, painel e relatório discordam, e **os dois estão funcionando**. Por isso, as duas telas mostram de quando é o dado.
+
+## O contrato entre as peças
+
+Para se entenderem, as peças precisam concordar em nomes, tipos e valores. O mesmo dado muda de nome pelo caminho:
+
+| Lista | Banco | API |
+|---|---|---|
+| ID | `IdLista` | não aparece |
+| Título | `Titulo` | `titulo` |
+| Solicitante (pessoa) | `Solicitante` (texto) | `solicitante` |
+| Área (pesquisa) | `Area` (texto) | `area` |
+| Status (escolha) | `Status` | `status` |
+| Criado (data e hora do sistema) | `CriadaEm` | `criadaEm` |
+| não existe | `DecididaEm` | não aparece |
+
+Duas armadilhas saíram dessa tabela.
+
+**O valor precisa ser idêntico.** Uma versão do fluxo gravava `Em analise`, sem acento. O banco recusou, porque a restrição `CHECK` só aceita os quatro valores combinados. O erro apareceu no primeiro teste. Sem a restrição, o relatório teria ganhado um quinto status.
+
+**Dois números de identificação.** O `id` que a API devolve é a chave do banco, gerada por ele. O ID da lista é outro:
+
+```json
+{
+  "id": 3,
+  "titulo": "Licença de software",
+  "solicitante": "Elisa",
+  "area": "TI",
+  "status": "Em análise",
+  "criadaEm": "2026-11-05T12:10:00.000Z"
+}
+```
+
+Na lista, esse pedido é o item 4, porque o item 2 era um teste e foi apagado antes de o banco entrar na solução. Quem procurou o item 3 achou outro pedido. A coluna `IdLista`, acrescentada à tabela, é a correspondência entre os dois.
+
+## Cada dado tem um dono
+
+| Dado | Quem grava | Quem só lê |
+|---|---|---|
+| Título, área, solicitante | App, na criação | Todos os outros |
+| Status | App na criação, e depois só o fluxo | Todos os outros |
+| Cópia no banco | Fluxo | API e relatório |
+
+A API do módulo Node.js também sabe criar solicitações, com `POST`. Neste caso, essa rota ficou desligada. Um pedido que nascesse no banco nunca passaria pela lista, e ninguém o aprovaria. A entrada tem uma porta só.
+
+A mesma ideia resolveu as aprovações em dobro. O app chamava o fluxo ao salvar, e o gatilho da lista disparava outro. Ficou só o gatilho, que atende também itens criados direto na lista.
+
+## Gravar duas vezes sem duplicar
+
+Redes falham, e o Power Automate tenta de novo. Se a primeira tentativa gravou e só a resposta se perdeu, a segunda grava outra vez. Com um `INSERT` simples, o resultado foi este:
+
+| Id | IdLista | Titulo | Status |
 |---|---|---|---|
-| Título | Texto | App | Todos |
-| Solicitante | Pessoa | App | Fluxo e relatório |
-| Área | Pesquisa em "Áreas" | App | Relatório |
-| Data | Data | App | Relatório |
-| Status | Escolha | App só na criação, depois o fluxo | Todos |
+| 1 | 1 | Monitor novo | Em análise |
+| 2 | 1 | Monitor novo | Em análise |
 
-Os valores de Status são `Aberta`, `Em análise`, `Aprovada` e `Recusada`, com o mesmo acento e a mesma maiúscula em todos os lugares. `Em analise` sem acento é outro valor.
+A correção foi um procedimento que procura pela chave antes de inserir:
 
-A coluna "Quem grava" evita conflito. Depois da criação, **só o fluxo muda o status**. Se o app também mudasse, ninguém saberia quem está certo.
+```sql
+UPDATE dbo.Solicitacoes
+SET Status = @Status, DecididaEm = @DecididaEm
+WHERE IdLista = @IdLista;
 
-## Uma ordem em que cada passo se testa
-
-1. **Lista e permissões.** Crie um item à mão, com outra conta. Se Ana não consegue criar direto na lista, também não conseguirá pelo app.
-2. **App com a lista.** Crie pelo app e veja o item chegar com Status `Aberta`. O fluxo ainda está **desligado**.
-3. **Fluxo com a lista.** Ligue o fluxo e crie um item **direto na lista**. Assim você testa o fluxo sem depender do app.
-4. **App, lista e fluxo.** Agora crie pelo app e acompanhe até o fim.
-5. **Relatório com a lista.** Conecte, modele e compare os totais.
-6. **Tudo junto.** Uma solicitação do começo ao fim, com horários anotados.
-
-Se o passo 4 falha e o 3 funcionou, o problema está entre o app e a lista. Essa certeza é o que a ordem compra.
-
-## Ligar o app ao fluxo pela lista
-
-Como no projeto do módulo Power Automate, a ligação é pela própria lista: o app salva o item, e o gatilho **Quando um item é criado** faz o resto. No app, confira três pontos:
-
-- o Status inicial é `Aberta`, porque a condição do gatilho depende disso;
-- não há nenhuma chamada `.Run(` para o mesmo fluxo, que duplicaria a aprovação;
-- a tela de detalhe tem um botão de atualizar:
-
-```powerfx
-Refresh('Solicitações')
+IF @@ROWCOUNT = 0   -- não havia linha para atualizar
+    INSERT INTO dbo.Solicitacoes (IdLista, Titulo, Solicitante, Area, Status, CriadaEm, DecididaEm)
+    VALUES (@IdLista, @Titulo, @Solicitante, @Area, @Status, @CriadaEm, @DecididaEm);
 ```
 
-O início não é instantâneo. Avise na mensagem de sucesso: "Pedido enviado. O gestor receberá em alguns minutos."
+Executado uma ou cinco vezes com os mesmos dados, o resultado é uma linha só. Essa propriedade se chama **idempotência**. A coluna `IdLista` recebeu também uma restrição `UNIQUE`, para que o banco recuse uma repetição que escape.
 
-## Ligar o relatório à lista
+## O pedido que mudou de mês
 
-1. No Power BI Desktop, **Obter dados > Lista do SharePoint Online**.
-2. Informe o endereço do **site**, e não o da lista: `https://contoso.sharepoint.com/sites/estudos`.
-3. Escolha a implementação **2.0** e entre com a conta da organização.
-4. Marque "Solicitações" e "Áreas" e abra **Transformar Dados**.
+Um pedido de 30/11, às 22:30, apareceu em dezembro no relatório. O fluxo recebia o horário em **UTC**, a hora de referência mundial, três horas à frente de Brasília. Em UTC, já eram 01:30 do dia 1º.
 
-Escolha as colunas logo no começo, porque a lista traz várias de sistema. Colunas de pessoa e de pesquisa podem vir como registro ou tabela dentro da célula: expanda e fique só com o nome.
+O time converteu o horário **no fluxo**, antes de gravar em `CriadaEm` e `DecididaEm`. Corrigir só no relatório deixaria o painel errado. A regra geral: conserte o dado perto de onde ele nasce, e todos os que leem recebem o valor certo.
 
-O modelo é uma estrela pequena: `Solicitacoes` no centro, com `Calendario` e `Areas` em volta. Duas medidas já respondem à coordenação:
+## Achar a ligação que falhou
 
-```dax
-Solicitações = COUNTROWS(Solicitacoes)
-```
+Quando algo não bate, compare as peças na ordem em que o dado anda. A falha está na passagem para a **primeira que diverge**:
 
-```dax
-Pendentes =
-CALCULATE(
-    [Solicitações],
-    KEEPFILTERS(Solicitacoes[Status] IN {"Aberta", "Em análise"})
-)
-```
+| Lista | Banco | API | Relatório | Onde procurar |
+|---|---|---|---|---|
+| Aberta | sem registro | sem registro | sem registro | Entre a lista e o fluxo, que não iniciou |
+| Aprovada | Em análise | Em análise | Em análise | Entre o fluxo e o banco |
+| Aprovada | Aprovada | Aprovada | Em análise | Entre o banco e o relatório: carga ainda não feita |
 
-Compare o total por status com o que a lista mostra agrupada por Status. Precisa ser igual.
+A integração seguiu a mesma ordem. Primeiro app e lista, com o fluxo desligado. Depois o fluxo, com um item criado direto na lista. Em seguida o banco, a API e o relatório. Uma falha com um suspeito leva minutos. Com seis suspeitos, leva uma tarde.
 
-Uma decisão a tomar: a lista tem o nome das pessoas. O relatório precisa mostrar quem pediu, ou basta a área? Leve só o necessário.
+## Confusões comuns
 
-**Se você escolheu a tabela no SQL Server**, a ordem é a mesma. Mudam o conector, a licença, o gateway para um banco na rede interna e o gatilho, que passa a ser o de item criado do conector SQL Server.
+**"O relatório está errado, vou corrigir nele."** Se o banco tem o dado errado, o relatório só repete. Corrigir na ponta esconde o defeito das outras peças.
 
-## Uma conta que não seja só sua
+**"Funciona na minha conta."** Cada ligação usa a credencial de alguém. Se for a de quem construiu, tudo para quando a senha muda. O caso usou referências de conexão e uma conta de serviço, algo que depende da empresa.
 
-Cada ligação usa a credencial de alguém. Se for a sua, tudo para quando você troca a senha ou sai de férias. Coloque o app e o fluxo em uma **solução**, com referências de conexão e variáveis de ambiente para o site e a lista. Pergunte ao mentor se existe uma conta de serviço para o time e adicione uma segunda pessoa como coproprietária do fluxo.
-
-## O que costuma quebrar
-
-| Sintoma | Onde procurar |
-|---|---|
-| O app salva, mas nenhum fluxo inicia | Status inicial, condição do gatilho, fluxo desligado |
-| Aprovações em dobro | Dois fluxos na mesma lista, ou `.Run(` no app |
-| O fluxo dispara de novo ao atualizar o item | Gatilho de "criado **ou modificado**" sem condição |
-| O app mostra status antigo | Falta `Refresh` |
-| O relatório mostra status antigo | Data da última atualização do modelo |
-| Funciona para você e não para Ana | Permissão na lista, no app ou na conexão |
-| O total do relatório é menor | Filtro esquecido no Power Query ou itens que a conta não vê |
-
-## Erros comuns
-
-**Ligar tudo e testar no fim.** Uma falha com quatro suspeitos leva uma tarde. Com um suspeito, leva minutos.
-
-**Testar só com a sua conta.** Você é dono de tudo e nunca vê erro de permissão. Peça a outra pessoa, ou use uma conta de teste.
-
-**Corrigir na peça errada.** Se a lista está com o dado errado, não conserte no relatório. Vá até quem gravou.
-
-**Mudar a estrutura da lista no meio.** Renomear coluna ou status afeta todas as peças. Se precisar, refaça os passos 1 a 6.
+**"Renomeei a coluna e nada quebrou."** Algumas peças usam o nome interno, outras o de exibição. Parte continua funcionando, e parte falha na próxima execução.
 
 ## O que levar daqui
 
-- A lista é o contrato: nomes, tipos e valores combinados antes de ligar.
-- Integre uma ligação por vez, com o fluxo desligado até o app estar certo.
-- Cada dado tem um único dono. Depois da criação, o status é do fluxo.
-- App atualizado com `Refresh`, relatório atualizado com nova carga.
-- Teste com outra conta antes de dizer que funciona.
+- Peças diferentes têm atrasos diferentes. Discordar por alguns minutos pode ser normal.
+- O contrato são nomes, tipos e valores idênticos. Uma restrição no banco pega o que escapa.
+- Cada dado tem um dono, e a entrada tem uma porta só.
+- Repetir uma gravação não pode duplicar: procure pela chave antes de inserir.
+- A falha está na passagem para a primeira peça que diverge.

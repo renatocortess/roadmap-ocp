@@ -1,12 +1,30 @@
 {
-  "https://ngrok.com/docs/start": {
-    "verificadoEm": "2026-12-23"
+  "https://excalidraw.com/": {
+    "verificadoEm": "2026-12-24"
+  },
+  "https://gchq.github.io/CyberChef/#recipe=HMAC(%7B'option':'UTF8','string':'segredo'%7D,'SHA1')&input=bWVuc2FnZW0": {
+    "verificadoEm": "2026-12-24"
+  },
+  "https://libphonenumber.appspot.com/": {
+    "verificadoEm": "2026-12-24"
+  },
+  "https://twiliodeved.github.io/message-segment-calculator/": {
+    "verificadoEm": "2026-12-24"
+  },
+  "https://webhook.site/": {
+    "verificadoEm": "2026-12-24"
   },
   "https://www.twilio.com/docs/api/errors": {
     "verificadoEm": "2026-12-23"
   },
   "https://www.twilio.com/docs/glossary/what-e164": {
     "verificadoEm": "2026-12-23"
+  },
+  "https://www.twilio.com/docs/glossary/what-is-a-sid": {
+    "verificadoEm": "2026-12-24"
+  },
+  "https://www.twilio.com/docs/glossary/what-sms-character-limit": {
+    "verificadoEm": "2026-12-24"
   },
   "https://www.twilio.com/docs/iam/api-keys": {
     "verificadoEm": "2026-12-23"
@@ -16,6 +34,9 @@
   },
   "https://www.twilio.com/docs/messaging/api/message-resource": {
     "verificadoEm": "2026-12-23"
+  },
+  "https://www.twilio.com/docs/messaging/channels": {
+    "verificadoEm": "2026-12-24"
   },
   "https://www.twilio.com/docs/messaging/guides/track-outbound-message-status": {
     "verificadoEm": "2026-12-23"
@@ -35,8 +56,8 @@
   "https://www.twilio.com/docs/studio/user-guide/get-started": {
     "verificadoEm": "2026-12-23"
   },
-  "https://www.twilio.com/docs/studio/widget-library/run-function": {
-    "verificadoEm": "2026-12-23"
+  "https://www.twilio.com/docs/studio/widget-library/send-wait-reply": {
+    "verificadoEm": "2026-12-24"
   },
   "https://www.twilio.com/docs/usage/api-security-reference-guide/webhook": {
     "verificadoEm": "2026-12-23"
@@ -44,28 +65,13 @@
   "https://www.twilio.com/docs/usage/api/usage-trigger": {
     "verificadoEm": "2026-12-23"
   },
-  "https://www.twilio.com/docs/usage/new-twilio-console": {
-    "verificadoEm": "2026-12-23"
-  },
   "https://www.twilio.com/docs/usage/trials": {
-    "verificadoEm": "2026-12-23"
-  },
-  "https://www.twilio.com/docs/usage/trials/try-out-whatsapp": {
-    "verificadoEm": "2026-12-23"
-  },
-  "https://www.twilio.com/docs/usage/tutorials/how-to-secure-your-express-app-by-validating-incoming-twilio-requests": {
-    "verificadoEm": "2026-12-23"
-  },
-  "https://www.twilio.com/docs/usage/tutorials/how-to-use-your-free-trial-account": {
     "verificadoEm": "2026-12-23"
   },
   "https://www.twilio.com/docs/usage/workbench": {
     "verificadoEm": "2026-12-23"
   },
   "https://www.twilio.com/docs/whatsapp/key-concepts": {
-    "verificadoEm": "2026-12-23"
-  },
-  "https://www.twilio.com/docs/whatsapp/quickstart": {
     "verificadoEm": "2026-12-23"
   },
   "https://www.twilio.com/docs/whatsapp/sandbox": {
@@ -75,9 +81,6 @@
     "verificadoEm": "2026-12-23"
   },
   "https://www.twilio.com/en-us/whatsapp/pricing": {
-    "verificadoEm": "2026-12-23"
-  },
-  "https://www.twilio.com/pt-br": {
     "verificadoEm": "2026-12-23"
   },
   "https://www.twilio.com/pt-br/pricing": {

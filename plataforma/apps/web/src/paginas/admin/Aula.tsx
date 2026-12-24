@@ -186,13 +186,13 @@ function Editor({ aula, trilhaId, voltar }: { aula?: AulaAdmin; trilhaId?: strin
           <h2>Exercícios</h2>
           {d.exercicios.map((x, i) => (
             <div className="recuo" key={x.chave}>
-              <TopoDoItem lista={d.exercicios} indice={i} nome={`${x.tipo === 'quiz' ? 'Pergunta' : 'Prática'} ${i + 1}`} aoMudar={(exercicios) => mudar({ exercicios })} />
+              <TopoDoItem lista={d.exercicios} indice={i} nome={`${x.tipo === 'quiz' ? 'Pergunta' : 'Atividade opcional'} ${i + 1}`} aoMudar={(exercicios) => mudar({ exercicios })} />
               <EditorExercicio exercicio={x} erroDe={(c) => erroDe(`exercicios.${i}.${c}`)} aoMudar={(p) => mudar({ exercicios: trocar(d.exercicios, i, p) })} />
             </div>
           ))}
           <div className="acoes">
             <button type="button" className="botao secundario" onClick={() => mudar({ exercicios: [...d.exercicios, { chave: novaChave(), tipo: 'quiz', enunciado: '', opcoes: [opcaoVazia(), opcaoVazia(), opcaoVazia()], solucao: '' }] })}><Plus size={18} aria-hidden />Pergunta com opções</button>
-            <button type="button" className="botao secundario" onClick={() => mudar({ exercicios: [...d.exercicios, { chave: novaChave(), tipo: 'pratico', enunciado: '', opcoes: [], solucao: '' }] })}><Plus size={18} aria-hidden />Exercício prático</button>
+            <button type="button" className="botao secundario" onClick={() => mudar({ exercicios: [...d.exercicios, { chave: novaChave(), tipo: 'pratico', enunciado: '', opcoes: [], solucao: '' }] })}><Plus size={18} aria-hidden />Atividade opcional</button>
           </div>
         </section>
         <section className="cartao formulario">

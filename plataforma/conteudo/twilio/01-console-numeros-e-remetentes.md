@@ -1,108 +1,174 @@
 ---
-titulo: "Console, números e remetentes"
-resumo: "Criar a conta de avaliação, reconhecer as peças da Twilio e saber o que a conta gratuita deixa fazer."
+titulo: "O caminho de uma mensagem: conta, números e remetentes"
+resumo: "Entender o papel da Twilio entre o seu programa e o celular da pessoa e reconhecer as peças que aparecem no caminho."
 nivel: basico
 tipo: aula
-duracaoMin: 60
+duracaoMin: 35
 objetivos:
-  - "Explicar o papel da Twilio entre o seu programa e o telefone da pessoa"
-  - "Localizar no console o identificador da conta, os remetentes e os logs"
+  - "Explicar o papel da Twilio entre um programa e o telefone da pessoa"
+  - "Reconhecer pelo começo do SID que tipo de objeto ele identifica"
   - "Diferenciar número, remetente de WhatsApp e sandbox"
-  - "Listar os limites da conta de avaliação antes de planejar um teste"
+  - "Prever o que uma conta de avaliação permite em um teste"
 videos:
   - youtubeId: "YRGpenoOmkI"
     titulo: "Treinamento WhatsApp API da Twilio - Primeiro Contato"
     canal: "T2Ti - Você Pode Tanto Quanto Sabe"
     idioma: pt
     duracaoSeg: 384
-    descricao: "Primeiro passeio pela conta e pelo console, em português. É de 2024 e mostra o console antigo: use para reconhecer os conceitos, porque os menus mudaram."
+    descricao: "Opcional: um passeio pela conta e pelo console, em português, para ver as peças desta aula na tela. Não é preciso ter conta para estudar o módulo. É de 2024, e os menus mudaram."
 referencias:
+  - titulo: "O que é um SID"
+    url: https://www.twilio.com/docs/glossary/what-is-a-sid
+    descricao: "O identificador da Twilio, com a lista de prefixos e exemplos de uso. Em inglês."
+    tipo: documentacao
+  - titulo: "Canais de mensagem da Twilio"
+    url: https://www.twilio.com/docs/messaging/channels
+    descricao: "Quais canais existem, como SMS e WhatsApp, e em que produtos funcionam. Em inglês."
+    tipo: documentacao
   - titulo: "Conta de avaliação da Twilio"
     url: https://www.twilio.com/docs/usage/trials
-    descricao: "Unidades gratuitas por produto, prazo e todas as restrições. Em inglês."
-    tipo: documentacao
-  - titulo: "Primeiros passos com a conta de avaliação"
-    url: https://www.twilio.com/docs/usage/tutorials/how-to-use-your-free-trial-account
-    descricao: "Cadastro, credenciais e destinatários verificados, nos dois consoles. Em inglês."
-    tipo: documentacao
-  - titulo: "O novo console da Twilio"
-    url: https://www.twilio.com/docs/usage/new-twilio-console
-    descricao: "Onde ficam números, logs e cobrança na versão atual da tela. Em inglês."
+    descricao: "Unidades gratuitas por produto, prazo e todas as restrições. Para consultar se um dia a empresa pedir um teste. Em inglês."
     tipo: documentacao
 exercicios:
   - tipo: quiz
-    enunciado: "Com a conta de avaliação, você tenta enviar uma mensagem para o celular de um colega e recebe um erro. O seu próprio celular funciona. Qual é a causa mais provável?"
+    enunciado: "Carla responde a um WhatsApp enviado pelo sistema. Como a resposta chega à API da empresa?"
     opcoes:
+      - texto: "O WhatsApp grava a mensagem direto no banco da empresa."
+        explicacao: "O WhatsApp não conhece o banco da empresa. Veja quem está entre os dois no desenho da aula."
+      - texto: "O celular da Carla chama a API pelo número do remetente."
+        explicacao: "O aparelho só fala com o WhatsApp. O número do remetente não é um endereço da API."
+      - texto: "A Twilio faz uma requisição HTTP para a API."
+        correta: true
+        explicacao: "Na volta, o sentido se inverte: a Twilio recebe do WhatsApp e avisa a API da empresa por HTTP."
+      - texto: "A API recebe a resposta junto com o retorno do envio."
+        explicacao: "O retorno do envio chega em instantes, antes de a pessoa ler. A resposta dela é outro evento, que pode vir horas depois."
+  - tipo: quiz
+    enunciado: |
+      Um colega vai colar este trecho em um chamado de suporte. O que precisa sair antes?
+
+      ```text
+      conta:   ACa1b2c3…
+      token:   9f8e7d6c…
+      mensagem: SM4d5e6f…
+      modelo:  HX7a8b9c…
+      ```
+    opcoes:
+      - texto: "A linha `token`"
+        correta: true
+        explicacao: "O Auth Token é a senha da conta. Os outros três são identificadores, e o suporte costuma pedir justamente o da mensagem."
+      - texto: "A linha `conta`"
+        explicacao: "O Account SID identifica a conta, e sozinho não dá acesso a ela."
+      - texto: "A linha `mensagem`"
+        explicacao: "Esse identificador é o que permite encontrar a mensagem. Sem ele, ninguém consegue investigar."
+      - texto: "Nenhuma, porque todos são identificadores"
+        explicacao: "Repare que uma das linhas não tem um prefixo de duas letras. Ela é de outra natureza."
+  - tipo: quiz
+    enunciado: "A empresa quer enviar avisos por WhatsApp a clientes que nunca mandaram um código de entrada. O que ela precisa ter?"
+    opcoes:
+      - texto: "O sandbox, que dispensa o registro na Meta"
+        explicacao: "Ele dispensa o registro, mas só fala com quem entrou de propósito. Serve para teste."
+      - texto: "Um remetente de WhatsApp registrado em nome da empresa"
+        correta: true
+        explicacao: "É um número aprovado pela Meta, próprio da empresa. Com ele, a pessoa não precisa entrar em nada."
+      - texto: "Um número de SMS da Twilio, que serve para os dois canais"
+        explicacao: "Ter o número não basta. Para o WhatsApp, existe um registro à parte, feito com outra empresa."
+      - texto: "O Auth Token da conta de cada cliente"
+        explicacao: "Quem recebe uma mensagem não tem conta na Twilio nem token."
+  - tipo: quiz
+    enunciado: "Com uma conta de avaliação, o envio para o próprio celular funciona, e o envio para o de um colega dá erro. Qual é a causa mais provável?"
+    opcoes:
+      - texto: "As mensagens gratuitas acabaram."
+        explicacao: "Nesse caso, o envio para o próprio celular também falharia. As unidades são da conta, e não de cada destinatário."
+      - texto: "O colega precisa criar uma conta na Twilio."
+        explicacao: "Quem recebe não precisa de conta. O que falta tem a ver com a conta de quem envia."
+      - texto: "O celular do colega está sem o Auth Token configurado."
+        explicacao: "O Auth Token é usado por programas que chamam a Twilio. O telefone de quem recebe não participa disso."
       - texto: "O número do colega não foi verificado na conta."
         correta: true
-        explicacao: "A avaliação só envia para destinatários verificados. O celular usado no cadastro já entra na lista, e por isso o seu funciona."
-      - texto: "As mensagens gratuitas acabaram."
-        explicacao: "Nesse caso, o envio para o seu celular também falharia. As unidades são da conta, e não de cada destinatário."
-      - texto: "O colega precisa criar uma conta na Twilio e informar a senha dele no console."
-        explicacao: "Quem recebe não precisa de conta. Basta que o número seja confirmado com um código enviado ao aparelho."
+        explicacao: "A avaliação só envia para destinatários verificados. O celular usado no cadastro já entra na lista, e por isso ele funciona."
   - tipo: quiz
-    enunciado: "O que é um remetente (sender) na Twilio?"
+    enunciado: "O time planeja um teste com uma conta de avaliação. Qual parte do plano ela permite?"
     opcoes:
-      - texto: "A pessoa da equipe que clicou em enviar."
-        explicacao: "A Twilio não sabe quem é a pessoa. Quem faz o pedido é o seu programa, identificado pela conta."
-      - texto: "O programa que chama a API, identificado pelo Account SID."
-        explicacao: "O Account SID identifica a conta que pede e paga. Uma mesma conta pode ter vários remetentes."
-      - texto: "O número ou endereço que aparece como origem da mensagem."
+      - texto: "Enviar para oito colegas"
+        explicacao: "Há um limite de números verificados por conta, e ele é menor que oito."
+      - texto: "Usar um texto escrito pelo próprio time"
+        explicacao: "Durante a avaliação, o conteúdo vem de modelos prontos da Twilio."
+      - texto: "Durar duas semanas, com cerca de cinco mensagens de WhatsApp por dia"
         correta: true
-        explicacao: "É o campo `from` do envio. Pode ser um número de telefone ou um número registrado no WhatsApp."
-  - tipo: pratico
-    enunciado: |
-      Crie a sua conta de avaliação e monte uma ficha com cinco itens: os quatro últimos caracteres do Account SID, a data em que a avaliação expira, quantas mensagens de WhatsApp restam, quais destinatários estão verificados (só os dois últimos dígitos) e o caminho no console até os logs de mensagens.
-
-      Está pronto quando os cinco itens estiverem preenchidos com o que você viu na tela, sem o Auth Token e sem um número de telefone completo.
-    solucao: |
-      Os valores são os da sua conta. Confira o caminho:
-
-      - **Account SID**: na página inicial do console. Começa com `AC`.
-      - **Expiração**: 30 dias depois do cadastro.
-      - **Mensagens restantes**: no contador de unidades gratuitas (**Free units tracker**), na página inicial.
-      - **Destinatários**: na página do teste de cada produto (**Try out**), onde também se acrescentam outros.
-      - **Logs**: na página de cada produto. Em mensagens, procure **Logs**.
-
-      O Auth Token ficou de fora de propósito. Ele funciona como senha da conta, e uma ficha circula por e-mail e chat. Os telefones também são dados pessoais, e por isso só entram dois dígitos.
+        explicacao: "São cerca de 70 mensagens em 14 dias. Cabe nas 100 unidades e no prazo de 30 dias."
+      - texto: "Mandar SMS a um colega que está em outro país"
+        explicacao: "Na avaliação, SMS e voz só vão para o país do cadastro."
 ---
 
-Uma solicitação foi aprovada, e a Carla precisa saber. O e-mail se perde entre outros quarenta, e ela passa o dia longe do computador. Uma mensagem no celular chega em segundos. Só que o seu programa não tem chip nem contrato com operadora, e o WhatsApp não aceita que um script digite no aplicativo. A Twilio faz essa ponte.
+Uma solicitação foi aprovada, e a Carla precisa saber. O e-mail se perde entre outros quarenta, e ela passa o dia longe do computador. Uma mensagem no celular chega em segundos. Só que o programa da empresa não tem chip nem contrato com operadora, e o WhatsApp não aceita que um script digite no aplicativo. A Twilio faz essa ponte.
 
 ## O que a Twilio faz
 
-A **Twilio** é uma empresa que transforma comunicação em API. Você manda uma requisição HTTP, e ela entrega um SMS, uma mensagem de WhatsApp, uma ligação ou um e-mail. Na volta, quando alguém responde, ela faz uma requisição HTTP para o seu sistema.
+A **Twilio** é uma empresa que transforma comunicação em API. O programa manda uma requisição HTTP, e ela entrega um SMS, uma mensagem de WhatsApp, uma ligação ou um e-mail. Na volta, quando alguém responde, ela faz uma requisição HTTP para o sistema da empresa.
 
 ```text
-sua API  →  Twilio  →  operadora ou WhatsApp  →  celular da pessoa
-sua API  ←  Twilio  ←  operadora ou WhatsApp  ←  resposta da pessoa
+ida:    API da empresa  →  Twilio  →  operadora ou WhatsApp  →  celular da pessoa
+volta:  API da empresa  ←  Twilio  ←  operadora ou WhatsApp  ←  resposta da pessoa
 ```
 
-Cada elo pode falhar por um motivo diferente. Guarde esse desenho: na aula sobre logs, a primeira pergunta será em qual seta a mensagem parou.
+Repare em quem começa cada conversa. Na ida, é a API que chama a Twilio. Na volta, é a Twilio que chama a API. A pessoa que recebe não tem conta na Twilio nem sabe que ela existe.
 
-## As peças que você vai encontrar
+Cada elo pode falhar por um motivo diferente:
 
-**Conta.** Tem um identificador, o **Account SID**, que começa com `AC`. SID é como a Twilio chama os identificadores: mensagens começam com `SM` ou `MM`, chaves de API com `SK`, modelos de conteúdo com `HX`. O começo já diz do que se trata.
+| Trecho | Exemplo de falha |
+|---|---|
+| API da empresa → Twilio | credencial errada, número mal escrito |
+| Twilio → operadora ou WhatsApp | texto não permitido, remetente não registrado |
+| operadora ou WhatsApp → celular | aparelho desligado, número que não existe |
 
-**Auth Token.** É a senha da conta. O Account SID pode aparecer em um log. O Auth Token, não.
+Guarde esse desenho. Na aula sobre logs, a primeira pergunta será em qual trecho a mensagem parou.
+
+## Uma mensagem, do pedido ao celular
+
+Acompanhe o aviso da Carla. A API manda à Twilio quatro informações: quem pede, de onde a mensagem sai, para onde vai e o que diz.
+
+```text
+conta:  ACa1b2c3…                    quem pede e paga
+de:     whatsapp:+551130000000       o remetente da empresa
+para:   whatsapp:+5511900000000      o celular da Carla
+texto:  Sua solicitação 12 foi aprovada.
+```
+
+A Twilio confere a credencial, aceita o pedido e devolve um identificador, `SM4d5e6f…`. Depois disso ela fala com o WhatsApp, que entrega ao aparelho. O identificador é o que permite perguntar, mais tarde, o que aconteceu com aquela mensagem.
+
+## As peças e seus nomes
+
+**Conta.** Tem um identificador, o **Account SID**. SID é como a Twilio chama os identificadores, e o começo de cada um diz do que se trata:
+
+| Começo | O que identifica |
+|---|---|
+| `AC` | uma conta |
+| `SM` ou `MM` | uma mensagem |
+| `SK` | uma chave de API |
+| `HX` | um modelo de conteúdo |
+
+**Auth Token.** É a senha da conta, e não um identificador. O Account SID pode aparecer em um log ou em um chamado de suporte. O Auth Token, não: quem o tiver envia mensagens em nome da empresa, e ela paga.
 
 **Número.** Um telefone alugado da Twilio, que envia e recebe SMS ou ligações. Cada país tem regras próprias para contratar um, às vezes com documentos da empresa.
 
-**Remetente (sender).** O endereço que aparece como origem da mensagem. No SMS, costuma ser o número. No WhatsApp, é um número registrado e aprovado pela Meta, dona do WhatsApp, em nome da empresa.
+**Remetente (sender).** O endereço que aparece como origem da mensagem, o `de` do exemplo. No SMS, costuma ser o número. No WhatsApp, é um número registrado e aprovado pela Meta, dona do WhatsApp, em nome da empresa. Uma conta pode ter vários remetentes.
 
-**Sandbox do WhatsApp.** Um remetente de testes, compartilhado, que dispensa esse registro. Só recebe mensagens dele quem entrou de propósito, enviando um código. É com ele que você vai trabalhar.
+**Sandbox do WhatsApp.** Um remetente de testes, da própria Twilio, compartilhado entre muitas contas. Dispensa o registro na Meta. Em troca, só recebe mensagens dele quem entrou de propósito, enviando um código. Essa entrada vale por três dias.
 
-## Criar a conta
+Os três últimos se confundem, então compare:
 
-1. Acesse [twilio.com](https://www.twilio.com/pt-br) e escolha criar uma conta gratuita. Não é preciso cartão de crédito.
-2. Confirme o e-mail e o celular. Esse celular vira o seu primeiro destinatário verificado.
-3. Responda às perguntas sobre o projeto. Elas só ajustam a página inicial.
+| | Número | Remetente de WhatsApp | Sandbox |
+|---|---|---|---|
+| Canal | SMS e voz | WhatsApp | WhatsApp |
+| De quem é | da empresa, por aluguel | da empresa, com aprovação da Meta | da Twilio |
+| Quem pode receber | qualquer pessoa, dentro das regras do país | quem autorizou o contato | só quem enviou o código |
+| Para que serve | uso real | uso real | testes |
 
-Antes de começar, pergunte ao mentor se a empresa já tem uma conta para estudos. Se tiver, peça acesso com o seu próprio usuário. Não use a conta de produção para aprender: nela há clientes reais e cobrança real.
+O site em que tudo isso é administrado se chama **console**. Nele ficam as credenciais, os remetentes, os registros de cada mensagem e a cobrança. Quem tem acesso ao console da empresa, e se existe uma conta de estudos, são perguntas para o mentor.
 
-## O que a conta de avaliação permite
+## Quanto cabe em uma conta de avaliação
 
-As regras abaixo são da documentação de dezembro de 2026. Tutoriais mais antigos falam em um crédito em dólares, modelo que foi trocado por unidades de cada produto.
+A Twilio oferece uma conta gratuita para experimentar. Ela não é necessária para este módulo, mas conhecer os limites ajuda a entender por que um teste "não funciona". As regras abaixo são da documentação de dezembro de 2026:
 
 | Limite | Na avaliação |
 |---|---|
@@ -112,45 +178,25 @@ As regras abaixo são da documentação de dezembro de 2026. Tutoriais mais anti
 | Quem pode receber | até 5 números verificados |
 | Países | SMS e voz só para o país do cadastro |
 | Texto | apenas modelos prontos da Twilio |
-| Remetente | um número compartilhado, escolhido por ela |
 
-O penúltimo item surpreende. Durante a avaliação, você não escreve o texto da mensagem: escolhe um dos modelos oferecidos. Isso existe para que contas gratuitas não sirvam a golpes.
+**Número verificado** é aquele que recebeu um código e o confirmou. O celular usado no cadastro já entra na lista, e isso engana: o primeiro teste funciona, e o segundo, para o colega, falha.
 
-Planeje a partir daí. Dá para aprender a enviar, receber, acompanhar status e ler logs. Texto próprio e números próprios exigem uma conta paga, e isso é uma decisão da empresa.
+As restrições têm um motivo. Sem elas, contas gratuitas serviriam a golpes. Tutoriais mais antigos falam em um crédito em dólares, modelo que foi trocado por unidades de cada produto.
 
-## Dois consoles ao mesmo tempo
+## Confusões comuns
 
-O **console** é o site em que você administra a conta. Em 2026 convivem duas versões:
+**"O Account SID é secreto."** Ele identifica a conta, como o número de uma agência bancária. Quem dá acesso é o Auth Token ou uma chave de API.
 
-- o **novo**, que organiza cada produto em uma página com configuração e logs juntos;
-- o **antigo** (*legacy*), que ainda é o único lugar com a página do Sandbox do WhatsApp.
+**"Funcionou no sandbox, então está pronto para os clientes."** O sandbox só fala com quem enviou o código. Um cliente real não fez isso, e o envio falharia.
 
-No novo, contas de avaliação testam o WhatsApp pela página **Try out WhatsApp**. As duas opções levam ao mesmo lugar: um remetente de testes ligado ao seu celular. A documentação costuma ter abas para as duas versões. Se um menu não estiver onde o texto diz, confira qual console está aberto.
+**"O remetente é quem clicou em enviar."** Remetente é o endereço de origem. A Twilio não sabe qual pessoa da equipe acionou o programa.
 
-## Achar o que importa
-
-Faça este passeio agora, com o console aberto:
-
-1. **Página inicial**: Account SID, Auth Token (escondido) e unidades restantes.
-2. **Phone numbers & senders**: números e remetentes da conta.
-3. **Messaging** e depois **Logs**: cada mensagem enviada ou recebida, com data, status e erro.
-4. **Workbench**, a barra no rodapé: a aba **Debugger** lista os erros, e a aba **Overview** repete as credenciais.
-5. **API keys & tokens**: onde se criam as chaves que o seu programa vai usar.
-
-## Erros comuns
-
-**Compartilhar uma captura de tela com o Auth Token visível.** Qualquer pessoa com ele envia mensagens por sua conta. Se acontecer, avise o mentor e gere outro.
-
-**Contar com o texto livre na avaliação.** O envio é recusado. Use os modelos que aparecem na página de teste.
-
-**Verificar o telefone de um cliente para testar.** Teste só com aparelhos seus ou de colegas que concordaram.
-
-**Deixar para a última semana.** A conta expira em 30 dias, com ou sem uso. Crie quando for estudar o módulo.
+**Testar com o telefone de um cliente.** Telefone é dado pessoal. Um teste usa aparelhos de quem concordou em participar.
 
 ## O que levar daqui
 
-- A Twilio recebe HTTP de um lado e fala com operadoras e WhatsApp do outro.
-- O começo do SID diz o tipo do objeto; o Auth Token é a senha.
-- Remetente é o endereço de origem, e o sandbox é um remetente de testes.
-- A avaliação tem prazo, destinatários verificados e textos prontos.
-- Existem dois consoles, e o caminho muda de um para o outro.
+- A Twilio recebe HTTP de um lado e fala com operadoras e WhatsApp do outro. Na volta, é ela que chama a API.
+- O começo do SID diz o tipo do objeto. O Auth Token é senha e não se compartilha.
+- Remetente é o endereço de origem. No WhatsApp, ele precisa ser registrado na Meta.
+- O sandbox é um remetente de testes, só para quem entrou nele.
+- Uma conta de avaliação tem prazo, destinatários verificados e textos prontos.

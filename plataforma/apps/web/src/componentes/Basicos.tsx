@@ -2,6 +2,7 @@ import { CircleAlert, CircleCheck, CircleDashed, CircleDot, Info, LoaderCircle }
 import { useEffect, type ReactNode } from 'react';
 import {
   NOME_PLATAFORMA,
+  NOME_COMPLEMENTAR,
   ROTULO_SITUACAO_AULA,
   type Andamento,
   type Area,
@@ -13,7 +14,7 @@ import { formatarDia, plural } from '../util/formato.ts';
 
 export function useTitulo(titulo: string | undefined) {
   useEffect(() => {
-    document.title = titulo ? `${titulo} · ${NOME_PLATAFORMA}` : NOME_PLATAFORMA;
+    document.title = titulo ? `${titulo} · ${NOME_PLATAFORMA} ${NOME_COMPLEMENTAR}` : `${NOME_PLATAFORMA} ${NOME_COMPLEMENTAR}`;
   }, [titulo]);
 }
 

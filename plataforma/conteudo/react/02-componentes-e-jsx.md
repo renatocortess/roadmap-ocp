@@ -1,27 +1,26 @@
 ---
 titulo: Componentes e JSX
-resumo: Pensar a tela em pedaços, criar o projeto com Vite e escrever os primeiros componentes seguindo as regras do JSX.
+resumo: Pensar a tela em pedaços, ler as regras do JSX e prever o que um componente mostra na página.
 nivel: basico
 tipo: aula
-duracaoMin: 85
+duracaoMin: 60
 objetivos:
-  - Dividir uma tela em componentes antes de escrever código
-  - Criar um projeto React com Vite e reconhecer os arquivos principais
-  - Escrever componentes que devolvem JSX válido
-  - Mostrar valores e trechos condicionais dentro do JSX
+  - Decidir que partes de uma tela merecem ser componentes
+  - Reconhecer JSX válido e o erro em um JSX inválido
+  - Prever o que aparece na tela com valores e trechos condicionais
 videos:
-  - youtubeId: "iRy6AP-3luo"
-    titulo: "React do Zero com Vite 🚀 | Instalação e Primeiro Componente!"
-    canal: "Maransatto"
-    idioma: pt
-    duracaoSeg: 950
-    descricao: "Instala o React com Vite e cria um primeiro componente estático, como nesta aula. As perguntas do instalador mudaram um pouco desde a gravação, em fevereiro de 2025."
   - youtubeId: "IIRGd_FeG-k"
     titulo: "Componentes em React do Zero | Criando Componentes Reutilizáveis"
     canal: "Desvendando o Código"
     idioma: pt
     duracaoSeg: 877
-    descricao: "Constrói um componente reutilizável do início e passa por JSX, props e estilos. Assista depois de fazer o exemplo; as props são o assunto da próxima aula."
+    descricao: "Constrói um componente reutilizável do início e passa por JSX, props e estilos. As props são o assunto da próxima aula; aqui, repare em como a tela é dividida."
+  - youtubeId: "iRy6AP-3luo"
+    titulo: "React do Zero com Vite 🚀 | Instalação e Primeiro Componente!"
+    canal: "Maransatto"
+    idioma: pt
+    duracaoSeg: 950
+    descricao: "Opcional: mostra a instalação e um primeiro componente estático, para quem quer ver como um projeto nasce. Não é preciso instalar nada para estudar este módulo."
 referencias:
   - titulo: Seu primeiro componente
     url: https://pt-br.react.dev/learn/your-first-component
@@ -35,108 +34,110 @@ referencias:
     url: https://pt-br.react.dev/learn/conditional-rendering
     descricao: Uso de if, operador ternário e && para decidir o que aparece.
     tipo: documentacao
-  - titulo: Primeiros passos com o Vite
-    url: https://vite.dev/guide/
-    descricao: Versão do Node exigida, modelos disponíveis e comando de criação. Em inglês.
-    tipo: documentacao
+  - titulo: Desafios de renderização condicional
+    url: https://pt-br.react.dev/learn/conditional-rendering#challenges
+    descricao: Três desafios em português no final da página, com editor, resultado ao lado e solução. Treinam o && e o ternário direto no navegador, sem cadastro.
+    tipo: ferramenta
 exercicios:
   - tipo: quiz
-    enunciado: "Você criou `function cartao() { … }` e usou `<cartao />` na tela. Nada do componente apareceu. Por quê?"
+    enunciado: "Um arquivo tem `function cartao() { … }` e a tela usa `<cartao />`. Nada do componente aparece. Por quê?"
     opcoes:
-      - texto: "Um componente sempre precisa receber pelo menos um dado."
+      - texto: "Um componente precisa receber pelo menos um dado."
         explicacao: "Um componente pode não receber nada. O `Cabecalho` desta aula é assim."
-      - texto: "Faltou registrar o componente no `main.jsx`."
-        explicacao: "O `main.jsx` só monta o componente raiz. Os outros entram com `import` no arquivo que os usa."
+      - texto: "A tag deveria ser aberta e fechada, com `<cartao></cartao>`."
+        explicacao: "As duas formas são aceitas quando não há conteúdo dentro. O problema continuaria."
       - texto: "Com inicial minúscula, o React trata o nome como uma tag HTML."
         correta: true
-        explicacao: "É a letra maiúscula que diferencia um componente seu de uma tag do navegador. Renomeie para `Cartao`."
+        explicacao: "É a letra maiúscula que diferencia um componente de uma tag do navegador. Com `Cartao`, o componente aparece."
+      - texto: "A função precisaria ser escrita com arrow function."
+        explicacao: "Um componente pode ser escrito das duas formas. A sintaxe da função não interfere aqui."
   - tipo: quiz
-    enunciado: "Qual destes trechos é um JSX válido para devolver em um componente?"
+    enunciado: "Um componente vai devolver um destes trechos. Qual segue todas as regras do JSX?"
     opcoes:
       - texto: "`<h1 class=\"titulo\">Pedidos</h1>`"
-        explicacao: "No JSX, o atributo é `className`. O React até desenha a tela, mas avisa no console que a propriedade é inválida."
+        explicacao: "Um dos atributos tem outro nome no JSX, porque a palavra do HTML já existe no JavaScript. O React avisa no console."
       - texto: "`<><h1>Pedidos</h1><img src={foto} alt=\"\" /></>`"
         correta: true
         explicacao: "Há um único elemento raiz (o fragmento), a tag `img` está fechada e o valor de `src` está entre chaves."
       - texto: "`<h1>Pedidos</h1><p>Lista do time</p>`"
-        explicacao: "São dois elementos lado a lado. Um componente devolve um só, então envolva os dois em um fragmento."
+        explicacao: "São dois elementos lado a lado, e um componente devolve um só. Falta algo em volta dos dois."
       - texto: "`<div><input type=\"text\"></div>`"
-        explicacao: "No HTML isso passa, mas no JSX toda tag precisa ser fechada: `<input type=\"text\" />`."
-  - tipo: pratico
+        explicacao: "No HTML isso passa. No JSX, há uma regra sobre tags que este `input` não cumpre."
+  - tipo: quiz
     enunciado: |
-      Crie um componente `Rodape`, em `src/componentes/Rodape.jsx`, que mostre o texto `Time de Tecnologia, 2026`, com o **ano calculado** a partir da data de hoje. Use-o no `App`, depois do `main`.
-
-      Está pronto quando o rodapé aparecer uma vez, abaixo dos cartões, e o ano não estiver escrito à mão no código.
-    solucao: |
-      ```jsx
-      export default function Rodape() {
-        const ano = new Date().getFullYear();
-
-        return <footer>Time de Tecnologia, {ano}</footer>;
-      }
-      ```
-
-      No `App.jsx`, importe com `import Rodape from './componentes/Rodape.jsx';` e coloque `<Rodape />` logo depois de `</main>`, ainda dentro do fragmento.
-
-      Se o editor acusar erro de elementos adjacentes, o rodapé ficou fora do `<>...</>`.
-  - tipo: pratico
-    enunciado: |
-      No `CartaoSolicitacao`, mostre um texto diferente para cada situação: `Aguardando análise` quando o status for `Aberta`, e `Em andamento ou concluída` nos outros casos.
-
-      Teste trocando o status do objeto para `Aprovada` e salvando o arquivo.
-    solucao: |
-      Troque a linha com `&&` por um ternário, que tem os dois caminhos:
+      A solicitação está com o status `Em análise`. O que este trecho mostra?
 
       ```jsx
-      <strong>
-        {solicitacao.status === 'Aberta' ? 'Aguardando análise' : 'Em andamento ou concluída'}
-      </strong>
+      <article>
+        <h2>Troca de notebook</h2>
+        {status === 'Aberta' && <strong>Aguardando análise</strong>}
+        <p>{status === 'Aprovada' ? 'Pode retirar' : 'Ainda sem decisão'}</p>
+      </article>
       ```
-
-      Use `&&` quando a alternativa for não mostrar nada, e o ternário quando houver um texto para cada caso.
+    opcoes:
+      - texto: "O título e \"Ainda sem decisão\"."
+        correta: true
+        explicacao: "A primeira condição é falsa, e o `&&` não mostra nada. A segunda também é falsa, e o ternário mostra o texto depois dos dois-pontos."
+      - texto: "O título, \"Aguardando análise\" e \"Ainda sem decisão\"."
+        explicacao: "O trecho depois do `&&` depende da comparação antes dele. Confira com qual texto o status é comparado."
+      - texto: "O título e a palavra `false`, seguida de \"Ainda sem decisão\"."
+        explicacao: "O React não desenha `true` nem `false`. Quando a condição é falsa, aquele lugar fica vazio."
+      - texto: "Só o título, porque nenhuma das condições é verdadeira."
+        explicacao: "Isso vale para um dos dois operadores. O outro tem sempre dois caminhos."
+  - tipo: quiz
+    enunciado: "Uma tela mostra um `0` solto onde deveria não haver nada. O código é `{pedidos.length && <Tabela />}`. O que explica o zero?"
+    opcoes:
+      - texto: "A `Tabela` desenha o total de linhas quando está vazia."
+        explicacao: "A `Tabela` nem chega a aparecer quando a lista está vazia. O zero vem de antes dela."
+      - texto: "O React mostra a posição do primeiro item da lista."
+        explicacao: "A lista está vazia, então não há primeiro item. O número vem da expressão entre chaves."
+      - texto: "O `length` de uma lista vazia deveria ser `undefined`."
+        explicacao: "Uma lista sem itens tem tamanho conhecido. É esse tamanho que aparece na tela."
+      - texto: "O `&&` devolve o próprio `0`, e o React desenha números."
+        correta: true
+        explicacao: "Quando o lado esquerdo vale zero, a expressão inteira vale zero. A comparação `pedidos.length > 0` produz `false`, que não é desenhado."
+  - tipo: quiz
+    enunciado: "Uma tela tem um título, um filtro de status e vinte cartões iguais, cada um com título, área e botão. Qual divisão faz mais sentido?"
+    opcoes:
+      - texto: "Vinte componentes de cartão, um para cada pedido."
+        explicacao: "Os cartões têm a mesma estrutura. Com vinte arquivos, uma mudança no visual seria feita vinte vezes."
+      - texto: "Um componente para o filtro e um para o cartão, usado vinte vezes."
+        correta: true
+        explicacao: "O cartão se repete, e o filtro tem nome e função próprios. São os dois sinais de que um pedaço merece ser componente."
+      - texto: "Um componente para cada elemento: título, área, botão e moldura."
+        explicacao: "Pedaços tão pequenos não têm função própria. Para entender um cartão, seria preciso abrir quatro arquivos."
+      - texto: "Um só componente com a tela inteira, para manter tudo junto."
+        explicacao: "O cartão ficaria repetido dentro dele, e qualquer ajuste exigiria procurar no meio de centenas de linhas."
+  - tipo: quiz
+    enunciado: "O console mostra `Objects are not valid as a React child`. Qual trecho causa esse erro?"
+    opcoes:
+      - texto: "`<p>{solicitacao.titulo}</p>`"
+        explicacao: "O título é um texto, e textos podem ser desenhados."
+      - texto: "`<p>{solicitacao.status === 'Aberta' ? 'Sim' : 'Não'}</p>`"
+        explicacao: "O ternário produz um texto, em qualquer um dos caminhos."
+      - texto: "`<p>{solicitacao}</p>`"
+        correta: true
+        explicacao: "O objeto inteiro está entre as chaves, e o React não sabe como desenhá-lo. É preciso escolher um campo, como `solicitacao.titulo`."
 ---
 
 Uma tela com cabeçalho, filtro, lista e formulário, escrita em um arquivo só, vira centenas de linhas em que ninguém acha nada. O React parte de outra ideia: a tela é uma soma de pedaços pequenos, cada um com seu nome e seu arquivo. Cada pedaço é um **componente**.
 
-## Dividir a tela antes de programar
+## Dividir a tela antes de pensar em código
 
-Pegue o rascunho da tela e desenhe um retângulo em volta de cada parte que tem uma função própria. Para a tela de solicitações:
+O exercício é olhar para o rascunho da tela e desenhar um retângulo em volta de cada parte que tem uma função própria. Para a tela de solicitações, o resultado é este:
 
 ```text
 App
-├── Cabecalho            título e descrição
+├── Cabecalho                título e descrição
 └── main
     ├── CartaoSolicitacao    uma solicitação
     ├── CartaoSolicitacao
     └── CartaoSolicitacao
 ```
 
-Dois sinais de que um pedaço merece ser componente: ele se repete, ou ele tem um nome que o time já usa na conversa ("o cartão", "o filtro"). Se não acontece nenhum dos dois, deixe junto. Dividir demais também atrapalha.
+Dois sinais mostram que um pedaço merece ser componente: ele se repete, ou tem um nome que o time já usa na conversa ("o cartão", "o filtro"). Se não acontece nenhum dos dois, é melhor deixar junto. Dividir demais também atrapalha, porque obriga a abrir cinco arquivos para entender um botão.
 
-## Criar o projeto
-
-O navegador não entende o código dos componentes diretamente. Quem traduz é o **Vite**, uma ferramenta que também abre um servidor local e atualiza a página a cada alteração. Você precisa do Node.js 22.12 ou mais novo.
-
-```bash
-npm create vite@latest solicitacoes-web -- --template react --no-interactive
-cd solicitacoes-web
-npm install
-npm run dev
-```
-
-Se o instalador fizer perguntas mesmo assim, escolha **React** e depois **JavaScript**. Abra `http://localhost:5173` para ver a página de exemplo.
-
-Por enquanto, três arquivos interessam:
-
-- `index.html` tem uma `div` vazia com `id="root"`.
-- `src/main.jsx` coloca o componente `App` dentro dessa `div`.
-- `src/App.jsx` é o componente raiz, onde a sua tela começa.
-
-A aula 8 volta ao Vite com calma.
-
-## Escrever um componente
-
-Um componente é uma função que devolve o que deve aparecer na tela. Crie a pasta `src/componentes` e o arquivo `Cabecalho.jsx`:
+## Um componente é uma função que devolve tela
 
 ```jsx
 export default function Cabecalho() {
@@ -149,16 +150,41 @@ export default function Cabecalho() {
 }
 ```
 
-O que parece HTML dentro do JavaScript é o **JSX**. Ele tem poucas regras:
+O que parece HTML dentro do JavaScript é o **JSX**. O navegador não entende essa mistura diretamente: uma ferramenta a traduz para JavaScript comum antes de a página ir ao ar. Isso é assunto da aula 8.
 
-1. **Um elemento raiz.** Se precisar de dois lado a lado, envolva em `<>` e `</>`, o fragmento, que não cria nada na página.
-2. **Toda tag se fecha**, inclusive `<img />` e `<input />`.
+Depois de escrito, o componente é usado como se fosse uma tag: `<Cabecalho />`. Na página, aparece o que ele devolve:
+
+```text
+Solicitações                       (título grande)
+Pedidos do time em um só lugar.
+```
+
+## As quatro regras do JSX
+
+1. **Um elemento raiz.** Um componente devolve um elemento só. Quando são dois lado a lado, eles ficam dentro de `<>` e `</>`, o **fragmento**, que agrupa sem criar nada na página.
+2. **Toda tag se fecha**, inclusive as que no HTML ficam abertas: `<img />` e `<input />`.
 3. **`className` no lugar de `class`**, porque `class` já é uma palavra do JavaScript. Pelo mesmo motivo, o `for` do rótulo vira `htmlFor`.
-4. **Nome de componente começa com maiúscula.** Com minúscula, o React procura uma tag HTML.
+4. **Nome de componente começa com maiúscula.** `<Cartao />` é um componente; `<cartao />` faz o React procurar uma tag HTML com esse nome.
 
-## Colocar valores na tela
+Compare o mesmo trecho nas duas formas:
 
-Entre chaves, você escreve qualquer expressão JavaScript. Crie `CartaoSolicitacao.jsx`:
+```html
+<!-- HTML -->
+<label class="campo" for="nome">Nome</label>
+<input id="nome">
+```
+
+```jsx
+// JSX: um fragmento em volta, className, htmlFor e input fechado
+<>
+  <label className="campo" htmlFor="nome">Nome</label>
+  <input id="nome" />
+</>
+```
+
+## Valores entre chaves
+
+Dentro do JSX, chaves abrem espaço para uma expressão JavaScript. O valor dela é desenhado naquele lugar:
 
 ```jsx
 export default function CartaoSolicitacao() {
@@ -184,13 +210,33 @@ export default function CartaoSolicitacao() {
 }
 ```
 
-A última linha do JSX é uma **renderização condicional**: o que vem depois do `&&` só aparece se a condição for verdadeira. Para escolher entre dois textos, use o ternário: `condição ? 'sim' : 'não'`.
+Na tela:
 
-Entre as chaves cabe uma expressão, algo que produz um valor. Um `if` ou um `for` não cabem ali; faça a conta antes do `return`, como em `data`.
+```text
+Acesso ao relatório de vendas
+Ana, Financeiro
+Criada em 01/12/2026
+Aguardando análise
+```
 
-## Montar a tela
+Entre as chaves cabe uma **expressão**, algo que produz um valor. Um `if` ou um `for` não cabem ali. Por isso a data foi calculada antes do `return` e guardada em uma constante.
 
-Substitua o conteúdo de `src/App.jsx`:
+## Mostrar ou não, este ou aquele
+
+A última linha do cartão é uma **renderização condicional**. Há duas formas comuns:
+
+| Forma | Quando a condição é verdadeira | Quando é falsa |
+|---|---|---|
+| `{condicao && <Aviso />}` | Mostra o aviso | Não mostra nada |
+| `{condicao ? 'Sim' : 'Não'}` | Mostra "Sim" | Mostra "Não" |
+
+A escolha sai da pergunta. Se a alternativa é não mostrar nada, `&&` basta. Se há um conteúdo para cada caso, é o ternário.
+
+O React não desenha `true`, `false` nem `null`. Mas desenha números, e isso cria um defeito clássico. Em `{pedidos.length && <Tabela />}`, uma lista vazia faz o lado esquerdo valer `0`. O `&&` devolve esse zero, e ele aparece solto na tela. A comparação explícita `pedidos.length > 0 && …` produz `false` e resolve.
+
+## Montar a tela com os pedaços
+
+O componente `App` é a raiz: usa os outros e decide a ordem deles.
 
 ```jsx
 import Cabecalho from './componentes/Cabecalho.jsx';
@@ -203,56 +249,31 @@ export default function App() {
       <main>
         <CartaoSolicitacao />
         <CartaoSolicitacao />
-        <CartaoSolicitacao />
       </main>
     </>
   );
 }
 ```
 
-E o de `src/index.css`:
+Na página aparecem o cabeçalho e **dois cartões idênticos**, os dois com o pedido da Ana. O componente se repete sem copiar código, mas os dados estão presos dentro dele. Mandar dados diferentes para cada cartão é o assunto da próxima aula.
 
-```css
-:root {
-  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
-  line-height: 1.5;
-  color: #1f2937;
-  background: #f6f7f9;
-}
+O caminho até o navegador é curto. A página HTML tem uma única `div` vazia, com `id="root"`, e um arquivo de entrada pede ao React que desenhe o `App` dentro dela. Tudo o que a pessoa vê nasce daí.
 
-body { margin: 0; }
-header, main { max-width: 60rem; margin: 0 auto; padding: 1rem; }
+## Confusões comuns
 
-.cartao {
-  background: #ffffff;
-  border: 1px solid #d8dee6;
-  border-radius: 8px;
-  padding: 1rem;
-  margin-bottom: 1rem;
-}
-.cartao h2 { margin: 0; font-size: 1.1rem; }
-.cartao p { margin: 0.25rem 0; }
-```
+**`Adjacent JSX elements must be wrapped in an enclosing tag`.** O componente devolve dois elementos soltos. Falta o fragmento em volta.
 
-Aproveite e troque `lang="en"` por `lang="pt-BR"` no `index.html`. Leitores de tela usam esse atributo para escolher a pronúncia.
+**`Invalid DOM property`, com a sugestão de usar `className`.** Aparece quando se cola HTML pronto. A tela pode até funcionar, mas o atributo está com o nome errado.
 
-Salve e olhe o navegador: três cartões iguais. O componente se repete sem copiar código, mas mostra sempre a mesma solicitação, porque os dados estão presos dentro dele. Resolver isso é o assunto da próxima aula.
+**`Objects are not valid as a React child`.** O objeto inteiro foi colocado entre chaves, como `{solicitacao}`. O React desenha textos e números; de um objeto, é preciso escolher um campo.
 
-## Erros comuns
+**"JSX é HTML."** Ele se parece, mas é JavaScript com outra escrita. Por isso tem regras próprias e aceita chaves com código.
 
-**`Adjacent JSX elements must be wrapped in an enclosing tag`.** O componente devolve dois elementos soltos. Envolva em um fragmento.
-
-**`Invalid DOM property`, com a sugestão de usar `className`.** Aparece no console do navegador quando se cola HTML pronto. A tela pode até funcionar, mas corrija.
-
-**`Objects are not valid as a React child`.** Você colocou o objeto inteiro entre chaves, como `{solicitacao}`. Mostre um campo dele.
-
-**A tela mostra um `0` solto.** Em `{lista.length && <Tabela />}`, uma lista vazia vale `0`, e o React desenha o número. Compare de forma explícita: `lista.length > 0 && …`.
-
-**Definir um componente dentro de outro.** Ele é recriado a cada atualização e perde o que o usuário digitou. Mantenha cada componente no nível principal de um arquivo.
+**Definir um componente dentro de outro.** Ele é recriado a cada atualização da tela e perde o que a pessoa digitou. Cada componente fica no nível principal de um arquivo.
 
 ## O que levar daqui
 
 - Componente é uma função com inicial maiúscula que devolve JSX.
-- Desenhe a divisão da tela antes de criar arquivos.
-- Uma raiz, tags fechadas e `className`: essas regras resolvem a maioria dos erros de JSX.
-- Entre chaves vai uma expressão. Use `&&` para mostrar ou não, e o ternário para escolher entre dois.
+- Vale separar o que se repete ou o que já tem nome na conversa do time.
+- Uma raiz, tags fechadas e `className`: essas regras explicam a maioria dos erros de JSX.
+- Entre chaves vai uma expressão. `&&` mostra ou não mostra; o ternário escolhe entre dois.

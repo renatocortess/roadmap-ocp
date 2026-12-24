@@ -1,5 +1,8 @@
-/** Nome exibido na interface. Provisório: troque aqui quando a marca for definida. */
-export const NOME_PLATAFORMA = 'Estudos da Stack';
+/** Nome exibido na interface. */
+export const NOME_PLATAFORMA = 'Trilha Tech';
+
+/** Nome complementar, exibido menor ao lado do nome principal. */
+export const NOME_COMPLEMENTAR = 'Ocean CBO';
 
 export const PERFIS = ['aluno', 'admin'] as const;
 export type Perfil = (typeof PERFIS)[number];
@@ -38,8 +41,14 @@ export type TipoAula = (typeof TIPOS_AULA)[number];
 
 export const ROTULO_TIPO_AULA: Record<TipoAula, string> = {
   aula: 'Aula',
-  projeto: 'Projeto',
+  projeto: 'Estudo de caso',
 };
+
+/** Parte das perguntas da aula que precisa estar certa para concluí-la. */
+export const PERCENTUAL_MINIMO_ACERTOS = 70;
+
+/** 5 perguntas → 4 acertos; 8 → 6; sem perguntas → 0 */
+export const acertosNecessarios = (perguntas: number) => Math.ceil((perguntas * PERCENTUAL_MINIMO_ACERTOS) / 100);
 
 export const IDIOMAS = ['pt', 'en', 'es'] as const;
 export type Idioma = (typeof IDIOMAS)[number];
@@ -79,7 +88,7 @@ export const ROTULO_AREA: Record<Area, string> = {
   aplicacoes: 'Aplicações',
   visualizacao: 'Visualização',
   ia: 'IA e canais de conversa',
-  projeto: 'Projeto final',
+  projeto: 'Revisão integrada',
 };
 
 export const SITUACOES_AULA = ['pendente', 'em_andamento', 'concluida'] as const;

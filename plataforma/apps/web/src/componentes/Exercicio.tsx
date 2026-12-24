@@ -5,12 +5,21 @@ import { api, mensagemDe } from '../api/cliente.ts';
 import { Aviso } from './Basicos.tsx';
 import Texto from './Texto.tsx';
 
-function Quiz({ exercicio, numero }: { exercicio: ExercicioAula; numero: number }) {
+interface Props {
+  exercicio: ExercicioAula;
+  numero: number;
+  aoResponder: (id: string, resposta: RespostaExercicio) => void;
+}
+
+function Quiz({ exercicio, numero, aoResponder }: Props) {
   const [resposta, setResposta] = useState<RespostaExercicio | null>(exercicio.resposta);
   const [opcao, setOpcao] = useState<number | null>(exercicio.resposta?.opcao ?? null);
   const responder = useMutation({
     mutationFn: () => api<{ resposta: RespostaExercicio }>(`/exercicios/${exercicio.id}/resposta`, 'POST', { opcao }),
-    onSuccess: (r) => setResposta(r.resposta),
+    onSuccess: (r) => {
+      setResposta(r.resposta);
+      aoResponder(exercicio.id, r.resposta);
+    },
   });
   return (
     <form className="cartao exercicio" onSubmit={(e) => { e.preventDefault(); responder.mutate(); }}>
@@ -31,11 +40,12 @@ function Quiz({ exercicio, numero }: { exercicio: ExercicioAula; numero: number 
   );
 }
 
-export function Exercicio({ exercicio, numero }: { exercicio: ExercicioAula; numero: number }) {
-  if (exercicio.tipo === 'quiz') return <Quiz exercicio={exercicio} numero={numero} />;
+export function Exercicio(props: Props) {
+  const { exercicio, numero } = props;
+  if (exercicio.tipo === 'quiz') return <Quiz {...props} />;
   return (
     <div className="cartao exercicio">
-      <h3>Prática {numero}</h3>
+      <h3>Atividade opcional {numero}</h3>
       <Texto>{exercicio.enunciado}</Texto>
       {exercicio.solucao && <details><summary>Ver uma solução</summary><Texto>{exercicio.solucao}</Texto></details>}
     </div>

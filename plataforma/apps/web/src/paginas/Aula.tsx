@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ArrowLeft, ArrowRight, Check, CircleCheck, ExternalLink, Pencil, RotateCcw } from 'lucide-react';
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router';
-import { formatarMinutos, ROTULO_NIVEL, ROTULO_TIPO_AULA, ROTULO_TIPO_REFERENCIA, type AulaDetalhada, type ResultadoConclusao } from '@plataforma/compartilhado';
+import { acertosNecessarios, formatarMinutos, ROTULO_NIVEL, ROTULO_TIPO_AULA, ROTULO_TIPO_REFERENCIA, type AulaDetalhada, type ReferenciaAula, type RespostaExercicio, type ResultadoConclusao } from '@plataforma/compartilhado';
 import { api, mensagemDe } from '../api/cliente.ts';
 import { consultas, useUsuario } from '../api/consultas.ts';
 import { Aviso, Barra, Consultado, EtiquetaSituacao, IconeSituacao, useTitulo } from '../componentes/Basicos.tsx';
@@ -13,11 +13,33 @@ import { formatarData } from '../util/formato.ts';
 
 const caminho = (a: { slug: string; modulo: { slug: string } }) => `/modulos/${a.modulo.slug}/aulas/${a.slug}`;
 
+function Referencias({ itens }: { itens: ReferenciaAula[] }) {
+  return (
+    <ul className="referencias">
+      {itens.map((r) => (
+        <li className="cartao" key={r.id}>
+          <a href={r.url} target="_blank" rel="noreferrer"><strong>{r.titulo}</strong> <ExternalLink size={15} aria-hidden style={{ display: 'inline' }} /></a>
+          <span>{r.descricao}</span>
+          <span className="mudo pequeno">{ROTULO_TIPO_REFERENCIA[r.tipo]}{r.verificadoEm && `, link conferido em ${formatarData(r.verificadoEm)}`}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function Conteudo({ aula }: { aula: AulaDetalhada }) {
   const cliente = useQueryClient();
   const admin = useUsuario().perfil === 'admin';
   const { queryKey } = consultas.aula(aula.modulo.slug, aula.slug);
   const concluida = aula.situacao === 'concluida';
+  const perguntas = aula.exercicios.filter((e) => e.tipo === 'quiz');
+  const acertos = perguntas.filter((e) => e.resposta?.correta).length;
+  const necessarios = acertosNecessarios(perguntas.length);
+  const ferramentas = aula.referencias.filter((r) => r.tipo === 'ferramenta');
+  const materiais = aula.referencias.filter((r) => r.tipo !== 'ferramenta');
+
+  const guardarResposta = (id: string, resposta: RespostaExercicio) =>
+    cliente.setQueryData<AulaDetalhada>(queryKey, (a) => a && { ...a, exercicios: a.exercicios.map((e) => (e.id === id ? { ...e, resposta } : e)) });
 
   useEffect(() => {
     // Registrar o acesso é acessório: se falhar, a leitura continua.
@@ -68,24 +90,19 @@ function Conteudo({ aula }: { aula: AulaDetalhada }) {
         {aula.videos.length > 0 && (
           <section className="secao"><h2>Vídeos</h2><div className="videos">{aula.videos.map((v) => <Video key={v.id} video={v} />)}</div></section>
         )}
-        {aula.exercicios.length > 0 && (
+        {materiais.length > 0 && <section className="secao"><h2>Documentação e materiais</h2><Referencias itens={materiais} /></section>}
+        {ferramentas.length > 0 && (
           <section className="secao">
-            <h2>Exercícios</h2>
-            <div className="exercicios">{aula.exercicios.map((e, i) => <Exercicio key={e.id} exercicio={e} numero={aula.exercicios.slice(0, i + 1).filter((x) => x.tipo === e.tipo).length} />)}</div>
+            <h2>Para treinar</h2>
+            <p className="mudo">Opcional. São sites que abrem no navegador, e a aula não depende deles.</p>
+            <Referencias itens={ferramentas} />
           </section>
         )}
-        {aula.referencias.length > 0 && (
+        {aula.exercicios.length > 0 && (
           <section className="secao">
-            <h2>Documentação e materiais</h2>
-            <ul className="referencias">
-              {aula.referencias.map((r) => (
-                <li className="cartao" key={r.id}>
-                  <a href={r.url} target="_blank" rel="noreferrer"><strong>{r.titulo}</strong> <ExternalLink size={15} aria-hidden style={{ display: 'inline' }} /></a>
-                  <span>{r.descricao}</span>
-                  <span className="mudo pequeno">{ROTULO_TIPO_REFERENCIA[r.tipo]}{r.verificadoEm && `, link conferido em ${formatarData(r.verificadoEm)}`}</span>
-                </li>
-              ))}
-            </ul>
+            <h2>Teste o que você aprendeu</h2>
+            {perguntas.length > 0 && <p className="mudo">Acerte pelo menos {necessarios} de {perguntas.length} perguntas para concluir a aula. Você pode tentar de novo quantas vezes quiser.</p>}
+            <div className="exercicios">{aula.exercicios.map((e, i) => <Exercicio key={e.id} exercicio={e} aoResponder={guardarResposta} numero={aula.exercicios.slice(0, i + 1).filter((x) => x.tipo === e.tipo).length} />)}</div>
           </section>
         )}
         <section className="fim-aula" aria-live="polite">
@@ -98,7 +115,10 @@ function Conteudo({ aula }: { aula: AulaDetalhada }) {
                 <button type="button" className="botao texto" disabled={marcar.isPending} onClick={() => marcar.mutate(false)}><RotateCcw size={16} aria-hidden />Reabrir aula</button>
               </>
             ) : (
-              <button type="button" className="botao" disabled={marcar.isPending} onClick={() => marcar.mutate(true)}><CircleCheck size={19} aria-hidden />Marcar como concluída</button>
+              <>
+                <button type="button" className="botao" disabled={marcar.isPending || acertos < necessarios} onClick={() => marcar.mutate(true)}><CircleCheck size={19} aria-hidden />Marcar como concluída</button>
+                {perguntas.length > 0 && <span className="mudo">{acertos} de {perguntas.length} certas{acertos < necessarios && `. Para concluir, acerte pelo menos ${necessarios}`}.</span>}
+              </>
             )}
           </div>
         </section>

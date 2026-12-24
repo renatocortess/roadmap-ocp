@@ -1,5 +1,8 @@
 {
-  "https://learn.microsoft.com/pt-br/dax/all-function-dax": {
+  "https://dax.do/": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/credentials/certifications/practice-assessments-for-microsoft-certifications": {
     "verificadoEm": "2026-12-23"
   },
   "https://learn.microsoft.com/pt-br/dax/best-practices/dax-divide-function-operator": {
@@ -15,9 +18,6 @@
     "verificadoEm": "2026-12-23"
   },
   "https://learn.microsoft.com/pt-br/dax/removefilters-function-dax": {
-    "verificadoEm": "2026-12-23"
-  },
-  "https://learn.microsoft.com/pt-br/dax/totalytd-function-dax": {
     "verificadoEm": "2026-12-23"
   },
   "https://learn.microsoft.com/pt-br/dax/userelationship-function-dax": {
@@ -44,12 +44,6 @@
   "https://learn.microsoft.com/pt-br/power-bi/create-reports/desktop-accessibility-creating-reports": {
     "verificadoEm": "2026-12-23"
   },
-  "https://learn.microsoft.com/pt-br/power-bi/developer/projects/projects-overview": {
-    "verificadoEm": "2026-12-23"
-  },
-  "https://learn.microsoft.com/pt-br/power-bi/fundamentals/desktop-get-the-desktop": {
-    "verificadoEm": "2026-12-23"
-  },
   "https://learn.microsoft.com/pt-br/power-bi/fundamentals/power-bi-overview": {
     "verificadoEm": "2026-12-23"
   },
@@ -71,16 +65,13 @@
   "https://learn.microsoft.com/pt-br/power-bi/transform-model/desktop-calculations-options": {
     "verificadoEm": "2026-12-23"
   },
-  "https://learn.microsoft.com/pt-br/power-bi/transform-model/desktop-create-and-manage-relationships": {
-    "verificadoEm": "2026-12-23"
-  },
   "https://learn.microsoft.com/pt-br/power-bi/transform-model/desktop-date-tables": {
     "verificadoEm": "2026-12-23"
   },
-  "https://learn.microsoft.com/pt-br/power-bi/transform-model/desktop-measures": {
+  "https://learn.microsoft.com/pt-br/power-bi/transform-model/desktop-relationships-understand": {
     "verificadoEm": "2026-12-23"
   },
-  "https://learn.microsoft.com/pt-br/power-bi/transform-model/desktop-relationships-understand": {
+  "https://learn.microsoft.com/pt-br/power-bi/transform-model/desktop-storage-mode": {
     "verificadoEm": "2026-12-23"
   },
   "https://learn.microsoft.com/pt-br/power-bi/transform-model/desktop-time-intelligence": {
@@ -92,16 +83,40 @@
   "https://learn.microsoft.com/pt-br/power-query/applied-steps": {
     "verificadoEm": "2026-12-23"
   },
-  "https://learn.microsoft.com/pt-br/power-query/best-practices": {
-    "verificadoEm": "2026-12-23"
-  },
-  "https://learn.microsoft.com/pt-br/power-query/connectors/sql-server": {
-    "verificadoEm": "2026-12-23"
-  },
   "https://learn.microsoft.com/pt-br/power-query/data-profiling-tools": {
     "verificadoEm": "2026-12-23"
   },
   "https://learn.microsoft.com/pt-br/power-query/query-folding-basics": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/training/modules/clean-data-power-bi/": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/training/modules/dax-power-bi-modify-filter/": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/training/modules/dax-power-bi-time-intelligence/": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/training/modules/dax-power-bi-write-formulas/": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/training/modules/design-model-power-bi/": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/training/modules/get-started-with-power-bi/": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/training/modules/manage-workspaces-power-bi-service/": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/training/modules/power-bi-effective-reports/": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/training/modules/row-level-security-power-bi/": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://webaim.org/resources/contrastchecker/": {
     "verificadoEm": "2026-12-23"
   },
   "https://www.youtube.com/watch?v=16quZweaM2Q": {

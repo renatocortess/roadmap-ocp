@@ -1,31 +1,31 @@
 ---
 titulo: Patch, validação e tratamento de erro
-resumo: Gravar com Patch, validar antes, tratar falhas com IfError e preencher colunas de escolha, pesquisa e pessoa do SharePoint.
+resumo: Ler um Patch e prever o que ele grava, reconhecer o formato das colunas do SharePoint e entender como IfError separa sucesso de falha.
 nivel: intermediario
 tipo: aula
-duracaoMin: 120
+duracaoMin: 75
 objetivos:
-  - Decidir entre SubmitForm e Patch
-  - Criar e alterar registros com Patch
-  - Montar o valor de colunas de escolha, pesquisa e pessoa do SharePoint
-  - Tratar uma falha de gravação sem perder o que a pessoa digitou
+  - Escolher entre SubmitForm e Patch
+  - Prever o registro que resulta de um Patch
+  - Reconhecer o formato de colunas de escolha, pesquisa e pessoa do SharePoint
+  - Explicar o que acontece quando uma gravação falha, com e sem IfError
 videos:
   - youtubeId: "ikLYbFJY5Ew"
     titulo: "COMO DAR PATCH EM UMA COLUNA DE PESSOA OU MULTIPLAS PESSOAS SHAREPOINT LIST E POWER APPS CANVAS"
     canal: "Ronan Vico"
     idioma: pt
     duracaoSeg: 867
-    descricao: "Mostra o registro que o SharePoint espera em uma coluna de pessoa, o ponto que mais gera erro nesta aula."
+    descricao: "Mostra o registro que o SharePoint espera em uma coluna de pessoa, o formato mais difícil desta aula."
   - youtubeId: "N1WA86JlAe0"
     titulo: "Verificando por erros aos enviar dados com a função Patch no Power Apps."
     canal: "Rudimar | Microsoft MVP"
     idioma: pt
     duracaoSeg: 551
-    descricao: "Verifica se a gravação deu certo e avisa a pessoa. Assista depois de fazer o exemplo e compare com a versão que usa IfError."
+    descricao: "Mostra como saber se a gravação deu certo e avisar a pessoa. Compare com a versão que usa IfError, no texto da aula."
 referencias:
   - titulo: Função Patch
     url: https://learn.microsoft.com/pt-br/power-platform/power-fx/reference/function-patch
-    descricao: Sintaxe para criar, alterar e gravar vários registros, com os erros mais comuns.
+    descricao: Sintaxe para criar, alterar e gravar vários registros, com exemplos e resultados.
     tipo: documentacao
   - titulo: Funções Error, IfError, IsError e IsBlankOrError
     url: https://learn.microsoft.com/pt-br/power-platform/power-fx/reference/function-iferror
@@ -35,141 +35,172 @@ referencias:
     url: https://www.microsoft.com/en-us/power-platform/blog/power-apps/default-values-for-complex-sharepoint-types/
     descricao: Em inglês, no blog oficial. Mostra o formato das colunas de escolha, pesquisa e pessoa. É de 2018, mas o formato continua o mesmo.
     tipo: artigo
+  - titulo: Microsoft Learn - Executar atualizações personalizadas
+    url: https://learn.microsoft.com/pt-br/training/modules/perform-custom-updates-powerapps-canvas-app/
+    descricao: Módulo em português, no navegador, sobre Patch, Defaults e Remove. Leia as três primeiras unidades, pule o exercício com a galeria e responda à "Avaliação do módulo". Entrar com uma conta gratuita só é preciso para registrar o resultado.
+    tipo: ferramenta
 exercicios:
+  - tipo: quiz
+    enunciado: "A tela de detalhe terá um botão **Recusar**, que muda só o Status da solicitação aberta, sem mostrar campos para preencher. O que combina melhor com esse caso?"
+    opcoes:
+      - texto: "Um formulário de edição, porque toda gravação precisa de um."
+        explicacao: "O formulário é um dos caminhos. Aqui não há nada para a pessoa preencher."
+      - texto: "`NewForm` seguido de `SubmitForm`, para gravar o novo status."
+        explicacao: "`NewForm` prepara a criação de um registro. O resultado seria um item a mais na lista."
+      - texto: "`Patch`, com o registro aberto como base e só o campo Status."
+        correta: true
+        explicacao: "Mudar poucos campos sem formulário é o caso típico do `Patch`. Os outros campos ficam como estavam."
+      - texto: "`Collect`, com uma linha que tenha o ID e o novo status."
+        explicacao: "`Collect` acrescenta linhas. Ele não altera um registro que já existe."
+  - tipo: quiz
+    enunciado: |
+      Este é o item 2 da lista:
+
+      | ID | Título | Status | Área |
+      |---|---|---|---|
+      | 2 | Comprar cadeiras | Em análise | Operações |
+
+      O app executa:
+
+      ```powerfx
+      Patch(
+          Solicitações;
+          LookUp(Solicitações; ID = 2);
+          {Status: {Value: "Aprovada"}}
+      )
+      ```
+
+      Como fica a lista?
+    opcoes:
+      - texto: "O item 2 fica com Status Aprovada, e Título e Área continuam iguais."
+        correta: true
+        explicacao: "A base veio da fonte, então o `Patch` altera aquele registro. Só os campos citados mudam."
+      - texto: "O item 2 fica com Status Aprovada, e Título e Área ficam em branco."
+        explicacao: "Isso aconteceria se o registro inteiro fosse substituído. Veja o que o `Patch` faz com os campos que não foram citados."
+      - texto: "Surge um item 3 com Status Aprovada, e o item 2 não muda."
+        explicacao: "Para criar, a base teria que ser outra. `LookUp` devolve um registro que já existe."
+      - texto: "Todos os itens da lista ficam com Status Aprovada."
+        explicacao: "O segundo argumento aponta para um único registro."
   - tipo: quiz
     enunciado: "Qual valor grava corretamente a opção \"Aprovada\" na coluna Status, do tipo escolha, no SharePoint?"
     opcoes:
       - texto: "`{Status: \"Aprovada\"}`"
         explicacao: "A coluna de escolha espera um registro. Um texto solto dá erro de tipo."
       - texto: "`{Status.Value: \"Aprovada\"}`"
-        explicacao: "`.Value` serve para ler. Na gravação, o nome do campo é `Status`, e o registro vai como valor."
+        explicacao: "`.Value` serve para ler. Na gravação, o nome do campo é o da coluna, sem ponto."
+      - texto: "`{Status: {DisplayName: \"Aprovada\"}}`"
+        explicacao: "O valor precisa ser um registro, mas esse campo pertence a colunas de pessoa."
       - texto: "`{Status: {Value: \"Aprovada\"}}`"
         correta: true
         explicacao: "A coluna recebe um registro com o campo `Value`, no mesmo formato em que ela é lida."
   - tipo: quiz
     enunciado: "O que faz `Patch(Solicitações; Defaults(Solicitações); {Título: \"Monitor\"})`?"
     opcoes:
-      - texto: "Cria um registro novo, com os valores padrão da lista e o título informado."
-        correta: true
-        explicacao: "`Defaults` devolve um registro em branco com os padrões da fonte. Usá-lo como base diz ao `Patch` para criar."
-      - texto: "Altera o título de todos os registros que estão com valores padrão."
-        explicacao: "`Patch` age sobre o registro que você passa como base, e `Defaults` não aponta para nenhum existente."
       - texto: "Volta o primeiro registro da lista aos valores padrão."
-        explicacao: "Para alterar um registro, a base precisa vir da fonte, como `galSolicitacoes.Selected` ou `LookUp`."
+        explicacao: "A base não aponta para nenhum registro existente. Pense no que `Defaults` devolve."
+      - texto: "Cria um registro com o título informado e os valores padrão da lista."
+        correta: true
+        explicacao: "`Defaults` devolve um registro com os padrões da fonte. Usá-lo como base diz ao `Patch` para criar."
+      - texto: "Muda para Monitor o título de todos os registros."
+        explicacao: "`Patch` age sobre a base que recebeu, e não sobre a lista inteira."
+      - texto: "Define Monitor como título padrão dos próximos registros."
+        explicacao: "Os padrões são definidos na lista. `Defaults` só lê esses valores."
   - tipo: quiz
-    enunciado: "Um botão tem `Patch(Solicitações; …);; Patch(Históricos; …)`, e a primeira gravação falha. O que acontece com a segunda?"
+    enunciado: "Um botão tem `Patch(Solicitações; …);; Patch(Históricos; …)`, sem `IfError`. A primeira gravação falha. O que acontece com a segunda?"
     opcoes:
       - texto: "Não roda, porque o app interrompe a sequência no primeiro erro."
-        explicacao: "É o que se espera de outras linguagens, mas no Power Fx o erro fica restrito a cada ação encadeada."
-      - texto: "Roda, e as duas são desfeitas no final."
+        explicacao: "É o que se espera de muitas linguagens, mas aqui cada ação encadeada responde só por si."
+      - texto: "Roda, e no final as duas são desfeitas."
         explicacao: "Não há transação entre listas do SharePoint. O que foi gravado permanece."
-      - texto: "Roda normalmente, e o histórico fica sem a solicitação correspondente."
+      - texto: "Roda normalmente, e o histórico fica sem a solicitação."
         correta: true
-        explicacao: "Encadear com `;;` não cria dependência. Para só continuar em caso de sucesso, coloque as duas gravações dentro de `IfError`."
-  - tipo: pratico
+        explicacao: "Encadear com `;;` não cria dependência. Para só continuar em caso de sucesso, as gravações precisam estar dentro de `IfError`."
+      - texto: "Espera até que a primeira consiga gravar."
+        explicacao: "Não há nova tentativa automática. A sequência segue adiante."
+  - tipo: quiz
     enunciado: |
-      Complete o painel de confirmação da aula anterior: o botão **Sim** deve mudar o Status da solicitação selecionada para `Recusada`.
-
-      - Se der certo, mostre uma mensagem de sucesso e volte para a lista.
-      - Se falhar, mostre a mensagem do erro e continue na tela, com o painel aberto.
-      - Só é possível recusar uma solicitação com Status `Aberta` ou `Em análise`.
-
-      Está pronto quando a lista no SharePoint mostrar o novo Status, com os outros campos intactos. Teste também a falha: peça ao mentor para tirar sua permissão de edição em uma lista de teste.
-    solucao: |
-      `DisplayMode` do botão Recusar:
-
-      ```powerfx
-      If(
-          galSolicitacoes.Selected.Status.Value = "Aberta" ||
-          galSolicitacoes.Selected.Status.Value = "Em análise";
-          DisplayMode.Edit;
-          DisplayMode.Disabled
-      )
-      ```
-
-      `OnSelect` do botão Sim:
+      A sessão da pessoa expirou, e o `Patch` falha. O que ela vê ao tocar em Salvar?
 
       ```powerfx
       IfError(
-          Patch(
-              Solicitações;
-              LookUp(Solicitações; ID = galSolicitacoes.Selected.ID);
-              {Status: {Value: "Recusada"}}
-          );
-          Notify($"Não foi possível recusar: {FirstError.Message}"; NotificationType.Error);
-          UpdateContext({locConfirmar: false});;
-          Notify("Solicitação recusada"; NotificationType.Success);;
-          Back()
+          Patch(Solicitações; Defaults(Solicitações); {Título: txtTitulo.Text});
+          Notify("Não foi possível salvar"; NotificationType.Error);
+          Reset(txtTitulo);;
+          Notify("Solicitação registrada"; NotificationType.Success)
       )
       ```
-
-      O terceiro argumento do `IfError` só roda quando não houve erro. Por isso o painel fecha apenas no sucesso. O `LookUp` busca o registro atual pelo `ID`, comparação que o SharePoint delega. Como o `Patch` só recebe `Status`, os outros campos ficam como estavam.
-
-      Desativar o botão não substitui a regra na fonte. Quem tem acesso à lista ainda pode mudar o status por lá.
+    opcoes:
+      - texto: "A mensagem de erro, com o título ainda preenchido."
+        correta: true
+        explicacao: "Com a falha, só o segundo argumento roda. O `Reset` e a mensagem de sucesso estão no terceiro, que exige gravação sem erro."
+      - texto: "A mensagem de erro, com o título apagado."
+        explicacao: "Veja em qual argumento está o `Reset` e quando esse argumento é executado."
+      - texto: "As duas mensagens, uma depois da outra."
+        explicacao: "Seria assim se tudo estivesse encadeado com `;;`. O `IfError` escolhe um caminho."
+      - texto: "Só a mensagem de sucesso, porque o erro foi tratado."
+        explicacao: "Tratar o erro é decidir o que fazer com ele. A gravação continua sem ter acontecido."
 ---
 
-O formulário resolve boa parte dos cadastros. Mas e o botão "Recusar", que muda um único campo? E a tela que grava três solicitações de uma vez? Para esses casos existe o `Patch`, que grava exatamente o que você mandar. Com o controle vem a responsabilidade: validar e tratar o erro agora é com você.
+O formulário resolve boa parte dos cadastros. Mas e o botão "Recusar", que muda um único campo? E a tela que grava três solicitações de uma vez? Para esses casos existe o `Patch`, que grava exatamente o que recebeu. O controle vem com uma responsabilidade: validar e tratar o erro passa a ser trabalho de quem escreve a fórmula.
 
 ## Formulário ou Patch
 
 | | `SubmitForm` | `Patch` |
 |---|---|---|
-| Validação de obrigatórios | Automática | Você escreve |
+| Campos obrigatórios | Conferidos antes de enviar | A fórmula precisa conferir |
 | Resultado | `OnSuccess` e `OnFailure` | `IfError` |
-| Colunas especiais | Prontas nos cartões | Você monta o registro |
+| Colunas especiais | Prontas nos campos do formulário | O registro é montado na fórmula |
 | Melhor para | Cadastro comum | Mudar poucos campos, gravar várias linhas, telas fora do padrão |
 
-Comece pelo formulário. Passe para o `Patch` quando ele atrapalhar.
+O formulário é o ponto de partida. O `Patch` entra quando ele atrapalha.
 
-## Criar e alterar
+## A base decide se cria ou altera
 
-`Patch` recebe a fonte, o **registro base** e as mudanças. O registro base decide se é criação ou alteração.
-
-Para alterar, a base vem da fonte:
+`Patch` recebe três coisas: a fonte, o **registro base** e as mudanças. Para alterar, a base é um registro que veio da fonte:
 
 ```powerfx
 Patch(
     Solicitações;
-    galSolicitacoes.Selected;
-    {Título: "Monitor 27 polegadas"}
+    LookUp(Solicitações; ID = 1);
+    {Título: "Trocar monitor da recepção"}
 )
 ```
 
-Para criar, a base é `Defaults`:
+`LookUp` devolve o primeiro registro que atende à condição. Veja o item 1 antes e depois:
+
+| | ID | Título | Status | Área |
+|---|---|---|---|---|
+| Antes | 1 | Trocar monitor | Aberta | TI |
+| Depois | 1 | Trocar monitor da recepção | Aberta | TI |
+
+Só o campo citado mudou. Essa é a característica central do `Patch`: o que não aparece nas mudanças fica como estava.
+
+Para criar, a base é `Defaults`, que devolve um registro com os valores padrão da fonte:
 
 ```powerfx
 Patch(
     Solicitações;
     Defaults(Solicitações);
-    {Título: "Monitor 27 polegadas"}
+    {Título: "Comprar mesa"}
 )
 ```
 
-Só os campos citados mudam. A função devolve o registro gravado, já com o `ID` que o SharePoint gerou.
+O resultado é um item novo, com o título informado e o Status `Aberta`, que é o padrão definido na lista. Nos dois casos, a função devolve o registro gravado, já com o `ID` que o SharePoint gerou.
 
-## Colunas de escolha, pesquisa e pessoa
+## Colunas que são registros
 
-Essas colunas são registros, e cada tipo tem o seu formato.
+Escolha, pesquisa e pessoa não são textos. Cada uma chega como um registro e precisa ser gravada no mesmo formato:
 
-**Escolha** pede o campo `Value`, com o texto idêntico ao da lista:
+| Tipo de coluna | Para ler | Para gravar |
+|---|---|---|
+| Texto | `Título` | `{Título: "Mesa"}` |
+| Escolha | `Status.Value` | `{Status: {Value: "Aberta"}}` |
+| Pesquisa | `Área.Value` | `{Área: {Id: 3; Value: "TI"}}` |
+| Pessoa | `Solicitante.DisplayName` | um registro com `Claims` e outros campos |
 
-```powerfx
-{Status: {Value: "Aberta"}}
-```
+Na pesquisa, só o texto não basta, porque duas áreas poderiam ter o mesmo nome. O `Id` diz qual delas é.
 
-**Pesquisa** pede `Id` e `Value`. Só o texto não basta, porque duas áreas poderiam ter o mesmo nome. Em vez de montar à mão, ofereça as opções com `Choices` em uma caixa de combinação `cmbArea`, com seleção única. A propriedade `Items` fica assim:
-
-```powerfx
-Choices(Solicitações.Área)
-```
-
-O item escolhido já traz os dois campos:
-
-```powerfx
-{Área: {Id: cmbArea.Selected.Id; Value: cmbArea.Selected.Value}}
-```
-
-**Pessoa** pede um registro que identifique o usuário no Microsoft 365. O campo que faz isso é `Claims`, um texto com um prefixo fixo seguido do e-mail:
+Na coluna de pessoa, o campo que identifica o usuário é `Claims`, um texto com um prefixo fixo seguido da conta:
 
 ```powerfx
 {
@@ -184,89 +215,82 @@ O item escolhido já traz os dois campos:
 }
 ```
 
-Os três últimos campos vão vazios, porque o SharePoint os preenche a partir do diretório. Se a gravação falhar, coloque em um rótulo o `Claims` de um item já existente, como `galSolicitacoes.Selected.Solicitante.Claims`, e compare com o que você montou. O formato pode variar para grupos e contas externas.
+Não é preciso decorar esse registro. O que importa é reconhecer que uma pessoa é gravada como registro e que `Claims` precisa apontar para uma conta real.
 
-## Exemplo: gravar uma solicitação com validação
+O texto da escolha tem que ser idêntico ao da lista. `Em analise` e `Em análise` são valores diferentes.
 
-A tela tem `txtTitulo`, `cmbArea` e o botão `btnSalvar`. Primeiro, impeça o envio incompleto. `DisplayMode` do botão:
+## O que acontece quando a gravação falha
+
+A rede cai, a sessão expira, falta permissão. Compare duas versões do mesmo botão:
+
+```powerfx
+// Versão A: ações encadeadas
+Patch(Solicitações; Defaults(Solicitações); {Título: txtTitulo.Text});;
+Reset(txtTitulo);;
+Notify("Solicitação registrada"; NotificationType.Success)
+```
+
+```powerfx
+// Versão B: com IfError
+IfError(
+    Patch(Solicitações; Defaults(Solicitações); {Título: txtTitulo.Text});
+    Notify($"Não foi possível salvar: {FirstError.Message}"; NotificationType.Error);
+    Reset(txtTitulo);;
+    Notify("Solicitação registrada"; NotificationType.Success)
+)
+```
+
+| Quando a gravação falha | Versão A | Versão B |
+|---|---|---|
+| O item foi gravado? | Não | Não |
+| Mensagem que aparece no final | "Solicitação registrada" | "Não foi possível salvar" |
+| O texto digitado | É apagado | Continua no campo |
+
+No Power Fx, um erro não interrompe a sequência de ações. Cada uma, separada por `;;`, responde só por si. A versão A comemora uma falha e ainda apaga o trabalho da pessoa.
+
+Leia o `IfError` em três partes, separadas por `;`:
+
+1. **O que tentar**: o `Patch`.
+2. **O que fazer se falhar**: avisar. `FirstError.Message` traz o texto do erro.
+3. **O que fazer se der certo**: limpar e comemorar. Aqui há duas ações, unidas por `;;`.
+
+## Validar antes e evitar o toque duplo
+
+O `Patch` não confere os campos para mostrar à pessoa o que falta. Quem impede o envio incompleto é a fórmula do botão, na propriedade `DisplayMode`:
 
 ```powerfx
 If(
-    Len(Trim(txtTitulo.Text)) >= 5 &&
-    !IsBlank(cmbArea.Selected.Id) &&
-    !locSalvando;
+    Len(Trim(txtTitulo.Text)) >= 5 && !IsBlank(cmbArea.Selected.Id) && !locSalvando;
     DisplayMode.Edit;
     DisplayMode.Disabled
 )
 ```
 
-Mostre ao lado do campo o que falta. Um botão apagado sem explicação só irrita. Agora o `OnSelect`:
+O `!` significa "não". O botão fica ativo quando o título tem pelo menos 5 caracteres, há uma área escolhida e nenhuma gravação está em andamento.
 
-```powerfx
-UpdateContext({locSalvando: true});;
-IfError(
-    Patch(
-        Solicitações;
-        Defaults(Solicitações);
-        {
-            Título: Trim(txtTitulo.Text);
-            Data: Today();
-            Status: {Value: "Aberta"};
-            Área: {Id: cmbArea.Selected.Id; Value: cmbArea.Selected.Value};
-            Solicitante: {
-                Claims: "i:0#.f|membership|" & Lower(User().Email);
-                DisplayName: User().FullName;
-                Email: User().Email;
-                Department: "";
-                JobTitle: "";
-                Picture: ""
-            }
-        }
-    );
-    Notify($"Não foi possível salvar: {FirstError.Message}"; NotificationType.Error);
-    Reset(txtTitulo);;
-    Reset(cmbArea);;
-    Notify("Solicitação registrada"; NotificationType.Success);;
-    Back()
-);;
-UpdateContext({locSalvando: false})
-```
+| Título | Área | `locSalvando` | Botão |
+|---|---|---|---|
+| `Mesa` | TI | `false` | Desativado |
+| `Comprar mesa` | vazia | `false` | Desativado |
+| `Comprar mesa` | TI | `false` | Ativo |
+| `Comprar mesa` | TI | `true` | Desativado |
 
-Leia o `IfError` em três partes: o que tentar, o que fazer se falhar e o que fazer se der certo. No caso de falha, os campos continuam preenchidos, e a pessoa pode tentar de novo.
+`locSalvando` é uma variável que vira `true` antes do `Patch` e volta a `false` depois. Sem ela, dois toques rápidos criam duas solicitações iguais.
 
-`locSalvando` desativa o botão enquanto a gravação acontece. Sem isso, dois toques rápidos criam duas solicitações.
+## Confusões comuns
 
-Para gravar o rascunho da aula anterior, repita um `Patch` por linha com `ForAll`:
+**"Validei na tela, então o dado está protegido."** Quem abre a lista direto não passa pela sua fórmula. Regras que não podem falhar ficam também na lista.
 
-```powerfx
-ForAll(
-    colRascunho As linha;
-    Patch(
-        Solicitações;
-        Defaults(Solicitações);
-        {Título: linha.Titulo; Data: Today(); Status: {Value: "Aberta"}}
-    )
-)
-```
+**"O Patch apagou os outros campos."** Ele não mexe no que não foi citado. Se um campo mudou, ele estava nas mudanças.
 
-`As linha` dá um nome ao registro da vez e evita confusão com as colunas da lista.
+**"Existem conflitos com alterações no servidor."** Outra pessoa mudou o item depois que o app o leu. É preciso buscar a versão atual, com `Refresh(Solicitações)`, e tentar de novo.
 
-## Erros comuns
-
-**Gravar sem `IfError`.** Se a sessão expirou ou falta permissão, a sequência continua e a tela mostra "Salvo". Mensagem de sucesso só no ramo de sucesso.
-
-**Conflito de edição.** "Existem conflitos com alterações no servidor" indica que outra pessoa mudou o item depois que o app o leu. Chame `Refresh(Solicitações)` e tente de novo.
-
-**Pessoa que não existe no diretório.** O `Claims` precisa apontar para uma conta real. Em empresas onde o nome de entrada difere do e-mail, confirme com o mentor qual dos dois usar.
-
-**Texto de escolha com acento diferente.** `Em analise` e `Em análise` são valores distintos. Guarde os textos em uma fórmula nomeada.
-
-**Validar só na tela.** Marque também a coluna como obrigatória na lista. O app não é a única porta de entrada.
+**"Deu erro de tipo no Status."** Quase sempre é um texto solto onde a coluna espera `{Value: ...}`.
 
 ## O que levar daqui
 
 - Formulário para cadastros comuns, `Patch` para gravações específicas.
-- `Defaults` como base cria. Um registro da fonte como base altera.
-- Escolha usa `{Value}`, pesquisa usa `{Id; Value}` e pessoa usa um registro com `Claims`.
-- `IfError` separa o caminho da falha do caminho do sucesso.
-- Bloqueie o botão durante a gravação para não duplicar registros.
+- `Defaults` como base cria. Um registro da fonte como base altera, e só nos campos citados.
+- Escolha usa `{Value}`, pesquisa usa `{Id; Value}`, e pessoa usa um registro com `Claims`.
+- Com `;;`, a sequência continua depois de um erro. `IfError` separa os dois caminhos.
+- Mensagem de sucesso só no ramo de sucesso.

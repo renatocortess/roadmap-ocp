@@ -1,21 +1,21 @@
 ---
 titulo: "Relacionamentos: cardinalidade, direção do filtro e relações inativas"
-resumo: Ligar fatos e dimensões, entender por onde o filtro passa e usar uma segunda data com relacionamento inativo.
+resumo: Entender como fatos e dimensões se ligam, por onde o filtro passa e o que fazer quando há duas datas para um calendário.
 nivel: intermediario
 tipo: aula
-duracaoMin: 105
+duracaoMin: 70
 objetivos:
-  - Criar relacionamentos de um para muitos entre dimensões e fato
+  - Reconhecer a cardinalidade de um relacionamento a partir das chaves
   - Prever por onde um filtro passa em um modelo estrela
-  - Justificar quando evitar o filtro nas duas direções
-  - Usar um relacionamento inativo com USERELATIONSHIP
+  - Diagnosticar totais repetidos e itens "(Em branco)"
+  - Explicar para que serve um relacionamento inativo
 videos:
   - youtubeId: "LRhc-zTkCLY"
     titulo: "Relacionamentos no Power BI em 15 minutos"
     canal: "Hashtag Treinamentos"
     idioma: pt
     duracaoSeg: 1002
-    descricao: "Explica chave primária, chave estrangeira, fato e dimensão e cria os relacionamentos na tela. Comece por ele."
+    descricao: "Explica chave primária, chave estrangeira, fato e dimensão e mostra os relacionamentos na tela. Comece por ele."
   - youtubeId: "CFt_ZH8f_Rk"
     titulo: "💔 Relacionamentos Bidirecionais Não são Amorosos no Power BI"
     canal: "Xperiun | Data Analytics"
@@ -27,10 +27,6 @@ referencias:
     url: https://learn.microsoft.com/pt-br/power-bi/transform-model/desktop-relationships-understand
     descricao: Cardinalidade, direção de filtro, relações ativas e o que acontece com chaves sem par.
     tipo: documentacao
-  - titulo: Criar e gerenciar relações
-    url: https://learn.microsoft.com/pt-br/power-bi/transform-model/desktop-create-and-manage-relationships
-    descricao: Passo a passo na tela, inclusive a mensagem de valores exclusivos.
-    tipo: documentacao
   - titulo: Relações ativas e inativas
     url: https://learn.microsoft.com/pt-br/power-bi/guidance/relationships-active-inactive
     descricao: Quando usar relação inativa e quando duplicar a dimensão de datas.
@@ -41,130 +37,149 @@ referencias:
     tipo: documentacao
 exercicios:
   - tipo: quiz
-    enunciado: "No modelo estrela, `Produto` e `Territorio` têm relacionamento de um para muitos com `Vendas`, em direção única. Você seleciona a categoria `Bikes`. O que é filtrado?"
+    enunciado: "No modelo estrela da loja, `Produto` e `Territorio` se ligam a `Vendas` de um para muitos, em direção única. Alguém seleciona a categoria `Roupas`. O que é filtrado?"
     opcoes:
-      - texto: "Só `Vendas`, que passa a mostrar apenas itens de bicicletas."
+      - texto: "`Vendas` e também `Territorio`, que fica só com Santos."
+        explicacao: "Para chegar a `Territorio`, o filtro teria que subir do lado \"muitos\" para o lado \"um\". Veja o que a direção única permite."
+      - texto: "Só `Territorio`, porque a categoria já está em `Produto`."
+        explicacao: "As duas dimensões não têm ligação direta. O caminho passa pelo fato."
+      - texto: "Só `Vendas`, que passa a ter apenas o item da Camiseta."
         correta: true
-        explicacao: "O filtro sai do lado \"um\" (`Produto`) e chega ao lado \"muitos\" (`Vendas`). Em direção única, ele não sobe de `Vendas` para `Territorio`."
-      - texto: "`Vendas` e também `Territorio`, que fica só com os territórios em que houve venda de bicicletas."
-        explicacao: "Para chegar a `Territorio`, o filtro teria que ir do lado \"muitos\" para o \"um\". Isso só acontece com a direção definida como ambas."
+        explicacao: "O filtro sai do lado \"um\" (`Produto`) e chega ao lado \"muitos\" (`Vendas`). Em direção única, ele não continua até `Territorio`."
       - texto: "Nada, porque o filtro precisa ser aplicado em `Vendas`."
         explicacao: "Filtrar pela dimensão é a forma normal de usar o modelo. O relacionamento leva o filtro até o fato."
   - tipo: quiz
-    enunciado: "Um gráfico de vendas por categoria mostra o mesmo valor, 109,8 milhões, em todas as barras. Qual é a causa mais provável?"
+    enunciado: |
+      Uma tabela do relatório mostra isto:
+
+      | Categoria | Total vendido |
+      |---|---|
+      | Bicicletas | 4.000 |
+      | Acessórios | 4.000 |
+      | Roupas | 4.000 |
+
+      O total da loja é 4.000. Qual é a causa mais provável?
     opcoes:
-      - texto: "As categorias venderam a mesma coisa."
-        explicacao: "E cada uma teria vendido exatamente o total da empresa. Valor idêntico em todas as linhas é sinal de filtro que não chegou."
-      - texto: "O visual está em modo de contagem, e não de soma."
-        explicacao: "Uma contagem por categoria também variaria, se o filtro estivesse chegando ao fato."
       - texto: "Falta o relacionamento entre `Produto` e `Vendas`."
         correta: true
-        explicacao: "Sem ligação, a categoria não filtra o fato, e cada barra soma a tabela inteira. Abra a exibição de modelo e confira a linha entre as duas."
+        explicacao: "Sem ligação, a categoria não filtra o fato, e cada linha soma a tabela inteira. Valor idêntico em todas as linhas é o sinal clássico."
+      - texto: "As vendas foram carregadas três vezes."
+        explicacao: "Nesse caso o total da loja também teria triplicado, e ele está certo."
+      - texto: "O visual está contando linhas em vez de somar valores."
+        explicacao: "Uma contagem também mudaria de categoria para categoria, se o filtro estivesse chegando ao fato."
+      - texto: "Há um produto sem categoria no cadastro."
+        explicacao: "Isso criaria uma linha a mais, em branco. Não igualaria as outras três."
   - tipo: quiz
-    enunciado: "`Vendas` tem `DataPedido` e `DataEnvio`, as duas ligadas a `Calendario[Data]`. Por que uma das linhas aparece tracejada?"
-    opcoes:
-      - texto: "Porque as datas de envio não existem no calendário, e o Power BI sinaliza a falha."
-        explicacao: "Datas sem par gerariam um item em branco, e não uma linha tracejada."
-      - texto: "Porque só um caminho entre duas tabelas pode estar ativo."
-        correta: true
-        explicacao: "Com dois caminhos ativos, o Power BI não saberia por qual filtrar. O inativo fica disponível para uso em medidas com `USERELATIONSHIP`."
-      - texto: "Porque o relacionamento é de muitos para muitos."
-        explicacao: "A cardinalidade aparece como `1` e `*` nas pontas. O tracejado indica se está ativo."
-      - texto: "Porque a coluna foi ocultada no modelo."
-        explicacao: "Ocultar coluna não muda o relacionamento nem o desenho da linha."
-  - tipo: pratico
     enunciado: |
-      Complete os relacionamentos da estrela e crie a medida `Vendas por envio`, que soma as vendas pela data de envio. Monte uma tabela com `Calendario[Ano]`, a soma de `ValorVenda` e a sua medida.
+      Veja a coluna de chave de duas tabelas:
 
-      Está pronto quando os totais por ano forem diferentes entre as duas colunas, mas o total geral for igual: 109.846.381,40.
-    solucao: |
-      Relacionamentos, todos de um para muitos e em direção única:
+      | Tabela | Valores de `AreaID` |
+      |---|---|
+      | `Areas` | 1, 2, 3 |
+      | `Solicitacoes` | 1, 1, 2, 3, 3, 3 |
 
-      | Lado um | Lado muitos | Estado |
-      |---|---|---|
-      | `Produto[ProdutoID]` | `Vendas[ProdutoID]` | ativo |
-      | `Territorio[TerritorioID]` | `Vendas[TerritorioID]` | ativo |
-      | `Cliente[ClienteID]` | `Vendas[ClienteID]` | ativo |
-      | `Calendario[Data]` | `Vendas[DataPedido]` | ativo |
-      | `Calendario[Data]` | `Vendas[DataEnvio]` | inativo |
-
-      ```dax
-      Vendas por envio =
-      CALCULATE(
-          SUM(Vendas[ValorVenda]),
-          USERELATIONSHIP(Vendas[DataEnvio], Calendario[Data])
-      )
-      ```
-
-      Os anos diferem porque o envio acontece cerca de uma semana depois do pedido: o que foi pedido no fim de dezembro conta no ano seguinte. O total é igual porque nenhuma venda se perdeu, só mudou de ano.
-
-      Confira no banco:
-
-      ```sql
-      SELECT YEAR(h.ShipDate) AS AnoEnvio, SUM(d.LineTotal) AS Vendas
-      FROM Sales.SalesOrderHeader AS h
-      INNER JOIN Sales.SalesOrderDetail AS d ON d.SalesOrderID = h.SalesOrderID
-      GROUP BY YEAR(h.ShipDate)
-      ORDER BY AnoEnvio;
-      ```
-
-      Se aparecer uma linha com ano em branco, há datas de envio fora do calendário. Confira se o fim do calendário usa `MAX(Vendas[DataEnvio])`.
+      Qual é a cardinalidade entre `Areas` e `Solicitacoes`?
+    opcoes:
+      - texto: "Um para um, porque as duas têm os mesmos códigos."
+        explicacao: "Um para um exige que a chave não se repita em nenhum dos lados. Olhe os valores da segunda tabela."
+      - texto: "Um para muitos."
+        correta: true
+        explicacao: "Em `Areas`, cada código aparece uma vez. Em `Solicitacoes`, ele se repete. É a ligação normal entre dimensão e fato."
+      - texto: "Muitos para muitos, porque há códigos repetidos."
+        explicacao: "Só um dos lados tem repetição. Para ser muitos para muitos, os dois precisariam ter."
+  - tipo: quiz
+    enunciado: "`Vendas` tem `DataPedido` e `DataEnvio`, as duas ligadas a `Calendario[Data]`. Uma das linhas aparece tracejada no diagrama. O que isso significa?"
+    opcoes:
+      - texto: "Que há datas de envio fora do calendário."
+        explicacao: "Datas sem par apareceriam como \"(Em branco)\" nos visuais. O desenho da linha não muda por isso."
+      - texto: "Que esse relacionamento é de muitos para muitos."
+        explicacao: "A cardinalidade aparece nas pontas, como `1` e `*`. O traço indica outra coisa."
+      - texto: "Que esse relacionamento foi criado automaticamente."
+        explicacao: "O Power BI não distingue no desenho o que ele detectou do que alguém criou."
+      - texto: "Que esse relacionamento está inativo."
+        correta: true
+        explicacao: "Só um caminho entre duas tabelas pode estar ativo. O outro fica disponível para medidas que o chamem com `USERELATIONSHIP`."
+  - tipo: quiz
+    enunciado: "O total por ano da medida `Vendas por envio` é diferente do total por ano das vendas comuns, mas o total geral das duas é igual. O que isso indica?"
+    opcoes:
+      - texto: "Que a medida está errada, porque os anos deveriam bater."
+        explicacao: "Um pedido de 30 de dezembro pode ser enviado em janeiro. Pense em qual ano cada medida o coloca."
+      - texto: "Que algumas vendas mudaram de ano, sem que nenhuma se perdesse."
+        correta: true
+        explicacao: "Uma medida usa a data do pedido, e a outra, a do envio. As vendas são as mesmas, distribuídas em anos diferentes."
+      - texto: "Que o relacionamento com a data de envio não foi usado."
+        explicacao: "Se não tivesse sido usado, as duas medidas dariam o mesmo valor em cada ano."
+  - tipo: quiz
+    enunciado: "Uma venda chega com `ProdutoID` 9, que não existe em `Produto`. O que o relatório por categoria mostra?"
+    opcoes:
+      - texto: "A venda aparece em uma linha \"(Em branco)\"."
+        correta: true
+        explicacao: "O Power BI não descarta a venda: ele a reúne em uma linha em branco da dimensão. O conserto é completar o cadastro, e não esconder a linha."
+      - texto: "A venda some, e o total geral fica menor."
+        explicacao: "O valor continua no fato e no total. Falta só a que categoria atribuir."
+      - texto: "A venda é somada à primeira categoria da lista."
+        explicacao: "O Power BI não escolhe uma categoria por conta própria."
+      - texto: "O relatório para com erro de chave inválida."
+        explicacao: "Um banco com chave estrangeira recusaria a linha. O modelo do Power BI aceita e sinaliza de outra forma."
 ---
 
-Você coloca a categoria e o valor vendido em um gráfico, e todas as barras têm o mesmo tamanho. Os dados estão certos. O que falta é dizer ao Power BI como a tabela de produtos se liga à de vendas. Esse vínculo é o **relacionamento**, e é por ele que os filtros andam.
+Um gráfico de vendas por categoria mostra todas as barras do mesmo tamanho. Os dados estão certos. O que falta é dizer ao Power BI como a tabela de produtos se liga à de vendas. Esse vínculo é o **relacionamento**, e é por ele que os filtros andam.
 
 ## Um para muitos: a ligação normal de uma estrela
 
-**Cardinalidade** diz quantas linhas de cada lado podem ter o mesmo valor de chave. Entre dimensão e fato, ela é de **um para muitos**: cada produto aparece uma vez em `Produto` e muitas vezes em `Vendas`. Na exibição de modelo, o lado único mostra `1` e o outro mostra `*`.
+**Cardinalidade** diz quantas linhas de cada lado podem ter o mesmo valor de chave. Compare a coluna `ProdutoID` nas duas tabelas da loja:
+
+| Tabela | Valores de `ProdutoID` | Repete? |
+|---|---|---|
+| `Produto` | 1, 2, 3, 4, 5 | Não |
+| `Vendas` | 1, 3, 2, 4, 3, 1, 2 | Sim |
+
+Cada produto aparece uma vez no cadastro e pode aparecer muitas vezes nas vendas. É uma ligação de **um para muitos**. No diagrama do modelo, o lado único mostra `1`, e o outro mostra `*`.
 
 | Cardinalidade | Quando aparece |
 |---|---|
-| Um para muitos (`1:*`) | Dimensão e fato. É a que você quer |
+| Um para muitos (`1:*`) | Dimensão e fato. É a que se quer |
 | Um para um (`1:1`) | Rara. Em geral, as duas tabelas deveriam ser uma |
 | Muitos para muitos (`*:*`) | Chave repetida nos dois lados. Desconfie antes de aceitar |
 
-O nome não é detalhe: no Power BI, quem é dimensão e quem é fato sai justamente do lado do relacionamento em que a tabela está.
-
-## Criar os relacionamentos
-
-Ao carregar tabelas, o Power BI tenta adivinhar ligações pelo nome das colunas. Às vezes acerta, às vezes liga o que não devia. Confira sempre:
-
-1. Abra a exibição **Modelo**.
-2. Arraste `Produto[ProdutoID]` até `Vendas[ProdutoID]`. Se a linha já existe, dê dois cliques nela.
-3. Confira na janela: cardinalidade de um para muitos, direção de filtro **Única**, relação ativa.
-4. Repita com `Territorio` e `Cliente`.
-
-Se aparecer "uma das colunas deve ter valores exclusivos", a dimensão tem chave repetida. Volte ao Power Query e descubra por quê, antes de remover duplicatas às cegas.
+Se o Power BI avisa que "uma das colunas deve ter valores exclusivos", a dimensão tem chave repetida. A pergunta útil é por que ela se repete. Remover duplicatas às cegas pode apagar o registro certo.
 
 ## O filtro desce da dimensão para o fato
 
-A seta no meio da linha mostra a direção. Selecionar `Bikes` filtra `Produto`, o relacionamento leva a seleção para `Vendas`, e a soma considera só aqueles itens.
+Uma seta no meio da linha mostra a direção. Veja o que acontece quando alguém seleciona a categoria `Acessórios`:
 
-O filtro vai do lado `1` para o lado `*`. Escolher bicicletas não reduz a lista de territórios.
+```text
+1. Produto fica com 2 linhas: Capacete (3) e Garrafa (5)
+2. O relacionamento leva os códigos 3 e 5 para Vendas
+3. Vendas fica com os itens 2 e 5, que são do Capacete
+4. A soma de ValorVenda considera só eles: 100 + 200 = 300
+```
 
-Existe a opção **Ambas**, em que o filtro também sobe. Ela parece resolver problemas e costuma criar outros: consultas mais lentas e, com vários fatos, mais de um caminho possível entre duas tabelas, o que torna o resultado ambíguo. Deixe em Única e só mude com um motivo que você saiba explicar.
+Repetindo para cada categoria, o visual mostra:
+
+| Categoria | Com relacionamento | Sem relacionamento |
+|---|---|---|
+| Bicicletas | 3.600 | 4.000 |
+| Acessórios | 300 | 4.000 |
+| Roupas | 100 | 4.000 |
+| Total | 4.000 | 4.000 |
+
+A coluna da direita é o defeito do começo da aula. Sem ligação, o filtro para em `Produto`, e cada linha soma a tabela inteira de vendas.
+
+O filtro vai do lado `1` para o lado `*`, e só nesse sentido. Selecionar `Acessórios` não reduz a lista de territórios, embora esses itens só tenham sido vendidos em Santos.
+
+Existe a direção **Ambas**, em que o filtro também sobe do fato para a dimensão. Ela parece resolver problemas e costuma criar outros: consultas mais lentas e, quando há mais de um fato, mais de um caminho possível entre duas tabelas, o que torna o resultado ambíguo. A regra é deixar em **Única** e só mudar com um motivo que se saiba explicar.
 
 ## Duas datas e um só calendário
 
-`Vendas` tem a data do pedido e a do envio. Para testar, crie um calendário mínimo em **Modelagem > Nova tabela**:
+`Vendas` tem a data do pedido e a do envio, e o relatório tem um único `Calendario`, com uma linha por dia. As duas colunas podem se ligar a ele, mas só pode haver **um caminho ativo** entre duas tabelas. O segundo fica **inativo** e aparece tracejado:
 
-```dax
-Calendario =
-SELECTCOLUMNS(
-    CALENDAR(
-        DATE(YEAR(MIN(Vendas[DataPedido])), 1, 1),
-        DATE(YEAR(MAX(Vendas[DataEnvio])), 12, 31)
-    ),
-    "Data", [Date],
-    "Ano", YEAR([Date])
-)
+```text
+Calendario[Data]  1 ————————> *  Vendas[DataPedido]   (ativo)
+Calendario[Data]  1 - - - - > *  Vendas[DataEnvio]    (inativo)
 ```
 
-`CALENDAR` gera uma linha por dia entre duas datas. As datas saem dos próprios dados, então o calendário cresce sozinho a cada atualização.
-
-Agora ligue `Calendario[Data]` a `Vendas[DataPedido]` e depois a `Vendas[DataEnvio]`. A primeira linha fica contínua, a segunda fica **tracejada**. Só pode haver um caminho ativo entre duas tabelas, e o segundo nasce **inativo**.
-
-Uma relação inativa não faz nada sozinha. Você a liga dentro de um cálculo:
+Uma relação inativa não faz nada sozinha. Ela é ligada dentro de um cálculo:
 
 ```dax
 Vendas por envio =
@@ -174,23 +189,34 @@ CALCULATE(
 )
 ```
 
-`CALCULATE` é assunto da aula 6. Por ora, leia assim: some as vendas usando a ligação pela data de envio, só nesta conta.
+`CALCULATE` é assunto da aula 6. Por ora, leia assim: some as vendas usando a ligação pela data de envio, só nesta conta. O resultado na loja:
 
-Se o relatório precisa filtrar pelas duas datas ao mesmo tempo ("pedidos de maio enviados em junho"), a saída é outra: duas tabelas de data, uma para cada papel, ambas com relação ativa.
+| Mês | Pela data do pedido | Pela data de envio |
+|---|---|---|
+| Janeiro | 1.900 | 1.100 |
+| Fevereiro | 1.300 | 1.100 |
+| Março | 800 | 1.800 |
+| Total | 4.000 | 4.000 |
+
+O pedido 102, de 800, foi feito em janeiro e enviado em fevereiro. O 104, de 1.000, foi feito em fevereiro e enviado em março. Nenhuma venda se perdeu. Elas mudaram de mês, e por isso o total é o mesmo.
+
+Se o relatório precisa filtrar pelas duas datas **ao mesmo tempo** ("pedidos de fevereiro enviados em março"), a saída é outra: duas tabelas de data, uma para cada papel, as duas com relação ativa.
 
 ## Chave sem par vira linha em branco
 
-E se `Vendas` tiver um `ProdutoID` que não existe em `Produto`? O Power BI não descarta a venda. Ele cria uma linha em branco na dimensão e soma tudo ali. Se um gráfico mostra a categoria "(Em branco)", não a esconda com um filtro: falta cadastro na dimensão, ou alguma etapa do Power Query removeu linhas demais.
+Imagine uma venda com `ProdutoID` 9, que não existe no cadastro. O Power BI não descarta a venda. Ele cria uma linha em branco na dimensão e soma ali tudo o que ficou sem par.
 
-## Erros comuns
+Um "(Em branco)" em um gráfico é, portanto, um aviso: falta cadastro na dimensão, ou alguma etapa do Power Query removeu linhas demais. Esconder a linha com um filtro faz o aviso sumir e deixa a soma das barras diferente do total.
 
-**Data com hora de um lado e só data do outro.** `31/05/2025 14:30` não é igual a `31/05/2025`. O relacionamento é criado, e quase nada encontra par. Transforme em data no Power Query, como fizemos em `Vendas`.
+## Confusões comuns
 
-**Tipos diferentes na chave.** Texto `"10"` e número `10` não combinam. As duas colunas precisam ter o mesmo tipo.
+**"As datas são iguais, mas nada combina."** `31/05/2025 14:30` não é igual a `31/05/2025`. Se um lado tem hora e o outro não, o relacionamento é criado e quase nada encontra par. O mesmo vale para o texto `"10"` e o número `10`.
 
-**Usar o campo do fato no filtro.** Se o relatório filtra por `Vendas[ProdutoID]`, a seleção não alcança outros fatos. Filtre sempre pela dimensão. Para evitar engano, oculte as chaves do fato: botão direito, **Ocultar na exibição de relatório**.
+**"O Power BI detectou as ligações, então estão certas."** Ele adivinha pelo nome das colunas. Às vezes acerta, às vezes liga o que não devia.
 
-**Aceitar muitos para muitos porque o aviso sumiu.** Quase sempre indica dimensão com chave repetida, e os totais podem não fechar.
+**"Tanto faz filtrar por `Produto[ProdutoID]` ou `Vendas[ProdutoID]`."** O filtro pelo campo do fato não alcança outros fatos do modelo. Filtre pela dimensão. É por isso que os times costumam ocultar as chaves do fato.
+
+**"Aceitei muitos para muitos e o aviso sumiu."** O aviso sumiu, e a chave repetida continua lá. Os totais podem não fechar.
 
 ## O que levar daqui
 
@@ -198,4 +224,3 @@ E se `Vendas` tiver um `ProdutoID` que não existe em `Produto`? O Power BI não
 - O filtro desce da dimensão para o fato. Valor igual em todas as linhas indica que ele não chegou.
 - Só um caminho entre duas tabelas fica ativo. O outro é usado com `USERELATIONSHIP`.
 - "(Em branco)" em um gráfico é aviso de cadastro faltando.
-- Confira o que a detecção automática criou.

@@ -15,4 +15,4 @@ termosPesquisa:
   - "AI responsible use guidelines"
 trilha:
   titulo: "Usar IA com critério no trabalho"
-  descricao: "Entenda o que um modelo de linguagem faz e o que ele não faz, escreva bons pedidos, escolha o modelo adequado, proteja os dados da empresa e confira as respostas antes de usar."
+  descricao: "Entenda o que um modelo de linguagem faz e o que ele não faz, compare pedidos bons e ruins, saiba como escolher um modelo, o que pode ser colado e como conferir uma resposta. As aulas trazem prompts e respostas de exemplo, então dá para estudar sem acesso à ferramenta."

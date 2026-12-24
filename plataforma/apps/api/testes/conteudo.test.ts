@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import type { AulaAdmin, ModuloAdminDetalhado } from '@plataforma/compartilhado';
+import type { AulaAdmin, AulaDetalhada, ModuloAdminDetalhado } from '@plataforma/compartilhado';
 import { semearConteudo } from '../../../scripts/banco/semear.ts';
 import { aulaExemplo, CONTAS, moduloExemplo, prepararApi, VIDEO_INEXISTENTE } from './apoio.ts';
 
@@ -37,6 +37,14 @@ describe('administração do conteúdo e progresso', () => {
     const { body } = await aluno.get('/api/modulos/modulo-teste/aulas/primeira-aula').expect(200);
     expect(JSON.stringify(body)).not.toContain('"correta":true');
     expect(JSON.stringify(body)).not.toContain('Esta é a certa.');
+  });
+  it('só conclui a aula com acertos suficientes', async () => {
+    const pergunta = `/api/exercicios/${aula.exercicios[0]!.id}/resposta`;
+    const conclusao = `/api/aulas/${aula.id}/conclusao`;
+    expect((await aluno.put(conclusao).expect(409)).body.erro.mensagem).toContain('pelo menos 1 de 1');
+    await aluno.post(pergunta).send({ opcao: 1 }).expect(200);
+    await aluno.put(conclusao).expect(409);
+    expect((await aluno.get('/api/painel').expect(200)).body.geral.aulasConcluidas).toBe(0);
   });
   it('registra resposta e conclusão só para quem fez', async () => {
     const resposta = await aluno.post(`/api/exercicios/${aula.exercicios[0]!.id}/resposta`).send({ opcao: 0 }).expect(200);
@@ -83,9 +91,26 @@ describe('administração do conteúdo e progresso', () => {
 });
 
 describe('conteúdo dos arquivos', () => {
+  it('a atualização troca as perguntas e mantém a aula concluída', async () => {
+    expect((await semearConteudo(api.banco)).modulosNovos).toBeGreaterThan(0);
+    const rota = '/api/modulos/git/aulas/instalar-e-configurar';
+    const antes = (await aluno.get(rota).expect(200)).body.aula as AulaDetalhada;
+    for (const e of antes.exercicios) {
+      for (let opcao = 0; opcao < e.opcoes!.length; opcao++) {
+        const { body } = await aluno.post(`/api/exercicios/${e.id}/resposta`).send({ opcao }).expect(200);
+        if (body.resposta.correta) break;
+      }
+    }
+    await aluno.put(`/api/aulas/${antes.id}/conclusao`).expect(200);
+    const { trilhas } = (await aluno.get('/api/modulos/git').expect(200)).body.modulo;
+    await admin.patch(`/api/admin/trilhas/${trilhas[0].id}`).send({ titulo: 'Título antigo' }).expect(200);
+    expect((await semearConteudo(api.banco, { atualizar: true })).aulasAtualizadas).toBeGreaterThan(100);
+    const depois = (await aluno.get(rota).expect(200)).body.aula as AulaDetalhada;
+    expect(depois).toMatchObject({ id: antes.id, situacao: 'concluida', trilha: { titulo: antes.trilha.titulo } });
+    expect(depois.exercicios.every((e) => e.resposta === null)).toBe(true);
+    await aluno.put(`/api/aulas/${antes.id}/conclusao`).expect(200);
+  });
   it('entra uma vez só e respeita o que o administrador excluiu', async () => {
-    const primeira = await semearConteudo(api.banco);
-    expect(primeira.modulosNovos).toBeGreaterThan(0);
     expect(await semearConteudo(api.banco)).toEqual({ modulosNovos: 0, aulasNovas: 0, aulasAtualizadas: 0 });
     const { modulos } = (await admin.get('/api/admin/modulos')).body;
     await admin.delete(`/api/admin/modulos/${modulos[0].id}`).expect(204);

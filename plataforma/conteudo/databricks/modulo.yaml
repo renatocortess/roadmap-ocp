@@ -2,7 +2,7 @@ slug: databricks
 titulo: "Databricks"
 sigla: "DB"
 subtitulo: "Lakehouse para consumo"
-descricao: "Plataforma de dados em larga escala. Aqui o foco é consumir: encontrar a tabela certa no catálogo, consultar via SQL e conectar no Power BI, sem precisar construir pipelines."
+descricao: "Plataforma de dados em larga escala. Aqui o foco é entender e consumir: achar a tabela certa no catálogo, ler e escrever consultas em SQL e saber como o dado chega ao Power BI. Construir pipelines fica de fora."
 area: fontes
 periodo: "Semana 9"
 ordem: 7
@@ -15,4 +15,4 @@ termosPesquisa:
   - "Delta Lake basics"
 trilha:
   titulo: "Encontrar, consultar e levar para o Power BI"
-  descricao: "Entenda o que é um lakehouse, encontre a tabela certa no Unity Catalog, consulte com SQL e conecte o resultado ao Power BI, sem precisar construir pipelines."
+  descricao: "Entenda o que é um lakehouse, como avaliar uma tabela no Unity Catalog, o que muda no SQL e no custo, e que decisões levam o resultado ao Power BI com segurança."

@@ -2,11 +2,11 @@ slug: dashboards-html
 titulo: "Dashboards HTML"
 sigla: "<>"
 subtitulo: "Painéis web interativos"
-descricao: "Painéis leves em HTML, CSS e JavaScript, para quando um relatório Power BI é pesado demais ou o visual precisa ser sob medida."
+descricao: "Painéis leves em HTML, CSS e JavaScript, para quando um relatório Power BI é pesado demais ou o visual precisa ser sob medida. Aqui você aprende a ler o código de um painel, a prever o que ele mostra e a reconhecer um gráfico que engana."
 area: visualizacao
 periodo: "Semana 10"
 ordem: 10
-certificacao: "Sem certificação; vale o portfólio."
+certificacao: "Sem certificação central."
 conectaCom: [nodejs, react]
 termosPesquisa:
   - "CSS grid layout tutorial"
@@ -15,4 +15,4 @@ termosPesquisa:
   - "responsive dashboard CSS"
 trilha:
   titulo: "Do HTML semântico ao painel publicado"
-  descricao: "Monte a estrutura com HTML, organize com CSS Grid e Flexbox, desenhe gráficos com Chart.js a partir de uma API e entregue um painel leve que funciona bem no celular."
+  descricao: "Ao final, você explica como uma lista de dados vira números, gráficos e tabela na tela, escolhe o gráfico pela pergunta, reconhece problemas de layout, acessibilidade e segurança e decide onde um painel pode ficar."

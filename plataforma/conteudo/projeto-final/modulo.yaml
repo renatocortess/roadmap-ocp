@@ -1,17 +1,17 @@
 slug: projeto-final
-titulo: "Projeto final"
+titulo: "Revisão integrada"
 sigla: "PF"
-subtitulo: "A solução completa"
-descricao: "Junte o que você construiu nos módulos em uma única solução: lista ou tabela, app, fluxo de aprovação e relatório. O objetivo é mostrar que as peças funcionam juntas e explicar ao time por que você escolheu cada uma."
+subtitulo: "Um processo de ponta a ponta"
+descricao: "Um mesmo caso, já resolvido, visto por inteiro: o processo de Solicitações passando por lista, aplicativo, fluxo de aprovação, banco, API e relatório. Serve para entender como as peças dos outros módulos se encaixam, onde costumam falhar e por que cada uma foi escolhida."
 area: projeto
 periodo: "Semana 12"
 ordem: 14
-certificacao: "Não há certificação para esta etapa. O repositório com os projetos é o seu portfólio."
+certificacao: "Não há certificação para esta etapa. Ela revisa e conecta os assuntos da jornada."
 conectaCom: [sharepoint, sql-server, power-apps, power-automate, power-bi]
 termosPesquisa:
   - "software project README best practices"
   - "Power Platform solution architecture"
   - "how to present a technical demo"
 trilha:
-  titulo: "Do plano à apresentação"
-  descricao: "Defina o escopo e os critérios de pronto, integre as entregas dos módulos, teste de ponta a ponta, documente e apresente ao time explicando as escolhas."
+  titulo: "Um processo, seis peças"
+  descricao: "Analise o caso Solicitações em quatro aulas: o planejamento e o escopo, a integração entre as partes, os testes e a documentação e, por fim, a apresentação ao time, com a defesa de cada escolha. Tudo já está resolvido na história: o trabalho é entender as decisões."

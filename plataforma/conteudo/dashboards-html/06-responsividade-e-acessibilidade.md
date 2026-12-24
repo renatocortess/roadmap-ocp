@@ -1,21 +1,21 @@
 ---
 titulo: Responsividade e acessibilidade
-resumo: Deixar o painel legível em qualquer tela e utilizável por teclado e por leitor de tela, inclusive os gráficos.
+resumo: Reconhecer o que impede alguém de usar um painel, da cor do texto ao teclado, e prever como ele se adapta a cada tela.
 nivel: intermediario
 tipo: aula
-duracaoMin: 90
+duracaoMin: 70
 objetivos:
-  - Conferir e corrigir o contraste entre texto e fundo
-  - Usar o painel inteiro só com o teclado
-  - Oferecer uma alternativa em texto para cada gráfico
-  - Ajustar o layout com media queries, a partir da tela pequena
+  - Interpretar uma proporção de contraste e decidir se a cor serve para texto
+  - Reconhecer o que impede o uso só com o teclado
+  - Escolher uma descrição em texto útil para um gráfico
+  - Prever o efeito de uma media query em cada largura de tela
 videos:
   - youtubeId: "qawlf-3tatc"
     titulo: "RESPONSIVIDADE COM CSS PELO MÉTODO MOBILE FIRST - CURSO CSS - AULA 12"
     canal: "Tempos Esquisitos"
     idioma: pt
     duracaoSeg: 524
-    descricao: "Cria um layout adaptável começando pelo celular, a mesma ordem usada nesta aula."
+    descricao: "Cria um layout adaptável começando pelo celular, a mesma ordem explicada nesta aula."
   - youtubeId: "9zQY08vSqgs"
     titulo: "Acessibilidade na Web: Muito Além do Código - Reinaldo Ferraz"
     canal: "Hand Talk"
@@ -37,176 +37,224 @@ referencias:
     tipo: documentacao
   - titulo: Verificador de contraste
     url: https://webaim.org/resources/contrastchecker/
-    descricao: Informe duas cores e veja a proporção entre elas. Em inglês.
+    descricao: Informe duas cores e veja a proporção entre elas, com a aprovação em cada nível. Em inglês, sem cadastro. Teste as cores da tabela desta aula.
+    tipo: ferramenta
+  - titulo: WAVE
+    url: https://wave.webaim.org/
+    descricao: Analisa um site público pelo endereço e marca na página os problemas de acessibilidade. Em inglês, sem cadastro. Use com sites conhecidos, e nunca com endereços internos da empresa.
     tipo: ferramenta
 exercicios:
   - tipo: quiz
     enunciado: "Um texto cinza `#9ca3af` sobre fundo branco tem contraste de 2,54 para 1. O que fazer?"
     opcoes:
       - texto: "Manter, porque cinza claro é o padrão para textos secundários."
-        explicacao: "Texto secundário também precisa ser lido. A proporção mínima para texto comum é 4,5 para 1."
+        explicacao: "Texto secundário também precisa ser lido. A norma tem um mínimo para texto comum, e 2,54 não chega lá."
       - texto: "Escurecer o cinza até chegar a pelo menos 4,5 para 1."
         correta: true
-        explicacao: "O `#4b5563`, usado no painel, chega a 7,56 sobre o branco e continua parecendo secundário."
+        explicacao: "Esse é o mínimo da WCAG, no nível AA, para texto comum. O `#4b5563` chega a 7,56 sobre o branco e continua parecendo secundário."
       - texto: "Manter a cor e deixar o texto em itálico para compensar."
         explicacao: "O itálico não muda o contraste e ainda dificulta a leitura para muita gente."
+      - texto: "Clarear o cinza, para aumentar a proporção com o branco."
+        explicacao: "A proporção mede a diferença entre as duas cores. Aproximar uma da outra faz o quê com ela?"
   - tipo: quiz
-    enunciado: "Por que `outline: none` no foco dos botões é um problema?"
+    enunciado: "Uma regra `outline: none` tirou o contorno dos botões em foco. Quem é prejudicado?"
     opcoes:
-      - texto: "Porque quem navega por teclado deixa de saber onde está na página."
-        correta: true
-        explicacao: "O contorno é o cursor de quem usa Tab. Você pode mudar a aparência com `:focus-visible`, mas não removê-lo."
-      - texto: "Porque o botão deixa de funcionar com Enter e espaço."
-        explicacao: "O botão continua funcionando. O que some é a indicação visual."
-      - texto: "Porque o navegador ignora essa regra e gasta mais tempo para desenhar."
-        explicacao: "A regra funciona, e é por isso que ela atrapalha."
-      - texto: "Porque o leitor de tela para de anunciar o texto do botão."
+      - texto: "Quem usa mouse, porque o botão deixa de responder ao clique."
+        explicacao: "O clique não depende do contorno. A mudança é só visual."
+      - texto: "Quem usa leitor de tela, porque o texto do botão deixa de ser lido."
         explicacao: "O anúncio vem do HTML, e não do contorno."
+      - texto: "Quem usa celular, porque a área de toque fica menor."
+        explicacao: "O contorno é desenhado por fora e não faz parte da área de toque."
+      - texto: "Quem navega por teclado, porque não vê onde está na página."
+        correta: true
+        explicacao: "O contorno é o cursor de quem usa Tab. A aparência pode mudar, com `:focus-visible`, mas ele precisa existir."
   - tipo: quiz
-    enunciado: "Qual destes é o melhor `aria-label` para o gráfico de áreas?"
+    enunciado: "Qual destes é o melhor `aria-label` para o gráfico de barras por área?"
     opcoes:
-      - texto: "\"Gráfico\""
-        explicacao: "Diz o tipo do elemento e nada do conteúdo."
-      - texto: "\"Gráfico de barras horizontais azuis com três barras e eixo de zero a três\""
-        explicacao: "Descreve o desenho. Quem não vê a tela precisa da informação, e não da cor das barras."
-      - texto: "\"Solicitações por área. Financeiro: 3, Operações: 3, TI: 2.\""
+      - texto: "\"Solicitações por área. Financeiro: 2, Operações: 2, TI: 1.\""
         correta: true
         explicacao: "Traz o assunto e os valores, os mesmos que uma pessoa tira ao olhar o gráfico."
-  - tipo: pratico
+      - texto: "\"Gráfico\""
+        explicacao: "Diz o tipo do elemento e nada do conteúdo."
+      - texto: "\"Gráfico de barras horizontais azuis, com três barras e eixo de zero a dois\""
+        explicacao: "Descreve o desenho. Quem não vê a tela precisa da informação, e não da cor das barras."
+      - texto: "\"Veja a tabela abaixo para mais informações\""
+        explicacao: "Não diz do que o gráfico trata. A tabela ajuda, mas a descrição precisa valer sozinha."
+  - tipo: quiz
     enunciado: |
-      Faça uma auditoria do painel e corrija o que encontrar:
+      Qual é o tamanho dos números em um celular de 360px e em um monitor de 1280px? Considere 1rem = 16px, ou seja, 48rem = 768px.
 
-      1. Abra o F12, vá à aba **Lighthouse**, marque Acessibilidade e gere o relatório.
-      2. Sem usar o mouse, mude o filtro e role a tabela para o lado em uma janela de 360 pixels.
-      3. Aumente o zoom do navegador para 200%.
+      ```css
+      .numeros dd { font-size: 2rem; }
 
-      Anote cada problema, a correção e quem era afetado por ele.
-    solucao: |
-      Com os ajustes desta aula, o esperado é:
-
-      | Teste | Resultado |
-      |---|---|
-      | Lighthouse | Sem itens reprovados na acessibilidade |
-      | Filtro | Tab chega ao campo, e as setas mudam a opção |
-      | Tabela | Tab para na tabela, e as setas laterais a rolam |
-      | Zoom de 200% | Os cartões viram uma coluna, sem corte |
-
-      Se a tabela não recebe foco, falta o `tabindex="0"` na `div` com a classe `rolagem`.
-
-      Nota alta na ferramenta não quer dizer painel acessível. Ela acha contraste ruim e rótulo ausente, mas não sabe se a mensagem faz sentido. Por isso os testes 2 e 3 são manuais.
+      @media (min-width: 48rem) {
+        .numeros dd { font-size: 2.5rem; }
+      }
+      ```
+    opcoes:
+      - texto: "2rem nos dois, porque a primeira regra vem antes."
+        explicacao: "Quando a condição é verdadeira, a segunda regra também vale. Com a mesma especificidade, a escrita por último vence."
+      - texto: "2,5rem no celular e 2rem no monitor."
+        explicacao: "`min-width` é a largura mínima para a regra valer. Compare 360 e 1280 com 768."
+      - texto: "2rem no celular e 2,5rem no monitor."
+        correta: true
+        explicacao: "O celular tem menos de 768px e fica com o padrão. O monitor passa do mínimo, e a regra de dentro da media query vence."
+      - texto: "2,5rem nos dois, porque a segunda regra vem depois."
+        explicacao: "A ordem só decide entre regras que estão valendo. Falta conferir a condição em cada tela."
+  - tipo: quiz
+    enunciado: "Em uma tela estreita, a tabela rola para o lado com o dedo ou o mouse. Quem usa só o teclado não consegue ver as últimas colunas. O que falta?"
+    opcoes:
+      - texto: "Um `tabindex=\"5\"` em cada linha da tabela."
+        explicacao: "Números positivos furam a ordem natural da página, e o foco passa a pular. E o que rola não é a linha."
+      - texto: "Um `tabindex=\"0\"` no contêiner que rola."
+        correta: true
+        explicacao: "Com foco no contêiner, as setas laterais o movem. O zero o coloca na ordem natural do Tab."
+      - texto: "Um `aria-label` em cada célula das últimas colunas."
+        explicacao: "O texto das células já é lido. O problema é de quem enxerga a tela e não consegue rolar."
+      - texto: "Um `outline` mais grosso em volta da tabela."
+        explicacao: "O contorno mostra onde está o foco. Aqui o foco nem consegue chegar ao elemento."
+  - tipo: quiz
+    enunciado: "Uma ferramenta automática não encontrou problemas de acessibilidade no painel. O que dá para concluir?"
+    opcoes:
+      - texto: "Que o painel é acessível, porque a ferramenta segue a norma."
+        explicacao: "Parte da norma depende de julgamento. A ferramenta não sabe se um texto faz sentido."
+      - texto: "Que o resultado não serve para nada sem um especialista."
+        explicacao: "Serve: contraste baixo e rótulo ausente são encontrados rápido assim. Só não é a história inteira."
+      - texto: "Que faltam os testes manuais, como usar a página só com o teclado."
+        correta: true
+        explicacao: "A ferramenta acha o que é mensurável. Ordem de foco confusa e descrição sem sentido aparecem no uso."
 ---
 
-O painel funciona no seu monitor, com o seu mouse e a sua visão. Alguém vai abri-lo no celular, no sol. Outra pessoa usa só o teclado, ou ouve a página por um leitor de tela. **Acessibilidade** é fazer com que todas consigam a mesma informação. A maior parte já veio pronta com o HTML semântico; esta aula fecha o que falta.
+Um painel funciona no monitor de quem o fez, com mouse e boa visão. Alguém vai abri-lo no celular, no sol. Outra pessoa usa só o teclado, ou ouve a página por um leitor de tela. **Acessibilidade** é fazer com que todas consigam a mesma informação. **Responsividade** é a página se adaptar ao tamanho da tela. As duas se cruzam mais do que parece: quem aumenta o zoom em 200% passa a ter, na prática, uma tela pequena.
 
-## Contraste
+Boa parte já vem pronta com o HTML semântico da primeira aula. Esta completa o que falta.
 
-**Contraste** é a diferença de luminosidade entre o texto e o fundo, escrita como proporção. A norma internacional **WCAG** pede, no nível AA, pelo menos 4,5 para 1 em texto comum e 3 para 1 em texto grande.
+## Contraste: dá para ler?
 
-| Cor no fundo branco | Proporção | Serve para texto? |
+**Contraste** é a diferença de luminosidade entre o texto e o fundo, escrita como proporção. Preto no branco é 21 para 1. Duas cores iguais são 1 para 1.
+
+A norma internacional **WCAG** pede, no nível AA, pelo menos **4,5 para 1** em texto comum e 3 para 1 em texto grande.
+
+| Cor no fundo branco | Proporção | Serve para texto comum? |
 |---|---|---|
 | `#9ca3af`, cinza claro | 2,54 | Não |
 | `#4b5563`, cinza do painel | 7,56 | Sim |
 | `#1d4ed8`, azul do painel | 6,70 | Sim |
 | `#b45309`, laranja da rosca | 5,02 | Sim |
 
-No Chrome, o seletor de cores do inspetor mostra a proporção do elemento.
+O cinza claro é o caso clássico: fica elegante no monitor de quem desenha e desaparece no celular sob o sol.
 
-Cor também não pode ser a única pista. No painel, o status aparece escrito na tabela, e a rosca tem legenda.
+**Cor também não pode ser a única pista.** Uma bolinha verde ou vermelha não diz nada a quem não distingue as duas cores, nem a quem ouve a página. No painel, o status aparece escrito na tabela, e a rosca tem legenda. A cor reforça, e o texto informa.
 
-## Teclado
+## Teclado: dá para usar sem mouse?
 
-Percorra a página com Tab. Tudo o que se aciona precisa receber foco, em uma ordem que faça sentido, e o foco precisa ser visível. Acrescente ao `estilos.css`:
+Quem usa teclado anda pela página com a tecla Tab. Cada parada é um elemento com **foco**, e as setas, o Enter e o espaço fazem o resto. Três condições precisam valer:
+
+1. Tudo o que se aciona recebe foco.
+2. A ordem das paradas faz sentido, em geral a ordem do HTML.
+3. Dá para ver onde o foco está.
+
+A terceira costuma ser quebrada de propósito, por alguém que achou o contorno feio:
 
 ```css
+button { outline: none; }  /* tira o contorno: quem usa Tab fica perdido */
+
+/* Muda a aparência e mantém a pista */
 :focus-visible { outline: 3px solid var(--destaque); outline-offset: 2px; }
+```
 
-.pular { position: absolute; left: -999rem; }
-.pular:focus { left: 1rem; top: 1rem; padding: 0.5rem; background: var(--cartao); }
+O `:focus-visible` mostra o contorno para quem navega por teclado, sem marcar cada clique do mouse.
 
-/* Alvos de toque com folga no celular. */
-select, button { min-height: 2.75rem; }
+O atributo `tabindex` mexe na participação de um elemento nessa ordem:
 
-/* A partir de 48rem há espaço para respirar. */
+| Valor | Efeito |
+|---|---|
+| Sem o atributo | Botões, links e campos já participam; textos e `div`, não |
+| `0` | O elemento entra na ordem natural |
+| `-1` | Pode receber foco por código ou por um link, mas o Tab não para nele |
+| Positivo | Fura a fila e passa na frente dos outros. Quase sempre é um erro |
+
+Um uso legítimo do `0` é a tabela que rola para o lado. Com o dedo ou o mouse, basta arrastar. Com o teclado, o contêiner precisa receber foco para as setas funcionarem:
+
+```html
+<div class="rolagem" tabindex="0" role="region" aria-label="Tabela de solicitações">
+```
+
+O `role="region"` e o `aria-label` dizem ao leitor de tela o que é aquele lugar.
+
+## Gráficos para quem não vê a tela
+
+Um `canvas` é uma imagem pintada. O leitor de tela não encontra nada dentro dele. Por isso ele é marcado como imagem e recebe uma descrição:
+
+```html
+<canvas role="img" aria-label="Solicitações por área. Financeiro: 2, Operações: 2, TI: 1."></canvas>
+```
+
+Uma boa descrição diz o assunto e os valores, o que uma pessoa tira ao olhar o gráfico. Cor, tipo e quantidade de barras são detalhes do desenho, e não a informação.
+
+Como os valores mudam com o filtro, a descrição não pode ser escrita à mão. Ela sai dos mesmos dados:
+
+```js
+const resumo = labels.map((rotulo, i) => `${rotulo}: ${valores[i]}`).join(', ');
+grafico.canvas.setAttribute('aria-label', `${titulo}. ${resumo}.`);
+```
+
+Com o filtro em `Aberta`, ela passa a ser "Solicitações por área. Financeiro: 2." A tabela, logo abaixo, serve de versão completa.
+
+Outro cuidado é o movimento. Algumas pessoas passam mal com animações e avisam isso ao sistema operacional. A página consegue ler essa preferência, `prefers-reduced-motion`, e desligar as animações do gráfico.
+
+## Da tela pequena para a grande
+
+A grade dos cartões, vista na aula 2, já se ajusta sozinha. Para o resto existe a **media query**, uma regra que só vale em certas condições:
+
+```css
+header, main, footer { padding: 1rem; }
+.numeros dd { font-size: 2rem; }
+
 @media (min-width: 48rem) {
   header, main, footer { padding: 1.5rem 2rem; }
   .numeros dd { font-size: 2.5rem; }
 }
 ```
 
-O `:focus-visible` mostra o contorno para quem navega por teclado, sem marcar cada clique do mouse.
+Com 16 pixels por `rem`, 48rem são 768 pixels. O que está dentro só vale dessa largura para cima:
 
-A regra `.pular` é para um **link de atalho**, que só aparece quando recebe foco. Ele poupa quem usa teclado de passar pelo cabeçalho sempre. Logo depois de abrir o `body`:
+| Tela | Condição | Espaço interno | Números |
+|---|---|---|---|
+| Celular, 360px | Falsa | 1rem | 2rem |
+| Tablet, 768px | Verdadeira | 1,5rem e 2rem | 2,5rem |
+| Monitor, 1280px | Verdadeira | 1,5rem e 2rem | 2,5rem |
 
-```html
-<a class="pular" href="#conteudo-principal">Pular para o conteúdo</a>
-```
+A direção importa. O padrão é o celular, e a regra **acrescenta** o que muda na tela maior. Essa ordem se chama **mobile first**. O caminho inverso, com `max-width`, obriga a desfazer estilos da tela grande, e sempre sobra algum.
 
-E no `main`, o destino. O `tabindex="-1"` deixa o elemento receber foco pelo link, sem entrar na ordem do Tab:
+O dedo também entra na conta. Um botão de 44 pixels de altura (2,75rem) é um alvo confortável; um de 20 faz a pessoa acertar o vizinho.
 
-```html
-<main id="conteudo-principal" tabindex="-1">
-```
+## O que a ferramenta acha e o que só o uso mostra
 
-A tabela que rola também precisa de cuidado. Com o mouse, basta arrastar; com o teclado, ela tem que receber foco para as setas funcionarem:
+| Problema | Ferramenta automática | Teste manual |
+|---|---|---|
+| Contraste baixo | Acha | |
+| Campo sem rótulo, imagem sem `alt` | Acha | |
+| Ordem do foco confusa | Raramente | Percorrer a página com Tab |
+| Descrição de gráfico sem sentido | Não | Ler em voz alta |
+| Texto cortado com zoom de 200% | Raramente | Aumentar o zoom |
 
-```html
-<div class="rolagem" tabindex="0" role="region" aria-label="Tabela de solicitações">
-```
+Uma nota alta quer dizer "sem os problemas que dá para medir". É um bom começo, e não uma conclusão.
 
-## Gráficos para quem não vê a tela
+## Confusões comuns
 
-Um `canvas` é uma imagem pintada. O leitor de tela não encontra nada dentro dele. Marque cada um como imagem:
+**`user-scalable=no` no `viewport`.** Serve para impedir o zoom, e pode impedir justamente quem precisa dele.
 
-```html
-<canvas id="grafico-area" role="img"></canvas>
-```
+**`aria-label` em tudo.** Se o elemento já tem texto visível, ele basta. ARIA é um conjunto de atributos que complementa o HTML certo, e não conserta o errado. Uma `div` com `role="button"` ainda não responde ao Enter.
 
-Falta a descrição, e ela muda com os dados. No `graficos.js`, complete a função `atualizar`:
+**Texto de ajuda só no `placeholder`.** Ele some quando a pessoa digita. O campo precisa de `label`.
 
-```js
-function atualizar(grafico, labels, valores) {
-  grafico.data.labels = labels;
-  grafico.data.datasets[0].data = valores;
-  grafico.update();
-
-  const titulo = grafico.canvas.closest('figure').querySelector('figcaption').textContent;
-  const resumo = labels.map((rotulo, i) => `${rotulo}: ${valores[i]}`).join(', ');
-  grafico.canvas.setAttribute('aria-label', `${titulo}. ${resumo}.`);
-}
-```
-
-O texto sai do título do cartão e dos próprios valores: "Solicitações por área. Financeiro: 3, Operações: 3, TI: 2." Como nasce dos dados, acompanha o filtro. A tabela, logo abaixo, serve de versão completa.
-
-Algumas pessoas passam mal com animações e avisam isso ao sistema operacional. Respeite no começo do mesmo arquivo:
-
-```js
-if (matchMedia('(prefers-reduced-motion: reduce)').matches) Chart.defaults.animation = false;
-```
-
-## Da tela pequena para a grande
-
-A grade dos cartões já se ajusta sozinha. Para o resto, existe a **media query**, uma regra que só vale em certas condições. O trecho com `min-width: 48rem`, no CSS acima, aumenta os espaços e os números quando há lugar.
-
-Repare na direção: o padrão é o celular, e a regra acrescenta o que muda na tela maior. O caminho inverso obriga a desfazer estilos, e sempre sobra algum.
-
-O `min-height: 2.75rem` em campos e botões dá 44 pixels de altura, um alvo confortável para o dedo.
-
-## Erros comuns
-
-**`tabindex` com número positivo.** Ele fura a ordem natural da página, e o foco passa a pular. Use só `0` e `-1`.
-
-**`user-scalable=no` no `viewport`.** Impede o zoom de quem precisa dele. Não use.
-
-**`aria-label` em tudo.** Se o elemento já tem texto visível, ele basta. ARIA complementa o HTML certo, e não conserta o errado.
-
-**Texto de ajuda só no `placeholder`.** Ele some quando a pessoa digita. Campo precisa de `label`.
-
-**Testar só no simulador.** Ele não mostra sol, dedo nem conexão ruim. Abra o painel em um celular de verdade antes de entregar.
+**"Ninguém aqui usa leitor de tela."** Contraste, foco e texto grande ajudam também quem está com o braço engessado, com o monitor ruim ou com pressa. E ninguém costuma avisar que desistiu de usar um painel.
 
 ## O que levar daqui
 
 - Contraste mínimo de 4,5 para 1 em texto comum, e nunca só a cor como pista.
 - Foco visível e ordem natural: o painel inteiro funciona sem mouse.
-- Cada gráfico tem uma descrição com os valores, gerada dos dados.
-- Escreva o CSS para a tela pequena e acrescente para a grande.
-- Ferramenta automática acha parte dos problemas; o resto se acha usando.
+- Cada gráfico tem uma descrição com o assunto e os valores, gerada dos dados.
+- O CSS nasce para a tela pequena, e a media query acrescenta para a grande.
+- A ferramenta automática acha uma parte dos problemas; o uso mostra o resto.

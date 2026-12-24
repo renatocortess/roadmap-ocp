@@ -1,14 +1,14 @@
 ---
 titulo: "Colunas e tipos: texto, escolha, pesquisa, pessoa e data"
-resumo: Escolher o tipo certo para cada coluna, ligar duas listas e impedir que dados errados entrem.
+resumo: Escolher o tipo certo para cada coluna, entender como duas listas se ligam e o que impede dados errados de entrar.
 nivel: basico
 tipo: aula
-duracaoMin: 85
+duracaoMin: 60
 objetivos:
   - Escolher o tipo de coluna adequado para cada informação
-  - Criar uma coluna de pesquisa que busca valores em outra lista
-  - Definir valores padrão, colunas obrigatórias e uma validação
   - Decidir entre uma coluna de escolha e uma de pesquisa
+  - Prever o que uma validação aceita e o que ela recusa
+  - Diferenciar o nome de exibição do nome interno de uma coluna
 videos:
   - youtubeId: "a_Gh9-vmRNc"
     titulo: "Entendendo de uma vez por todas as Listas do Sharepoint para Power Apps"
@@ -23,11 +23,7 @@ referencias:
     tipo: documentacao
   - titulo: Criar relações de lista com colunas de pesquisa
     url: https://support.microsoft.com/pt-br/sharepoint/lists/data-and-lists/create-list-relationships-by-using-lookup-columns
-    descricao: Como ligar duas listas e o que acontece ao excluir um item de origem.
-    tipo: documentacao
-  - titulo: Criar uma coluna em uma lista ou biblioteca
-    url: https://support.microsoft.com/pt-br/sharepoint/lists/data-and-lists/create-a-column-in-a-list-or-library
-    descricao: Passo a passo, incluindo onde fica a validação de coluna.
+    descricao: Como duas listas se ligam e o que acontece ao excluir um item de origem.
     tipo: documentacao
   - titulo: Exemplos de fórmulas comuns em listas
     url: https://support.microsoft.com/pt-br/sharepoint/lists/data-and-lists/examples-of-common-formulas-in-lists
@@ -35,68 +31,89 @@ referencias:
     tipo: documentacao
 exercicios:
   - tipo: quiz
-    enunciado: "A lista de áreas da empresa muda de vez em quando, e três listas diferentes usam essa informação. Qual tipo de coluna usar?"
+    enunciado: "As áreas da empresa mudam de vez em quando, e três listas diferentes usam essa informação. Qual tipo de coluna serve melhor?"
     opcoes:
-      - texto: "Texto, para cada pessoa digitar o nome da área."
-        explicacao: "Logo você teria \"TI\", \"T.I.\" e \"Tecnologia\" para a mesma área, e nenhum filtro funcionaria direito."
-      - texto: "Escolha, com as mesmas opções repetidas nas três listas."
+      - texto: "Texto, para cada pessoa digitar o nome da área"
+        explicacao: "Logo haveria \"TI\", \"T.I.\" e \"Tecnologia\" para a mesma área, e nenhum filtro funcionaria direito."
+      - texto: "Escolha, com as mesmas opções nas três listas"
         explicacao: "Funciona no começo, mas cada mudança precisa ser feita em três lugares. Um deles acaba esquecido."
-      - texto: "Pesquisa, apontando para uma lista \"Áreas\"."
+      - texto: "Pesquisa, apontando para uma lista \"Áreas\""
         correta: true
         explicacao: "A área é cadastrada uma vez, e as três listas leem do mesmo lugar. Uma área nova aparece em todas."
+      - texto: "Várias linhas de texto, com todas as áreas do pedido"
+        explicacao: "É texto livre, com espaço de sobra para cada um escrever do seu jeito."
   - tipo: quiz
-    enunciado: "Por que guardar o solicitante em uma coluna do tipo Pessoa, e não em uma de texto com o nome?"
+    enunciado: "Por que o solicitante fica em uma coluna do tipo Pessoa, e não em uma de texto com o nome?"
     opcoes:
       - texto: "Porque a coluna identifica a conta, com nome e e-mail, e permite filtrar pelo usuário atual."
         correta: true
-        explicacao: "O SharePoint sabe quem é a pessoa. É isso que permite a exibição \"Minhas abertas\" e o envio de e-mails pelo Power Automate."
-      - texto: "Porque uma coluna de texto não aceita nomes com acento."
-        explicacao: "Texto aceita acentos. O problema é que um nome digitado não identifica a conta de ninguém."
+        explicacao: "O SharePoint sabe quem é a pessoa. É isso que permite mostrar a cada um os próprios pedidos e enviar e-mails pelo Power Automate."
+      - texto: "Porque uma coluna de texto não aceita nomes com acento ou com mais de duas palavras."
+        explicacao: "Texto aceita as duas coisas. O problema está no que um nome digitado não consegue informar."
       - texto: "Porque só a coluna de pessoa pode ser obrigatória."
         explicacao: "Colunas de texto também podem ser obrigatórias."
   - tipo: quiz
-    enunciado: "Uma coluna de pesquisa vai buscar valores em outra lista. Qual coluna da lista de origem **não** pode ser usada?"
+    enunciado: "Em uma lista de funcionários, a matrícula `00417` aparece como `417`. Qual é a causa mais provável?"
     opcoes:
-      - texto: "Uma linha única de texto."
-        explicacao: "É o caso mais comum, como o Título da lista \"Áreas\"."
-      - texto: "Uma coluna de escolha."
+      - texto: "A coluna é de texto e cortou os primeiros caracteres."
+        explicacao: "Uma coluna de texto guarda exatamente o que foi digitado, zeros inclusive."
+      - texto: "A coluna é do tipo Número."
         correta: true
-        explicacao: "A documentação lista Opção (escolha) entre os tipos sem suporte, junto com Pessoa, Sim/Não e Moeda. Prefira apontar para uma linha única de texto."
-      - texto: "Uma coluna de número."
-        explicacao: "Número tem suporte, assim como Data e Hora."
-  - tipo: pratico
+        explicacao: "Para um número, zeros à esquerda não significam nada. Matrícula, CEP e telefone são códigos: não entram em conta e ficam melhor como texto."
+      - texto: "A coluna é do tipo Escolha, sem essa opção cadastrada."
+        explicacao: "Uma escolha mostraria uma das opções existentes. Ela não altera o valor digitado."
+      - texto: "A validação da coluna removeu os zeros."
+        explicacao: "Uma validação aceita ou recusa o item. Ela não modifica o valor."
+  - tipo: quiz
     enunciado: |
-      No site de testes, crie uma lista `Áreas de treino` com os itens Operações, Financeiro e TI. Depois, na lista `Treino de pedidos`, crie:
-
-      1. **Status**, do tipo escolha, com `Aberta`, `Em análise`, `Aprovada` e `Recusada`, padrão `Aberta`;
-      2. **Data**, só com a data, padrão hoje, com validação que recuse datas futuras;
-      3. **Área**, do tipo pesquisa, lendo o título de `Áreas de treino`.
-
-      Está pronto quando um item novo já vier com Status e Data preenchidos, a coluna Área oferecer as três áreas e a lista recusar a data de amanhã com uma mensagem sua.
-    solucao: |
-      **Áreas primeiro.** A lista de origem precisa existir antes da coluna de pesquisa. Crie `Áreas de treino` e cadastre os três itens na coluna Título.
-
-      **Status:** Adicionar coluna > Escolha. Digite as quatro opções, escolha `Aberta` como padrão e deixe desligada a opção de adicionar valores manualmente.
-
-      **Data:** Adicionar coluna > Data e hora. Não inclua a hora e escolha a data de hoje como padrão. Para validar, abra **Configurações > Configurações da lista**, clique na coluna Data e abra **Validação de Coluna**:
+      A coluna Data tem esta validação:
 
       ```text
-      Fórmula:  =[Data]<=HOJE()
-      Mensagem: A data do pedido não pode estar no futuro.
+      =[Data]<=HOJE()
       ```
 
-      Se o site estiver em inglês, use `=[Data]<=TODAY()`.
-
-      **Área:** Adicionar coluna > Pesquisa. Escolha a lista `Áreas de treino` e a coluna Título.
-
-      **Teste:** crie um item. Status e Data já aparecem preenchidos. Troque a data para amanhã e salve: a sua mensagem aparece, e o item não é gravado. Testar o caso que deve **falhar** é tão importante quanto testar o que funciona.
+      Hoje é 10/03/2026. O que acontece com um item de data 11/03/2026?
+    opcoes:
+      - texto: "É gravado, e a data aparece destacada."
+        explicacao: "Validação não destaca nada. Ela decide se o item pode ser salvo."
+      - texto: "É gravado com a data trocada para 10/03/2026."
+        explicacao: "A validação não corrige valores. Quem preenche a data de hoje sozinho é o valor padrão."
+      - texto: "É gravado, porque a regra só vale para datas vazias."
+        explicacao: "A regra compara a data digitada com a de hoje. Faça a comparação com os valores."
+      - texto: "Não é gravado, e a mensagem da validação aparece."
+        correta: true
+        explicacao: "11/03 não é menor nem igual a 10/03. A fórmula dá falso, e o SharePoint recusa o item."
+  - tipo: quiz
+    enunciado: "Uma coluna foi criada como `Data do pedido` e depois renomeada para `Data`. Um fluxo que filtra pelo nome `Data` não a encontra. Por quê?"
+    opcoes:
+      - texto: "O nome interno continua sendo o da criação, `Data_x0020_do_x0020_pedido`."
+        correta: true
+        explicacao: "Renomear muda só o nome de exibição. O filtro usa o nome interno, que guarda os espaços como `_x0020_`."
+      - texto: "A coluna perdeu os dados quando foi renomeada."
+        explicacao: "Renomear não toca nos valores. O que falha é a forma de se referir à coluna."
+      - texto: "Fluxos não conseguem filtrar colunas do tipo data."
+        explicacao: "Eles conseguem. O problema aqui aparece depois da troca de nome."
+      - texto: "O nome novo só vale depois que a lista tiver um item criado com ele."
+        explicacao: "O nome de exibição muda na hora, para todos os itens. O filtro usa outro."
+  - tipo: quiz
+    enunciado: "A coluna Área de \"Solicitações\" é uma pesquisa em \"Áreas\", com **exclusão em cascata**. Alguém exclui a área TI, que tem 40 solicitações. O que acontece?"
+    opcoes:
+      - texto: "A exclusão é recusada, porque a área está em uso."
+        explicacao: "Esse é o comportamento da outra opção de exclusão. Releia o que cada uma faz."
+      - texto: "As 40 solicitações ficam com a área em branco."
+        explicacao: "A cascata não limpa o campo. Ela vai além disso."
+      - texto: "As 40 solicitações são excluídas junto."
+        correta: true
+        explicacao: "A cascata apaga os itens ligados ao que foi excluído. Para um cadastro como o de áreas, a exclusão restrita é a proteção adequada."
+      - texto: "As 40 solicitações continuam mostrando TI, como texto."
+        explicacao: "A pesquisa guarda uma referência, e não uma cópia do texto. Sem a origem, não há o que mostrar."
 ---
 
 Uma coluna de texto aceita tudo: `aberto`, `Aberta`, `ABERTO`, `em aberto`. Um mês depois, ninguém consegue contar quantos pedidos estão abertos. O tipo da coluna é a regra que impede essa bagunça antes de ela começar.
 
-## Os tipos que você mais vai usar
+## Os tipos que você mais vai encontrar
 
-| Tipo | Guarda | Use para |
+| Tipo | Guarda | Serve para |
 |---|---|---|
 | Linha única de texto | Até 255 caracteres | Título, código, telefone |
 | Várias linhas de texto | Textos longos | Descrição, observações |
@@ -109,89 +126,121 @@ Uma coluna de texto aceita tudo: `aberto`, `Aberta`, `ABERTO`, `em aberto`. Um m
 
 Dependendo da tela, **Escolha** aparece como **Opção**. É o mesmo tipo.
 
-Duas regras rápidas:
+Duas regras rápidas evitam a maior parte dos problemas:
 
-- **Código não é número.** CEP, telefone e matrícula não entram em conta e podem começar com zero. Use texto.
-- **Data em coluna de data.** Datas guardadas como texto não são ordenadas direito.
+- **Código não é número.** CEP, telefone e matrícula não entram em conta e podem começar com zero. Em uma coluna de número, `00417` vira `417`. O tipo certo é texto.
+- **Data em coluna de data.** Guardadas como texto, as datas são ordenadas letra por letra, e `02/12/2025` vem antes de `10/01/2025`.
 
-Defina o tipo antes de cadastrar os itens. Mudar depois é possível em alguns casos, mas pode estragar os dados que já estão lá.
+O tipo é definido antes de cadastrar os itens. Mudar depois é possível em alguns casos, mas pode estragar os dados que já estão lá.
 
-## Escolha: opções fixas
+## Escolha: poucas opções, sempre as mesmas
 
-Para o **Status** das solicitações, use escolha com quatro valores: `Aberta`, `Em análise`, `Aprovada` e `Recusada`.
+O **Status** das solicitações é uma escolha com quatro valores: `Aberta`, `Em análise`, `Aprovada` e `Recusada`. Duas configurações fazem diferença:
 
-1. Na lista, selecione **Adicionar coluna** e escolha o tipo **Escolha**.
-2. Digite `Status` no nome e uma opção por linha.
-3. Em **Valor padrão**, selecione `Aberta`. Todo pedido novo começa assim, e ninguém precisa lembrar de preencher.
-4. Deixe desligada a opção de adicionar valores manualmente. Ligada, ela permite digitar qualquer coisa, e o problema do texto volta.
+- **Valor padrão** `Aberta`. Todo pedido novo começa assim, e ninguém precisa lembrar de preencher.
+- **Valores manuais** desligados. Ligada, essa opção permite digitar qualquer coisa, e o problema do texto livre volta.
 
-## Pesquisa: ligar duas listas
+## Pesquisa: uma lista que lê de outra
 
 A coluna de **pesquisa** (lookup, em inglês) mostra valores que vêm de outra lista. É a versão do SharePoint para a chave estrangeira dos bancos de dados: o item guarda uma referência, e não uma cópia do texto.
 
-Crie primeiro a lista de origem, "Áreas", com um item para cada área. Depois, na lista "Solicitações":
+Veja as duas listas. A de origem:
 
-1. **Adicionar coluna > Pesquisa**.
-2. Digite `Area` no nome, sem acento. O motivo está na próxima seção.
-3. Em lista de origem, escolha "Áreas". Em coluna, escolha **Título**.
-4. Salve.
+| ID | Título (Áreas) |
+|---|---|
+| 1 | Operações |
+| 2 | Financeiro |
+| 3 | TI |
 
-Se a área TI passar a se chamar Tecnologia, basta mudar em "Áreas". Todas as solicitações mostram o nome novo.
+E a que consulta a origem:
 
-Nas opções da coluna, você também decide o que acontece quando alguém exclui uma área em uso. A **exclusão restrita** impede a exclusão. A **exclusão em cascata** apaga junto os itens ligados, ou seja, apagar uma área apagaria as solicitações dela. Para cadastros como este, prefira a restrita.
+| Título (Solicitações) | O que a coluna Área guarda | O que aparece na tela |
+|---|---|---|
+| Comprar cadeira | Referência ao item 1 | Operações |
+| Trocar monitor | Referência ao item 3 | TI |
+
+Se a área TI passar a se chamar Tecnologia, a mudança é feita uma vez, em "Áreas". Todas as solicitações mostram o nome novo, porque nunca guardaram o antigo.
+
+A origem precisa existir antes, porque a coluna aponta para ela. E nem toda coluna da origem serve: linha única de texto, número e data têm suporte. Escolha, pessoa, Sim/Não e moeda, não.
+
+### O que acontece ao excluir na origem
+
+A coluna de pesquisa pode ter uma regra para quando alguém exclui um item em uso:
+
+| Regra | Excluir a área TI, em uso por 40 pedidos |
+|---|---|
+| Exclusão restrita | É impedida |
+| Exclusão em cascata | Apaga a área **e os 40 pedidos** |
+
+A cascata faz sentido quando o item ligado não tem vida própria, como as linhas de um pedido. Para um cadastro como o de áreas, a restrita é a segura.
 
 ### Escolha ou pesquisa?
 
-- Use **escolha** quando as opções são poucas, mudam raramente e só essa lista precisa delas.
-- Use **pesquisa** quando as opções mudam, são usadas em mais de uma lista ou têm outras informações, como o gestor da área.
+| Pergunta | Se sim, tende a |
+|---|---|
+| As opções são poucas e quase não mudam? | Escolha |
+| Só esta lista usa essas opções? | Escolha |
+| Mais de uma lista precisa delas? | Pesquisa |
+| Cada opção tem outras informações, como o gestor da área? | Pesquisa |
+
+O Status é escolha, porque as quatro situações fazem parte do processo e só interessam a esta lista. A Área é pesquisa, porque é um cadastro da empresa.
+
+## Pessoa e data guardam mais do que parece
+
+A coluna **Solicitante**, do tipo Pessoa, guarda a **conta**, com nome e e-mail. Por isso a lista consegue responder "quais são os meus pedidos?" para quem estiver olhando. Um nome digitado não permite isso: há duas Anas, e uma delas pode ter escrito só "Aninha".
+
+Na coluna **Data**, a decisão é se a hora importa. Para a data de um pedido, não importa, e guardar só a data deixa os filtros mais simples.
 
 ## O nome que você vê e o nome interno
 
 Cada coluna tem dois nomes. O de **exibição** aparece na tela e pode mudar. O **interno** é definido na criação e não muda mais. Fórmulas de formatação e filtros do Power Automate usam o interno.
 
-Espaços e acentos viram códigos no nome interno. Um espaço vira `_x0020_`, e `Data do pedido` passa a ser `Data_x0020_do_x0020_pedido`. Isso atrapalha quem for escrever um filtro.
+Espaços e acentos viram códigos no nome interno:
 
-O truque é criar a coluna com um nome simples, como `Area`, salvar e depois renomear para `Área`. A tela mostra o nome bonito, e o interno continua `Area`. Para conferir, abra **Configurações da lista**, clique na coluna e olhe o fim do endereço da página, depois de `Field=`.
+| Nome na criação | Renomeada para | Nome interno |
+|---|---|---|
+| `Data do pedido` | `Data` | `Data_x0020_do_x0020_pedido` |
+| `Area` | `Área` | `Area` |
 
-A coluna **Título** é um caso à parte: o nome interno dela é `Title`.
+O segundo caso mostra o truque que os times usam: a coluna nasce com um nome simples, sem espaço nem acento, e depois é renomeada. A tela mostra o nome bonito, e o interno continua limpo. A coluna **Título** é um caso à parte: o nome interno dela é `Title`.
 
-## Pessoa e data
-
-Na coluna **Solicitante**, do tipo Pessoa, digite parte do nome e o SharePoint sugere as contas da empresa. Ele guarda a conta, com nome e e-mail. Por isso você consegue filtrar "os meus pedidos", o que um nome digitado não permite.
-
-Na coluna **Data**, decida se a hora importa. Para a data de um pedido, não importa, então deixe só a data. Como padrão, escolha a data de hoje.
-
-## Impedir a entrada de dados errados
-
-Há três níveis de proteção, do mais simples ao mais completo:
+## Três níveis de proteção contra dados errados
 
 1. **Tipo e padrão.** A coluna só aceita o que faz sentido e já vem preenchida.
-2. **Obrigatória.** O item não é salvo sem aquele campo. Marque só o que é indispensável. Exigir demais faz as pessoas inventarem valores.
-3. **Validação.** Uma fórmula que precisa dar verdadeiro para salvar.
+2. **Obrigatória.** O item não é salvo sem aquele campo. Exigir demais faz as pessoas inventarem valores, então ela fica para o indispensável.
+3. **Validação.** Uma fórmula que precisa dar verdadeiro para o item ser salvo.
 
-Para recusar datas futuras, abra **Configurações > Configurações da lista**, clique em **Data** e preencha **Validação de Coluna**:
+Esta validação recusa datas futuras:
 
 ```text
 Fórmula:  =[Data]<=HOJE()
 Mensagem: A data do pedido não pode estar no futuro.
 ```
 
-O nome da função segue o idioma do site: `HOJE()` em português, `TODAY()` em inglês. Escreva uma mensagem que diga como corrigir, porque é a única ajuda que a pessoa vai receber.
+Supondo que hoje seja 10/03/2026:
 
-Nem todos os tipos aceitam validação. Colunas de pessoa e de pesquisa, por exemplo, também não podem ser usadas nas fórmulas da lista.
+| Data digitada | A fórmula dá | Resultado |
+|---|---|---|
+| 09/03/2026 | Verdadeiro | Salva |
+| 10/03/2026 | Verdadeiro | Salva |
+| 11/03/2026 | Falso | Recusa e mostra a mensagem |
 
-## Erros comuns
+A validação só responde sim ou não. Ela não corrige o valor. Por isso a mensagem precisa dizer como resolver: é a única ajuda que a pessoa vai receber.
 
-- **Usar texto para tudo.** Cada pessoa escreve de um jeito, e nenhum filtro funciona.
-- **Criar a coluna de pesquisa antes da lista de origem.** Não haverá o que selecionar. Comece pela origem.
-- **Permitir várias seleções sem necessidade.** Colunas com vários valores não podem ser indexadas e dão mais trabalho no Power Apps.
-- **Renomear achando que o nome interno muda.** Ele continua o da criação.
-- **Criar colunas para quem criou e quando.** O SharePoint já guarda isso em colunas próprias.
+O nome da função segue o idioma do site: `HOJE()` em português, `TODAY()` em inglês. E nem todos os tipos aceitam validação. Colunas de pessoa e de pesquisa, por exemplo, também não podem ser usadas nas fórmulas da lista.
+
+## Confusões comuns
+
+- **"Texto é mais flexível, então é mais seguro."** A flexibilidade é o problema. Cada pessoa escreve de um jeito, e nenhum filtro funciona.
+- **"Permitir várias seleções não custa nada."** Colunas com vários valores não podem ser indexadas e dão mais trabalho no Power Apps.
+- **"Renomeei a coluna, então o fluxo vai achar pelo nome novo."** O nome interno continua o da criação.
+- **"Preciso de uma coluna para saber quem criou o item."** O SharePoint já guarda isso em colunas próprias.
+- **"Padrão e validação são a mesma coisa."** O padrão preenche quando ninguém informou. A validação confere o que foi informado.
 
 ## O que levar daqui
 
 - O tipo da coluna é a primeira proteção contra dados ruins.
-- Escolha serve para opções fixas. Pesquisa serve para um cadastro compartilhado.
+- Escolha serve para opções fixas de uma lista. Pesquisa serve para um cadastro compartilhado.
+- A pesquisa guarda uma referência. A regra de exclusão decide o que acontece com quem depende dela.
 - Pessoa guarda a conta, e não só o nome.
-- Crie com um nome simples e renomeie depois, para manter o nome interno limpo.
-- Teste a validação com um valor que deve ser recusado.
+- O nome interno nasce com a coluna e não muda.

@@ -20,8 +20,8 @@ Entre com a conta de administrador e abra **Painel admin**.
 
 - **Texto:** escrito em Markdown. **Ver como fica** mostra o resultado.
 - **Vídeos:** cole o link do YouTube. A plataforma preenche título e canal, e recusa vídeo que não existe ou não pode ser exibido. Confira o idioma falado e escreva o que o vídeo ensina.
-- **Exercícios:** a pergunta tem de 2 a 6 opções e uma certa. Se você mudar as opções, as respostas anteriores são apagadas, porque deixam de fazer sentido.
-- **Documentação e materiais:** prefira a página oficial e em português.
+- **Exercícios:** as perguntas validam a aula, e o aluno só conclui quando acerta pelo menos 70%. Cada pergunta tem de 2 a 6 opções e uma certa. A atividade opcional não conta para a conclusão. Se você mudar as opções, as respostas anteriores são apagadas, porque deixam de fazer sentido.
+- **Documentação e materiais:** prefira a página oficial e em português. O tipo **Ferramenta** aparece para o aluno na seção **Para treinar**, como opcional.
 
 Nada vai para os alunos até você clicar em **Salvar aula**.
 

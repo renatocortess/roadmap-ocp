@@ -2,7 +2,7 @@ slug: power-apps
 titulo: "Power Apps"
 sigla: "Ap"
 subtitulo: "Aplicativos low-code"
-descricao: "Cria aplicativos de negócio rápido, sobre SharePoint, SQL ou Dataverse. É o caminho mais curto entre um processo em planilha e um app que o time usa no celular."
+descricao: "Aplicativos de negócio com pouco código, sobre SharePoint, SQL Server ou Dataverse. É o caminho mais curto entre um processo em planilha e um app que o time usa no celular. Aqui você aprende a ler as fórmulas e a entender as escolhas que fazem um app funcionar ou esconder dados."
 area: aplicacoes
 periodo: "Semanas 4–5"
 ordem: 4
@@ -15,5 +15,5 @@ termosPesquisa:
   - "Power Apps responsive layout containers"
   - "Power Apps components"
 trilha:
-  titulo: "Do primeiro app à publicação segura"
-  descricao: "Escolha o tipo certo de app, domine as fórmulas do Power Fx, conecte dados sem cair no limite de delegação e publique por soluções. Ao final, você entrega um app de solicitações que funciona no celular."
+  titulo: "Da primeira fórmula ao app em uso"
+  descricao: "Da escolha do tipo de app às fórmulas do Power Fx, aos limites de delegação e ao caminho entre ambientes. Ao final, você sabe ler as fórmulas de um aplicativo, prever o que elas mostram e gravam e explicar as decisões por trás dele. Tudo por leitura e perguntas, sem precisar de licença."

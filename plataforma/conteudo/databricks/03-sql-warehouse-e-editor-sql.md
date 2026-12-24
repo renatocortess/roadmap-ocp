@@ -1,14 +1,15 @@
 ---
-titulo: SQL warehouse e editor SQL
-resumo: Rodar consultas sem notebook, entender o que é um warehouse e evitar custo com computação ligada sem necessidade.
+titulo: SQL warehouse e o SQL do Databricks
+resumo: Entender quem processa uma consulta no Databricks, o que gera custo e o que muda em relação ao T-SQL.
 nivel: basico
 tipo: aula
-duracaoMin: 75
+duracaoMin: 60
 objetivos:
   - Explicar o que é um SQL warehouse e por que ele liga e desliga
-  - Rodar, salvar e parametrizar uma consulta no editor SQL
-  - Reconhecer o que gera custo em um warehouse
-  - Adaptar uma consulta de T-SQL para o SQL do Databricks
+  - Reconhecer o que gera custo em um warehouse e o que não economiza
+  - Escolher a versão correta de uma consulta ao passar do T-SQL para o Databricks
+  - Diagnosticar uma consulta que não devolve nada por causa de maiúsculas
+  - Diferenciar permissão no warehouse de permissão na tabela
 videos:
   - youtubeId: "7bBcJcHZ0eo"
     titulo: "AI/BI Genie + Databricks SQL Serverless + Unity Catalog Demo using Airbnb Valencia Data (Portuguese)"
@@ -21,126 +22,135 @@ videos:
     canal: "Data Science Basics | AI"
     idioma: en
     duracaoSeg: 915
-    descricao: "Percorre o editor SQL na Free Edition, com consultas salvas e histórico. Em inglês; é o que mostra a tela mais parecida com a que você vai usar."
+    descricao: "Percorre o editor SQL na Free Edition, com consultas salvas e histórico. Em inglês; bom para ver como é a tela em que as consultas desta aula rodam."
   - youtubeId: "xOxASzUHg_s"
     titulo: "Getting Started on Databricks SQL for Users"
     canal: "Databricks"
     idioma: en
     duracaoSeg: 1066
-    descricao: "Apresentação oficial do Databricks SQL para quem consome dados. Em inglês, de 2024, com 18 minutos."
+    descricao: "Opcional: apresentação oficial do Databricks SQL para quem consome dados. Em inglês, de 2024, com 18 minutos."
 referencias:
   - titulo: Conectar-se a um SQL warehouse
     url: https://learn.microsoft.com/pt-br/azure/databricks/compute/sql-warehouse/
-    descricao: O que é, como iniciar e em que situações ele liga sozinho. A tradução chama de depósito ou armazém SQL.
+    descricao: O que é, como inicia e em que situações liga sozinho. A tradução chama de depósito ou armazém SQL.
     tipo: documentacao
   - titulo: Criar um SQL warehouse
     url: https://learn.microsoft.com/pt-br/azure/databricks/compute/sql-warehouse/create
-    descricao: Tamanho, parada automática e escala. Útil para entender a configuração, mesmo sem permissão para criar.
+    descricao: Leia as partes de tamanho, parada automática e escala, que explicam de onde vem o custo.
     tipo: documentacao
   - titulo: Editor SQL do Databricks
     url: https://learn.microsoft.com/pt-br/azure/databricks/sql/user/sql-editor/
     descricao: Mapa da tela e links para parâmetros, resultados e atalhos.
     tipo: documentacao
-  - titulo: Limitações da Databricks Free Edition
-    url: https://docs.databricks.com/aws/pt/getting-started/free-edition-limitations
-    descricao: O que a edição gratuita permite e o que acontece quando a cota acaba.
-    tipo: documentacao
 exercicios:
   - tipo: quiz
-    enunciado: "O warehouse está parado e você executa uma consulta nele. O que acontece?"
+    enunciado: "O warehouse está parado, e alguém com permissão para usá-lo executa uma consulta. O que acontece?"
     opcoes:
-      - texto: "A consulta falha, e você precisa pedir a um administrador para ligá-lo."
+      - texto: "A consulta falha até um administrador ligar o warehouse."
         explicacao: "Quem tem permissão de uso não precisa do administrador para isso."
-      - texto: "A consulta roda, porque os dados não dependem do warehouse."
+      - texto: "A consulta roda na hora, porque os dados não dependem do warehouse."
         explicacao: "Os dados ficam guardados à parte, mas alguém precisa processá-los. Sem computação, não há resposta."
       - texto: "O warehouse liga sozinho, e a consulta roda em seguida."
         correta: true
-        explicacao: "Se você tem permissão para usá-lo, a execução o inicia. Por isso a primeira consulta do dia demora mais."
+        explicacao: "A execução o inicia. Por isso a primeira consulta do dia demora mais que as seguintes."
+      - texto: "A consulta entra em uma fila e roda na próxima hora cheia."
+        explicacao: "Não há horário marcado. Pense no que dispara o início do warehouse."
   - tipo: quiz
-    enunciado: "Qual situação gera custo sem trazer nenhum resultado?"
+    enunciado: "Qual situação gasta computação sem trazer nenhum resultado?"
     opcoes:
       - texto: "Uma tabela grande que ninguém consulta, com o warehouse parado."
-        explicacao: "Há o custo de armazenamento, que é pequeno. A computação parada não cobra."
+        explicacao: "Há o custo de armazenamento, que é outro. A computação está parada."
       - texto: "Um warehouse ligado e ocioso, esperando a parada automática."
         correta: true
         explicacao: "Ele cobra enquanto está ligado, com ou sem consulta. Por isso a parada automática deve ser curta."
       - texto: "Uma consulta salva que ninguém executou."
-        explicacao: "Consulta salva é só texto. Ela só consome quando roda."
+        explicacao: "Consulta salva é só texto. Ela não ocupa nenhuma máquina."
+      - texto: "Um painel com muitos gráficos que ninguém abriu hoje."
+        explicacao: "Sem ninguém abrindo nem atualização agendada, o painel não pede nada ao warehouse."
   - tipo: quiz
     enunciado: "Qual versão funciona no Databricks para trazer as 5 reservas de maior valor?"
     opcoes:
-      - texto: "`SELECT * FROM samples.wanderbricks.bookings ORDER BY total_amount DESC LIMIT 5`"
+      - texto: "`SELECT * FROM reservas ORDER BY valor DESC LIMIT 5`"
         correta: true
-        explicacao: "No SQL do Databricks o limite vai no fim, com `LIMIT`."
-      - texto: "`SELECT TOP (5) * FROM samples.wanderbricks.bookings ORDER BY total_amount DESC`"
-        explicacao: "`TOP` é do T-SQL. O Databricks não reconhece."
-      - texto: "`SELECT * FROM samples.wanderbricks.bookings LIMIT 5 ORDER BY total_amount DESC`"
-        explicacao: "A ordem está trocada. O `LIMIT` vem depois do `ORDER BY`."
-  - tipo: pratico
+        explicacao: "No SQL do Databricks o limite vai no fim, com `LIMIT`, depois da ordenação."
+      - texto: "`SELECT TOP (5) * FROM reservas ORDER BY valor DESC`"
+        explicacao: "Essa forma é do T-SQL. O Databricks não a reconhece."
+      - texto: "`SELECT * FROM reservas LIMIT 5 ORDER BY valor DESC`"
+        explicacao: "As duas cláusulas certas estão aí. Repare na posição delas."
+      - texto: "`SELECT * FROM reservas ORDER BY valor LIMIT 5`"
+        explicacao: "A consulta roda. Confira em que sentido ela ordena."
+  - tipo: quiz
     enunciado: |
-      No editor SQL, escreva uma consulta que mostre, por **tipo de imóvel**, o número de reservas e o valor total, do maior para o menor valor. Use `samples.wanderbricks.bookings` e `samples.wanderbricks.properties`.
+      Uma pessoa quer economizar e escreve esta consulta sobre uma tabela de 1 TB:
 
-      Salve com um nome que diga o que ela responde e pare o warehouse ao terminar.
-
-      Está pronto quando a soma da coluna de reservas for igual ao `COUNT(*)` da tabela `bookings`.
-    solucao: |
       ```sql
-      SELECT
-          p.property_type            AS tipo_de_imovel,
-          COUNT(*)                   AS reservas,
-          ROUND(SUM(b.total_amount), 2) AS valor_total
-      FROM samples.wanderbricks.bookings AS b
-      LEFT JOIN samples.wanderbricks.properties AS p
-          ON p.property_id = b.property_id
-      GROUP BY p.property_type
-      ORDER BY valor_total DESC;
-
-      SELECT COUNT(*) AS reservas FROM samples.wanderbricks.bookings;
+      SELECT * FROM eventos ORDER BY valor DESC LIMIT 10;
       ```
 
-      O `LEFT JOIN` mantém reservas sem imóvel correspondente, que apareceriam com tipo nulo. Se a soma ficar **maior** que o total, algum `property_id` se repete em `properties`: lembre que o Databricks não impede duplicatas.
+      Por que ela ainda pode ser cara?
+    opcoes:
+      - texto: "Porque o `LIMIT` é ignorado em tabelas grandes."
+        explicacao: "O resultado terá mesmo dez linhas. O custo está no que acontece antes delas."
+      - texto: "Porque o warehouse cobra por linha devolvida."
+        explicacao: "A cobrança segue o tempo ligado e o tamanho, e não o número de linhas do resultado."
+      - texto: "Porque a tabela precisa ser copiada para o warehouse e fica lá."
+        explicacao: "O warehouse lê os arquivos, mas não vira dono de uma cópia. Pense no trabalho que a ordenação exige."
+      - texto: "Porque é preciso examinar a tabela toda para saber quais são as dez."
+        correta: true
+        explicacao: "Com `ORDER BY`, o corte acontece no fim. Um filtro por período e só as colunas necessárias reduziriam o que é lido."
+  - tipo: quiz
+    enunciado: |
+      `SELECT DISTINCT status` mostra `confirmed`, `pending` e `cancelled`. A consulta abaixo devolve zero linhas:
 
-      Um bom nome para salvar é "Reservas por tipo de imóvel". "Consulta 1" não ajuda ninguém.
+      ```sql
+      SELECT * FROM reservas WHERE status = 'Confirmed';
+      ```
+
+      Qual é a causa?
+    opcoes:
+      - texto: "Não há nenhuma reserva confirmada na tabela."
+        explicacao: "A lista de valores mostra que há pelo menos uma. Compare o texto dela com o do filtro."
+      - texto: "A comparação de texto diferencia maiúsculas de minúsculas."
+        correta: true
+        explicacao: "`'Confirmed'` e `'confirmed'` são valores diferentes aqui. No AdventureWorks, a mesma comparação traria as linhas."
+      - texto: "Faltou o `N` antes do texto."
+        explicacao: "O prefixo `N` é um costume do T-SQL. No Databricks, o texto vai só entre aspas simples."
+      - texto: "O texto deveria estar entre aspas duplas."
+        explicacao: "As aspas simples estão certas. O problema está dentro delas."
+  - tipo: quiz
+    enunciado: "Bruno tem permissão de leitura na tabela `vendas.ouro.pedidos`, mas o editor avisa que ele não pode usar o warehouse escolhido. O que ele deve pedir?"
+    opcoes:
+      - texto: "Permissão de leitura na tabela."
+        explicacao: "Essa ele já tem. A mensagem fala de outro recurso."
+      - texto: "Permissão de administrador, que resolve as duas coisas."
+        explicacao: "Seria um acesso muito maior que o necessário para rodar uma consulta."
+      - texto: "Permissão de uso em um warehouse."
+        correta: true
+        explicacao: "São controles separados: um diz quais dados ele lê, e o outro, em que computação ele pode rodar consultas."
+      - texto: "Uma cópia da tabela em um esquema dele."
+        explicacao: "A cópia também precisaria de computação para ser consultada, e o impedimento continuaria."
 ---
 
-Você sabe SQL e só quer fazer uma pergunta aos dados. Não precisa de notebook, de Python nem de instalar nada: o Databricks tem um editor SQL no navegador. O que é novo em relação ao SSMS é uma escolha antes de rodar, a de **quem vai processar** a consulta.
+Você sabe SQL e só quer fazer uma pergunta aos dados. No Databricks, isso acontece em um editor no navegador, muito parecido com qualquer outro. O que é novo em relação ao SQL Server é uma escolha antes de rodar: **quem vai processar** a consulta. Dela dependem a espera, o custo e metade das mensagens de erro de quem começa.
 
 ## O que é um SQL warehouse
 
-No SQL Server, o servidor guarda e processa. No Databricks, os dados ficam em arquivos, e um **SQL warehouse** é o conjunto de máquinas que você liga para processar consultas SQL. O nome confunde: ele não guarda dados. A documentação em português traduz de várias formas, como "depósito" ou "armazém SQL".
+No SQL Server, o servidor guarda e processa. No Databricks, os dados ficam em arquivos, e um **SQL warehouse** é o conjunto de máquinas que se liga para processar consultas SQL. O nome confunde: ele **não guarda dados**. A documentação em português traduz de várias formas, como "depósito" ou "armazém SQL".
 
 O ciclo de vida é este:
 
-1. Está parado. Não cobra e não responde.
-2. Alguém executa uma consulta, abre um painel ou atualiza o Power BI. Ele liga sozinho.
-3. Fica ligado, atendendo a todos que o usam.
-4. Passa um tempo sem uso, e a **parada automática** o desliga.
-
-Existem tipos diferentes. O **serverless** (sem servidor) liga em segundos, porque as máquinas já estão prontas do lado da Databricks. Os tipos Pro e clássico sobem máquinas na conta da empresa e demoram mais. A Databricks recomenda o serverless quando disponível.
-
-## Rodar a primeira consulta
-
-1. Na barra lateral, clique em **Editor SQL**.
-2. No alto, escolha o warehouse. Na Free Edition há um só. Na empresa, pergunte qual é o do seu time.
-3. Cole e execute:
-
-```sql
-SELECT
-    status,
-    COUNT(*)                    AS reservas,
-    ROUND(AVG(total_amount), 2) AS valor_medio
-FROM samples.wanderbricks.bookings
-GROUP BY status
-ORDER BY reservas DESC;
+```text
+Parado ──(alguém consulta)──> Ligando ──> Ligado ──(tempo sem uso)──> Parado
+não cobra                                 cobra, com ou sem consulta   não cobra
 ```
 
-A primeira execução pode demorar, porque o warehouse está ligando. As seguintes são rápidas. O resultado aparece embaixo, e o botão **+** ao lado dele cria um gráfico a partir da mesma consulta.
+Uma consulta no editor, um painel aberto ou uma atualização do Power BI bastam para ligá-lo. Ele atende a todos que o usam ao mesmo tempo e, depois de um período sem uso, a **parada automática** o desliga.
 
-Dê um nome à consulta para guardá-la. Ela pode ser compartilhada, e quem recebe continua precisando de permissão nas tabelas.
+Existem tipos diferentes. O **serverless** (sem servidor) liga em segundos, porque as máquinas já estão prontas do lado da Databricks. Os tipos Pro e clássico sobem máquinas na conta da empresa e demoram mais.
 
-## Parâmetros: a mesma consulta para vários casos
+Isso explica uma dúvida comum: a primeira consulta do dia demora, e a segunda é rápida. A primeira esperou o warehouse ligar. Clicar várias vezes em executar não ajuda.
 
-Em vez de editar o filtro a cada uso, escreva um parâmetro com dois-pontos:
+## Ler uma consulta com parâmetro
 
 ```sql
 SELECT
@@ -153,47 +163,83 @@ GROUP BY date_trunc('MONTH', check_in)
 ORDER BY mes;
 ```
 
-O editor cria um campo `status` acima do resultado. Digite um dos valores que apareceram na consulta anterior, exatamente como está escrito lá, porque a comparação diferencia maiúsculas de minúsculas. Como nas procedures do SQL Server, o valor é tratado como dado, e nunca como comando.
+Quase tudo é SQL conhecido. Há duas novidades. `date_trunc('MONTH', …)` leva qualquer data para o primeiro dia do mês dela, e assim o agrupamento separa os anos. E `:status` é um **parâmetro**: o editor mostra um campo para a pessoa preencher, e a mesma consulta serve a vários casos. Como nas procedures do SQL Server, o valor é tratado como dado, e nunca como comando.
+
+O resultado tem este formato, com números inventados:
+
+| mes | reservas | valor_total |
+|---|---|---|
+| 2025-01-01 | 120 | 48000.00 |
+| 2025-02-01 | 95 | 39900.00 |
+
+Consultas podem ser salvas e compartilhadas. Quem recebe continua precisando de permissão nas tabelas. Um nome como "Reservas por mês e status" ajuda mais que "Consulta 1".
 
 ## Do T-SQL para o Databricks
 
 | T-SQL | Databricks SQL |
 |---|---|
-| `SELECT TOP (10) …` | `SELECT … LIMIT 10` |
+| `SELECT TOP (10) …` | `SELECT … LIMIT 10`, no fim da consulta |
 | `GETDATE()` | `current_timestamp()` |
 | `DATEFROMPARTS(YEAR(d), MONTH(d), 1)` | `date_trunc('MONTH', d)` |
 | `N'texto'` | `'texto'` |
 | `[Nome com espaço]` | `` `Nome com espaço` `` |
 | `ISNULL(a, 0)` | `COALESCE(a, 0)` |
 
-Muita coisa não muda: `JOIN`, `GROUP BY`, `HAVING`, `WITH` e as funções de janela. `COALESCE` funciona nos dois, então prefira sempre ele. A outra diferença que pega de surpresa é a comparação de texto. No AdventureWorks, `'black'` e `'Black'` são iguais; aqui, por padrão, são diferentes.
+Muita coisa não muda: `JOIN`, `GROUP BY`, `HAVING`, `WITH` e as funções de janela. `COALESCE` funciona nos dois, então é uma boa escolha em qualquer lugar.
+
+A diferença que pega de surpresa não está na tabela, porque não dá erro. É a **comparação de texto**. No AdventureWorks, `'black'` e `'Black'` são iguais. No Databricks, por padrão, são diferentes:
+
+| Valor na tabela | Filtro | Encontra? |
+|---|---|---|
+| `confirmed` | `status = 'confirmed'` | Sim |
+| `confirmed` | `status = 'Confirmed'` | Não |
+
+O resultado é uma lista vazia, que parece dizer "não há nenhuma". Ver antes os valores existentes, com `SELECT DISTINCT status`, evita a conclusão errada.
 
 ## O que gera custo
 
-O warehouse cobra **pelo tempo ligado**, conforme o tamanho, e não por consulta. Ligado e ocioso também cobra. Três hábitos cuidam disso:
+O warehouse cobra **pelo tempo ligado**, conforme o tamanho, e não por consulta. Ligado e ocioso também cobra. O tempo da parada automática é configurado por quem administra. O padrão é 10 minutos no serverless e 45 nos outros tipos.
 
-- **Confira a parada automática.** O padrão é 10 minutos no serverless e 45 nos outros tipos. Quem configura é o administrador.
-- **Filtre cedo e liste colunas.** Os dados são guardados por coluna, então `SELECT *` em uma tabela larga lê muito mais do que o necessário.
-- **Desligue quando for o último a usar.** Em um warehouse compartilhado, não pare nada sem combinar: outras pessoas podem estar no meio de uma consulta.
+Compare o que reduz e o que não reduz o trabalho:
 
-O `LIMIT` ajuda a ler o resultado, mas não garante economia. Com `ORDER BY` ou `GROUP BY`, o banco processa tudo antes de cortar.
+| Escolha | Efeito |
+|---|---|
+| Filtrar por período | Lê menos dados |
+| Listar só as colunas necessárias | Lê menos, porque os dados são guardados por coluna |
+| `SELECT *` em uma tabela larga | Lê todas as colunas, até as que ninguém vai olhar |
+| `LIMIT 10` depois de `ORDER BY` ou `GROUP BY` | Mostra pouco, mas processa tudo antes de cortar |
 
-Na **Free Edition** não há cobrança, e sim cota. Você tem um warehouse no menor tamanho (2X-Small). Se a cota acabar, a computação para pelo resto do dia; em casos extremos, pelo resto do mês. Os dados não se perdem.
+O último item engana muita gente. Para saber quais são as dez maiores vendas, o banco precisa olhar todas.
 
-## Erros comuns
+Em um warehouse compartilhado, há também o outro lado: desligá-lo por economia, sem combinar, interrompe a consulta de outras pessoas.
 
-**Tabela enorme no warehouse pequeno.** O catálogo `samples` tem o esquema `tpch`, com cerca de 1 TB. Uma soma sem filtro ali pode consumir a sua cota do dia. Para treinar, use `wanderbricks` ou `nyctaxi`.
+Você pode ouvir falar da **Free Edition**, a versão gratuita do Databricks que aparece em muitos vídeos. Ela não cobra, e sim limita: há uma cota e, quando ela acaba, a computação para pelo resto do dia. Não é necessária para estudar este módulo, e nenhum dado da empresa deve ir para lá.
 
-**Achar que travou.** Veja o estado do warehouse antes de clicar de novo. Se está iniciando, espere.
+## Duas permissões diferentes
 
-**Texto que não casa.** `WHERE status = 'Confirmed'` não acha `confirmed`. Liste os valores antes com `SELECT DISTINCT`.
+Para uma consulta responder, duas portas precisam estar abertas:
 
-**"Você não tem permissão para usar este warehouse."** Permissão no warehouse e permissão na tabela são separadas. Diga qual das duas falta ao pedir acesso.
+| Falta permissão em | O que se vê |
+|---|---|
+| Tabela | A consulta começa e falha, citando a tabela, o esquema ou o catálogo |
+| Warehouse | Nem dá para usar aquela computação, qualquer que seja a tabela |
+
+Um pedido de acesso que diz qual das duas falta é resolvido mais rápido. A aula sobre acessos detalha isso.
+
+## Confusões comuns
+
+**"O warehouse é o data warehouse da empresa."** Um é computação. O outro é um banco voltado a relatórios. O nome é infeliz.
+
+**"Travou."** O mais provável é que o warehouse esteja ligando. O estado aparece ao lado do nome.
+
+**"Coloquei `LIMIT`, então não custa nada."** O limite corta o que se vê, e nem sempre o que se lê.
+
+**"Se devolveu zero linhas, o dado não existe."** Antes de concluir, confira maiúsculas e os valores que a coluna tem.
 
 ## O que levar daqui
 
 - SQL warehouse é computação, e não armazenamento.
 - Ele liga ao receber uma consulta e desliga sozinho depois de um tempo parado.
 - O custo é por tempo ligado, até quando ninguém está usando.
-- Quase todo o seu T-SQL serve: troque `TOP` por `LIMIT` e cuide das maiúsculas.
-- Salve consultas com nomes que digam o que elas respondem.
+- Quase todo o T-SQL serve: troque `TOP` por `LIMIT` e cuide das maiúsculas.
+- Permissão na tabela e permissão no warehouse são separadas.

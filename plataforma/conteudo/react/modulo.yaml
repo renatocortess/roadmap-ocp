@@ -2,17 +2,17 @@ slug: react
 titulo: "React"
 sigla: "Re"
 subtitulo: "Front-end web"
-descricao: "Biblioteca para interfaces web quando o low-code não basta: telas mais ricas, controle total do visual, integração com APIs próprias em Node."
+descricao: "Biblioteca para interfaces web quando o low-code não basta: telas mais ricas, controle total do visual e integração com APIs próprias em Node. Aqui você aprende a ler componentes e a prever o que aparece na tela, sem montar projeto."
 area: aplicacoes
 periodo: "Semana 10"
 ordem: 9
-certificacao: "Sem certificação central; publique o projeto no Git."
+certificacao: "Sem certificação central."
 conectaCom: [nodejs, dashboards-html]
 termosPesquisa:
   - "React useEffect fetch data"
   - "React controlled form"
   - "React key prop list"
-  - "Vite React setup"
+  - "React props vs state"
 trilha:
   titulo: "Do JavaScript moderno à tela que consome uma API"
-  descricao: "Revise o JavaScript necessário, pense a tela em componentes, controle estado e formulários e consuma a API de solicitações tratando carregamento e erro."
+  descricao: "Ao final, você lê um componente React, prevê o que ele mostra em cada situação, explica onde cada dado deve ficar e reconhece os defeitos mais comuns de lista, estado, rede e publicação."

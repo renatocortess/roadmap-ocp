@@ -2,7 +2,7 @@ slug: git
 titulo: "Git e versionamento"
 sigla: "Gi"
 subtitulo: "Base para código"
-descricao: "Todo código (Node, React, HTML, scripts SQL) é versionado. Saber commitar, criar branch e abrir pull request é pré-requisito para trabalhar em time."
+descricao: "Todo código (Node, React, HTML, scripts SQL) é versionado. Entender commits, branches e pull requests é pré-requisito para acompanhar o que o time faz e por quê."
 area: base
 periodo: "Semana 1"
 ordem: 1
@@ -15,4 +15,4 @@ termosPesquisa:
   - "gitignore node"
 trilha:
   titulo: "Do primeiro commit ao pull request"
-  descricao: "Instale e configure o Git, aprenda o ciclo do dia a dia, trabalhe em branches sem atrapalhar ninguém e resolva conflitos com calma. Ao final, seu repositório recebe os projetos de todos os outros módulos."
+  descricao: "Entenda o que o Git guarda, leia o histórico de um projeto, preveja o efeito de cada comando e saiba o que está em jogo em um conflito ou em uma senha exposta. Ao final, você analisa uma semana de trabalho de um time, decisão por decisão."

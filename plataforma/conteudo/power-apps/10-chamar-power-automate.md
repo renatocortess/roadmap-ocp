@@ -1,31 +1,31 @@
 ---
 titulo: Chamar o Power Automate a partir do app
-resumo: Tirar trabalho pesado do app, chamar um fluxo com parâmetros e tratar a resposta ou a falha.
+resumo: Decidir o que sai do app para um fluxo, acompanhar a ida e a volta de uma chamada e prever o que a pessoa vê quando algo falha ou demora.
 nivel: avancado
 tipo: aula
-duracaoMin: 110
+duracaoMin: 65
 objetivos:
   - Decidir o que fica no app e o que vai para um fluxo
-  - Criar um fluxo com o gatilho Power Apps (V2) e devolver uma resposta
-  - Chamar o fluxo com Run e tratar sucesso e falha
-  - Desenhar um fluxo que responde dentro do limite de 120 segundos
+  - Explicar o caminho dos parâmetros e da resposta em uma chamada com Run
+  - Prever o que o app mostra em caso de sucesso, falha e demora
+  - Reconhecer os riscos de licença e de segurança de um fluxo chamado pelo app
 videos:
   - youtubeId: "gN3lo5ZyM7U"
     titulo: "NOVIDADE   Power Apps V2   COMPARTILHE FLUXOS AUTOMATICAMENTE COM USUARIOS DO APP E CRIE PARAMETROS"
     canal: "Ronan Vico"
     idioma: pt
     duracaoSeg: 828
-    descricao: "Mostra o gatilho Power Apps (V2), a criação de parâmetros e o compartilhamento do fluxo com quem usa o app."
+    descricao: "Mostra o gatilho Power Apps (V2), os parâmetros e o compartilhamento do fluxo com quem usa o app. Bom para ver o lado do fluxo, que no texto aparece resumido."
   - youtubeId: "OP3ackY_J6E"
     titulo: "How to Get Response from Power Automate Back to Power Apps | Power Apps Response Tutorial"
     canal: "PowerApp Wizard"
     idioma: en
     duracaoSeg: 899
-    descricao: "Em inglês, de novembro de 2025. Cobre a resposta do fluxo de volta ao app, parte que o primeiro vídeo não aprofunda."
+    descricao: "Em inglês, de novembro de 2025. Mostra a resposta do fluxo voltando ao app, parte que o primeiro vídeo não aprofunda."
 referencias:
   - titulo: Usar o painel do Power Automate
     url: https://learn.microsoft.com/pt-br/power-apps/maker/canvas-apps/working-with-flows
-    descricao: Criar, adicionar, editar e atualizar fluxos sem sair do estúdio.
+    descricao: Como um fluxo é ligado a um app e o que acontece quando ele muda.
     tipo: documentacao
   - titulo: Usar respostas assíncronas
     url: https://learn.microsoft.com/pt-br/power-automate/guidance/coding-guidelines/asychronous-flow-pattern
@@ -35,68 +35,98 @@ referencias:
     url: https://learn.microsoft.com/pt-br/power-automate/limits-and-config
     descricao: Tabela de limites, inclusive o tempo de solicitações síncronas.
     tipo: documentacao
+  - titulo: Microsoft Learn - Conectar-se a outros dados em um aplicativo de tela
+    url: https://learn.microsoft.com/pt-br/training/modules/connect-to-other-data-in-powerapps-canvas-app/
+    descricao: Módulo em português, no navegador, só de leitura. A unidade "O Power Automate é um complemento do Power Apps" reforça esta aula, e a "Avaliação do módulo" traz perguntas sobre a divisão entre os dois. Entrar com uma conta gratuita só é preciso para registrar o resultado.
+    tipo: ferramenta
 exercicios:
   - tipo: quiz
-    enunciado: "Qual tarefa faz mais sentido passar do app para um fluxo?"
+    enunciado: "Qual destas tarefas faz mais sentido passar do app para um fluxo?"
     opcoes:
       - texto: "Mostrar em vermelho as solicitações com mais de sete dias."
         explicacao: "É uma regra de exibição. Uma fórmula na galeria resolve na hora, sem esperar a rede."
-      - texto: "Gerar um arquivo com todas as solicitações abertas e enviar por e-mail."
-        correta: true
-        explicacao: "É demorado, envolve outros serviços e deve continuar mesmo se a pessoa fechar o app."
       - texto: "Impedir o envio quando o título está vazio."
-        explicacao: "A validação precisa ser imediata. Chamar um fluxo só para isso deixa a tela lenta."
-  - tipo: quiz
-    enunciado: "O fluxo leva quatro minutos para montar o arquivo, e o app mostra erro de tempo esgotado. Qual é a correção mais adequada?"
-    opcoes:
-      - texto: "Aumentar o tempo limite nas configurações do app."
-        explicacao: "O limite de 120 segundos é do serviço, e não há ajuste no app."
-      - texto: "Chamar o fluxo de novo quando der erro."
-        explicacao: "A primeira execução continua rodando. A pessoa receberia dois arquivos."
-      - texto: "Responder ao app logo no início e deixar o trabalho demorado depois da resposta."
+        explicacao: "A validação precisa ser imediata. Uma chamada só para isso deixaria a tela lenta."
+      - texto: "Gravar o novo status quando alguém toca em Recusar."
+        explicacao: "É uma gravação de um campo em um item. O app faz isso direto, e o erro volta para a tela."
+      - texto: "Gerar um arquivo com todas as solicitações e enviar por e-mail."
         correta: true
-        explicacao: "As ações depois da resposta continuam além do limite. O app avisa que o pedido foi aceito, e o resultado chega por e-mail."
+        explicacao: "É demorado, envolve outros serviços e deve terminar mesmo se a pessoa fechar o app."
   - tipo: quiz
-    enunciado: "Você acrescentou um parâmetro ao fluxo no portal do Power Automate, e o app diz que o número de argumentos está errado. O que falta?"
-    opcoes:
-      - texto: "Atualizar o fluxo no painel do Power Automate do estúdio e publicar o app."
-        correta: true
-        explicacao: "O app guarda uma cópia da definição do fluxo. Mudanças feitas fora do estúdio só chegam depois de **Atualizar**."
-      - texto: "Trocar o gatilho V2 pelo antigo."
-        explicacao: "O V2 é o gatilho que tem parâmetros definidos por você. Voltar ao antigo só traria perdas."
-      - texto: "Compartilhar o fluxo com você mesmo."
-        explicacao: "Você já é dono do fluxo. A mensagem fala da assinatura desatualizada, e não de permissão."
-  - tipo: pratico
     enunciado: |
-      Altere o fluxo do exemplo para devolver também um campo `mensagem` (texto). Quando não houver nenhuma solicitação no status escolhido, o fluxo não deve enviar e-mail, e o app deve mostrar um aviso, em vez de uma mensagem de sucesso.
-
-      Está pronto quando você testar três casos: status com itens, status sem itens e fluxo desligado.
-    solucao: |
-      No fluxo, depois de **Obter itens**, adicione uma **Condição** com esta expressão igual a `0`:
-
-      ```text
-      length(outputs('Obter_itens')?['body/value'])
-      ```
-
-      - **Sim**: Responder a um Power App ou fluxo, com `quantidade` igual a `0` e `mensagem` igual a `Nenhuma solicitação neste status`.
-      - **Não**: criar a tabela, responder com a quantidade e `mensagem` igual a `O arquivo chega por e-mail`, e então enviar.
-
-      As duas respostas precisam ter os mesmos campos, com os mesmos tipos. No portal, atualize o fluxo no app. O trecho final do botão fica assim:
+      O botão Exportar tem esta fórmula, e o fluxo respondeu `{ "quantidade": 0 }`. O que a pessoa vê?
 
       ```powerfx
       If(
           IsError(locResposta);
           Notify("O fluxo não respondeu. Tente mais tarde."; NotificationType.Error);
-          locResposta.quantidade = 0;
-          Notify(locResposta.mensagem; NotificationType.Warning);
-          Notify(locResposta.mensagem; NotificationType.Success)
+          Notify(
+              $"{locResposta.quantidade} solicitações a caminho por e-mail";
+              NotificationType.Success
+          )
       )
       ```
-
-      Para o terceiro caso, desligue o fluxo no portal, toque no botão e confira a mensagem de erro. Ligue de novo no fim.
+    opcoes:
+      - texto: "\"O fluxo não respondeu. Tente mais tarde.\""
+        explicacao: "`IsError` procura uma falha na chamada. O fluxo respondeu, só que com zero."
+      - texto: "\"0 solicitações a caminho por e-mail\", como mensagem de sucesso."
+        correta: true
+        explicacao: "A chamada funcionou, então o `If` segue para o último argumento. A fórmula não prevê o caso sem itens, e um teste de `quantidade = 0` melhoraria a mensagem."
+      - texto: "Nenhuma mensagem, porque zero conta como vazio."
+        explicacao: "Zero é um número como outro qualquer. A interpolação o transforma em texto."
+      - texto: "As duas mensagens, primeiro o erro e depois o sucesso."
+        explicacao: "O `If` executa um dos caminhos, e não os dois."
+  - tipo: quiz
+    enunciado: "O fluxo leva quatro minutos para montar o arquivo, só responde no fim, e o app mostra erro de tempo esgotado. Qual é a correção mais adequada?"
+    opcoes:
+      - texto: "Responder ao app logo no início e montar o arquivo depois da resposta."
+        correta: true
+        explicacao: "As ações depois da resposta podem passar do limite. O app avisa que o pedido foi aceito, e o resultado chega por e-mail."
+      - texto: "Aumentar para cinco minutos o tempo de espera do app."
+        explicacao: "O limite é do serviço, e não uma opção do app."
+      - texto: "Chamar o fluxo de novo quando o erro aparecer."
+        explicacao: "A primeira execução continua rodando. Pense em quantos arquivos a pessoa receberia."
+      - texto: "Trocar a mensagem de erro por uma de sucesso."
+        explicacao: "O sintoma sumiria, e as falhas de verdade também passariam por sucesso."
+  - tipo: quiz
+    enunciado: "O fluxo de exportação funciona para status com itens. Para um status sem nenhum item, o app sempre acusa erro, embora o histórico do fluxo mostre a execução como concluída. Qual é a causa mais provável?"
+    opcoes:
+      - texto: "O SharePoint devolve erro quando um filtro não encontra nada."
+        explicacao: "Uma busca vazia é um resultado normal. Além disso, a execução aparece como concluída."
+      - texto: "O app não consegue enviar um status sem itens como parâmetro."
+        explicacao: "O parâmetro é só o texto do status. O app não sabe quantos itens existem."
+      - texto: "O caminho da condição sem itens termina sem uma ação de resposta."
+        correta: true
+        explicacao: "O fluxo acabou, mas ninguém respondeu ao app. Cada caminho precisa da sua resposta, com as mesmas saídas."
+      - texto: "A execução passou de 120 segundos por não encontrar itens."
+        explicacao: "Sem itens, há menos trabalho a fazer. E o erro acontece sempre no mesmo caso."
+  - tipo: quiz
+    enunciado: "Alguém sugere que o app envie ao fluxo o endereço de e-mail que vai receber o arquivo. Qual é o principal risco?"
+    opcoes:
+      - texto: "O gatilho do fluxo só aceita números como parâmetro."
+        explicacao: "Ele aceita texto. O problema está em confiar no texto que chega."
+      - texto: "O valor pode ser alterado no caminho, e os dados iriam para outra pessoa."
+        correta: true
+        explicacao: "O que sai do app não merece confiança automática. O destinatário deve ser fixo no fluxo, ou conferido em uma lista de permitidos."
+      - texto: "O app passaria a ser classificado como premium."
+        explicacao: "A classe depende dos conectores, e não dos parâmetros enviados."
+      - texto: "O envio demoraria mais do que com um destinatário fixo."
+        explicacao: "Um parâmetro a mais não muda o tempo de forma perceptível."
+  - tipo: quiz
+    enunciado: "Um fluxo ganhou um segundo parâmetro no portal do Power Automate. Agora o app diz que o número de argumentos está errado. O que explica isso?"
+    opcoes:
+      - texto: "`Run` aceita só um parâmetro por chamada."
+        explicacao: "`Run` recebe quantos parâmetros o gatilho tiver, na mesma ordem."
+      - texto: "Quem alterou o fluxo tirou a permissão de quem usa o app."
+        explicacao: "Falta de permissão geraria outra mensagem. Esta fala da quantidade de valores."
+      - texto: "O histórico do fluxo está cheio, e a versão nova não foi gravada."
+        explicacao: "O histórico registra execuções. Ele não interfere na definição do fluxo."
+      - texto: "O app guarda a definição antiga do fluxo até ela ser atualizada no editor."
+        correta: true
+        explicacao: "O app e o fluxo são peças separadas. Mudanças no fluxo só valem no app depois de atualizar a referência, ajustar a chamada e publicar."
 ---
 
-O gestor pede um botão que envie por e-mail um arquivo com todas as solicitações de um status. Dá para tentar isso no app, mas ele teria que baixar os registros no celular, montar o arquivo e ficar aberto até o fim. Esse é o tipo de trabalho que pertence a um **fluxo do Power Automate**, que roda na nuvem.
+O gestor pede um botão que envie por e-mail um arquivo com todas as solicitações de um status. Dá para tentar isso no app, mas ele teria que baixar os registros no celular, montar o arquivo e ficar aberto até o fim. Esse é o tipo de trabalho que pertence a um **fluxo do Power Automate**, uma sequência de ações que roda na nuvem.
 
 ## O que fica no app e o que vai para o fluxo
 
@@ -111,32 +141,21 @@ O app cuida da conversa com a pessoa. O fluxo cuida do que é demorado, envolve 
 
 Uma gravação simples não precisa de fluxo. `Patch` é mais rápido, e o erro volta direto para a tela.
 
-## Exemplo: exportar solicitações por status
+## A ida e a volta de uma chamada
 
-O fluxo recebe um status, conta os itens, responde ao app e envia um arquivo CSV. Não é o fluxo de aprovação: esse você vai criar no módulo Power Automate.
+Um fluxo chamado pelo app tem duas pontas. O **gatilho** recebe os parâmetros, e a **ação de resposta** devolve o resultado. No meio fica o trabalho. Este é o fluxo `ExportarSolicitacoes`:
 
-### No fluxo
+| Passo | O que faz | Exemplo |
+|---|---|---|
+| 1. Gatilho Power Apps (V2) | Recebe o status escolhido | `Aberta` |
+| 2. Obter itens | Busca na lista do SharePoint | 12 itens |
+| 3. Responder ao app | Devolve a quantidade | `{ "quantidade": 12 }` |
+| 4. Criar tabela CSV | Monta o arquivo | 12 linhas |
+| 5. Enviar e-mail | Manda para uma caixa fixa do time | 1 mensagem |
 
-No estúdio, abra o painel **Power Automate**, na lateral, e escolha **Criar novo fluxo > Criar do zero**. Dê o nome `ExportarSolicitacoes`, sem espaços, porque ele vai aparecer na fórmula.
+A ordem é proposital. A resposta sai no passo 3, assim que a quantidade é conhecida, e o app libera a tela. Os passos 4 e 5 continuam na nuvem, sem ninguém esperando.
 
-1. **Gatilho Power Apps (V2)**. Adicione uma entrada do tipo **Texto** chamada `Status`. O V2 é preferível ao gatilho antigo, porque você define nome e tipo de cada parâmetro.
-2. **Obter itens**, do SharePoint, na lista "Solicitações". Preencha a **Contagem superior** com `5000`, para não receber só os primeiros itens. Em **Filtrar Consulta**, escreva `Status eq ''` e insira o parâmetro `Status` entre as aspas.
-3. **Criar tabela CSV**, a partir do `value` de **Obter itens**. Escolha colunas personalizadas: título, status e data.
-4. **Responder a um Power App ou fluxo**. Adicione uma saída do tipo **Número** chamada `quantidade`, com a expressão:
-
-```text
-length(outputs('Obter_itens')?['body/value'])
-```
-
-5. **Enviar um email (V2)**, do Outlook, com a tabela em anexo e um destinatário fixo, como a caixa de testes que o mentor indicar.
-
-A ordem dos dois últimos passos é proposital. O app recebe a resposta e libera a tela, enquanto o e-mail sai em seguida.
-
-O destinatário fica fixo no fluxo por segurança. O que o app envia a um fluxo trafega pela rede e pode ser alterado por alguém mal-intencionado. Se o endereço viesse do app, o fluxo teria que conferir se ele é permitido antes de enviar.
-
-### No app
-
-Salve o fluxo e confirme que ele aparece em **No seu aplicativo**, no painel. Em `telaLista`, crie um botão "Exportar", com este `OnSelect`:
+No app, o botão Exportar chama o fluxo pelo nome, com `Run`:
 
 ```powerfx
 UpdateContext({locExportando: true});;
@@ -152,49 +171,57 @@ If(
 )
 ```
 
-`Run` recebe os parâmetros na ordem em que estão no gatilho. O retorno é um registro com as saídas do fluxo. Se o nome da saída não aparecer no preenchimento automático, tente em minúsculas.
+Leia por partes:
 
-`locExportando` desativa o botão durante a espera e pode mostrar um texto como "Exportando...". No `DisplayMode`:
+1. `locExportando` vira `true`. Outra fórmula usa essa variável para desativar o botão durante a espera.
+2. `Run` envia os parâmetros **na ordem do gatilho** e espera. O retorno é um registro com as saídas do fluxo, guardado em `locResposta`.
+3. A variável volta a `false`, e o botão é liberado.
+4. `IsError` pergunta se a chamada falhou, e o `If` escolhe a mensagem.
 
-```powerfx
-If(
-    locExportando || drpStatus.Selected.Value = "Todas";
-    DisplayMode.Disabled;
-    DisplayMode.Edit
-)
-```
+| Situação | `IsError` | O que a pessoa vê |
+|---|---|---|
+| O fluxo respondeu 12 | falso | "12 solicitações a caminho por e-mail" |
+| O fluxo está desligado | verdadeiro | "O fluxo não respondeu. Tente mais tarde." |
+| O fluxo respondeu 0 | falso | "0 solicitações a caminho por e-mail" |
 
-Teste com o status `Aberta`. Depois abra o histórico de execuções do fluxo e confira o valor recebido no gatilho. Quando algo falha, é lá que está o motivo real, e não no app.
+A última linha mostra um limite da fórmula. A chamada deu certo, mas a mensagem não ajuda. `IsError` detecta falha técnica, e não um resultado sem utilidade. Um teste de `locResposta.quantidade = 0` cobriria esse caso.
 
 ## O limite de 120 segundos
 
-O app espera a resposta por no máximo 120 segundos. Passou disso, ele recebe um erro, mesmo que o fluxo termine bem depois. Há duas saídas:
+O app espera a resposta por no máximo 120 segundos. Depois disso, ele recebe um erro, mesmo que o fluxo termine bem mais tarde. Compare dois desenhos para um trabalho de quatro minutos:
 
-- **Responder cedo**: valide, responda "recebido" e continue o trabalho. O resultado chega por e-mail ou fica gravado em uma lista.
-- **Não esperar**: retire a ação de resposta. O app dispara e segue, mas não fica sabendo se deu certo.
+| | Responder no fim | Responder no começo |
+|---|---|---|
+| Aos 5 segundos | O app espera | O app mostra "pedido recebido" |
+| Aos 120 segundos | O app mostra erro | A pessoa já está em outra tela |
+| Aos 4 minutos | O e-mail chega mesmo assim | O e-mail chega |
 
-Uma aprovação, por exemplo, pode levar dias. Ela nunca cabe em uma chamada que espera. O app grava a solicitação, o fluxo cuida da aprovação e atualiza o Status, e o app mostra o Status.
+No primeiro desenho, a pessoa viu um erro e recebeu o arquivo. É provável que ela tenha tocado de novo e receba dois.
 
-## Permissão e licença
+Uma aprovação leva o problema ao extremo, porque pode durar dias. Ela nunca cabe em uma chamada que espera. O app grava a solicitação, o fluxo cuida da aprovação e atualiza o Status, e o app só mostra o Status.
 
-Quem usa o app executa o fluxo com as conexões exigidas por ele. Teste com uma segunda conta antes de liberar: o que funciona para quem criou pode falhar para os demais por falta de acesso à lista ou ao conector.
+## Licença e segurança
 
-Um conector premium dentro do fluxo, como HTTP ou SQL Server, exige licença premium dos usuários do app, mesmo que o portal mostre o app como padrão.
+**Licença.** Um conector premium dentro do fluxo, como HTTP ou SQL Server, exige licença premium de quem usa o app, mesmo que o app apareça como padrão.
 
-## Erros comuns
+**Permissão.** O fluxo que funciona para quem criou pode falhar para os outros, por falta de acesso à lista ou ao conector. O teste que vale é com uma segunda conta.
 
-**Fluxo alterado fora do estúdio.** O app usa a definição antiga. No painel, abra os três pontos do fluxo, escolha **Atualizar** e publique o app.
+**Confiança.** O que o app envia trafega pela rede e pode ser alterado por alguém mal-intencionado. Por isso o destinatário do e-mail fica fixo no fluxo. Se o endereço viesse do app, o fluxo teria que conferir se ele é permitido antes de enviar os dados.
 
-**Resposta só em um caminho da condição.** Se o fluxo termina por um caminho sem resposta, o app acusa erro. Coloque uma ação de resposta em cada ramo, com as mesmas saídas.
+## Confusões comuns
 
-**Um fluxo por linha da galeria.** `ForAll` com `Run` dispara dezenas de execuções. Envie uma lista de uma vez, ou deixe o fluxo buscar os itens.
+**"O fluxo terminou bem, então o app recebeu a resposta."** Só se o caminho percorrido tinha uma ação de resposta. Quando há uma condição, cada ramo precisa da sua, com as mesmas saídas.
 
-**Mostrar sucesso sem verificar.** Sem `IsError`, a tela comemora uma falha.
+**"Mudei o fluxo, o app já está com a versão nova."** O app guarda a definição que conheceu: parâmetros e saídas. Se o fluxo ganha um parâmetro, a chamada antiga passa a dar erro até a referência ser atualizada no editor e o app ser publicado.
+
+**"Vou chamar o fluxo para cada linha da galeria."** Cinquenta linhas viram cinquenta execuções. É melhor uma chamada só, e o fluxo busca os itens.
+
+**"O app deu erro, então vou procurar o motivo nele."** O app só sabe que a resposta não veio. O motivo está no histórico de execuções do fluxo, que mostra o passo que falhou e os valores recebidos.
 
 ## O que levar daqui
 
 - O app conversa, e o fluxo faz o trabalho demorado.
-- Use o gatilho Power Apps (V2) e a ação de resposta em todos os caminhos.
-- `Run` recebe parâmetros em ordem e devolve um registro.
-- A resposta precisa sair em até 120 segundos. O que demora vem depois dela.
-- Não confie no que chega do app sem conferir.
+- `Run` envia parâmetros em ordem e devolve um registro.
+- `IsError` separa a chamada que falhou da que respondeu. Uma resposta com zero ainda é resposta.
+- A resposta precisa sair em até 120 segundos, em todos os caminhos.
+- O fluxo não deve confiar no que chega do app sem conferir.

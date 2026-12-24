@@ -5,9 +5,6 @@
   "https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Guides/CORS": {
     "verificadoEm": "2026-12-23"
   },
-  "https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Guide/Modules": {
-    "verificadoEm": "2026-12-23"
-  },
   "https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Functions/Arrow_functions": {
     "verificadoEm": "2026-12-23"
   },
@@ -17,14 +14,14 @@
   "https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Operators/Spread_syntax": {
     "verificadoEm": "2026-12-23"
   },
-  "https://expressjs.com/en/resources/middleware/cors/": {
-    "verificadoEm": "2026-12-23"
-  },
-  "https://pt-br.react.dev/learn/choosing-the-state-structure": {
-    "verificadoEm": "2026-12-23"
+  "https://jsonplaceholder.typicode.com/": {
+    "verificadoEm": "2026-12-24"
   },
   "https://pt-br.react.dev/learn/conditional-rendering": {
     "verificadoEm": "2026-12-23"
+  },
+  "https://pt-br.react.dev/learn/conditional-rendering#challenges": {
+    "verificadoEm": "2026-12-24"
   },
   "https://pt-br.react.dev/learn/managing-state": {
     "verificadoEm": "2026-12-23"
@@ -35,10 +32,10 @@
   "https://pt-br.react.dev/learn/rendering-lists": {
     "verificadoEm": "2026-12-23"
   },
-  "https://pt-br.react.dev/learn/sharing-state-between-components": {
-    "verificadoEm": "2026-12-23"
+  "https://pt-br.react.dev/learn/rendering-lists#challenges": {
+    "verificadoEm": "2026-12-24"
   },
-  "https://pt-br.react.dev/learn/state-a-components-memory": {
+  "https://pt-br.react.dev/learn/sharing-state-between-components": {
     "verificadoEm": "2026-12-23"
   },
   "https://pt-br.react.dev/learn/state-as-a-snapshot": {
@@ -47,8 +44,14 @@
   "https://pt-br.react.dev/learn/synchronizing-with-effects": {
     "verificadoEm": "2026-12-23"
   },
+  "https://pt-br.react.dev/learn/synchronizing-with-effects#challenges": {
+    "verificadoEm": "2026-12-24"
+  },
   "https://pt-br.react.dev/learn/thinking-in-react": {
     "verificadoEm": "2026-12-23"
+  },
+  "https://pt-br.react.dev/learn/tutorial-tic-tac-toe": {
+    "verificadoEm": "2026-12-24"
   },
   "https://pt-br.react.dev/learn/updating-arrays-in-state": {
     "verificadoEm": "2026-12-23"
@@ -71,6 +74,9 @@
   "https://pt-br.react.dev/reference/rules/rules-of-hooks": {
     "verificadoEm": "2026-12-23"
   },
+  "https://pythontutor.com/javascript.html": {
+    "verificadoEm": "2026-12-24"
+  },
   "https://reactrouter.com/start/declarative/navigating": {
     "verificadoEm": "2026-12-23"
   },
@@ -80,13 +86,7 @@
   "https://reactrouter.com/start/declarative/url-values": {
     "verificadoEm": "2026-12-23"
   },
-  "https://reactrouter.com/start/modes": {
-    "verificadoEm": "2026-12-23"
-  },
   "https://vite.dev/config/server-options": {
-    "verificadoEm": "2026-12-23"
-  },
-  "https://vite.dev/guide/": {
     "verificadoEm": "2026-12-23"
   },
   "https://vite.dev/guide/build": {
@@ -95,8 +95,14 @@
   "https://vite.dev/guide/env-and-mode": {
     "verificadoEm": "2026-12-23"
   },
-  "https://vite.dev/guide/static-deploy": {
-    "verificadoEm": "2026-12-23"
+  "https://vite.dev/guide/why": {
+    "verificadoEm": "2026-12-24"
+  },
+  "https://www.jschallenger.com/javascript-practice/": {
+    "verificadoEm": "2026-12-24"
+  },
+  "https://www.w3schools.com/quiztest/quiztest.asp?qtest=REACT": {
+    "verificadoEm": "2026-12-24"
   },
   "https://www.youtube.com/watch?v=3m3UaEvQkhQ": {
     "verificadoEm": "2026-12-23"

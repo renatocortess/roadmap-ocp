@@ -1,14 +1,14 @@
 ---
 titulo: "Autenticação: tokens, OAuth 2.0 e Entra ID"
-resumo: "Entender o caminho de um login corporativo e validar, na API, o token de quem chama."
+resumo: "Entender o caminho de um login corporativo, ler um token e saber o que a API confere antes de aceitá-lo."
 nivel: avancado
 tipo: aula
-duracaoMin: 120
+duracaoMin: 90
 objetivos:
   - "Diferenciar autenticação de autorização e associar cada uma ao código 401 ou 403"
   - "Descrever o papel do servidor de identidade, do cliente e da API no OAuth 2.0"
-  - "Validar assinatura, emissor, público e validade de um JWT em um middleware"
-  - "Listar o que muda na configuração para usar o Microsoft Entra ID"
+  - "Ler o conteúdo de um JWT e decidir se a API deve aceitá-lo"
+  - "Explicar o que a assinatura garante e o que ela não garante"
 videos:
   - youtubeId: "XAMsFZmJWng"
     titulo: "Entenda de vez OAuth 2.0 e OpenID Connect"
@@ -21,7 +21,7 @@ videos:
     canal: "LuizTools"
     idioma: pt
     duracaoSeg: 3125
-    descricao: "Aula longa, de 2026, sobre a estrutura do JWT e o middleware de verificação. Nela a própria API emite o token; aqui, quem emite é o servidor de identidade."
+    descricao: "Opcional e longo, de 2026, sobre a estrutura do JWT e o middleware de verificação. Nele a própria API emite o token; na aula, quem emite é o servidor de identidade."
 referencias:
   - titulo: "Tokens de acesso na plataforma de identidade da Microsoft"
     url: https://learn.microsoft.com/pt-br/entra/identity-platform/access-tokens
@@ -35,10 +35,10 @@ referencias:
     url: https://learn.microsoft.com/pt-br/entra/identity-platform/authentication-vs-authorization
     descricao: "Definição curta dos dois conceitos e dos protocolos ligados a cada um."
     tipo: documentacao
-  - titulo: "Expor uma API no Entra ID"
-    url: https://learn.microsoft.com/pt-br/entra/identity-platform/quickstart-configure-app-expose-web-apis
-    descricao: "Passo a passo para registrar os escopos que a API oferece."
-    tipo: documentacao
+  - titulo: "Depurador de JWT"
+    url: https://www.jwt.io/
+    descricao: "Opcional, em inglês e sem cadastro. Mostra um token de exemplo aberto em cabeçalho, conteúdo e assinatura. Altere uma letra do token e veja a conferência falhar. Não cole ali tokens reais da empresa."
+    tipo: ferramenta
 exercicios:
   - tipo: quiz
     enunciado: "Bruno enviou um token válido, mas o acesso dele não inclui criar solicitações. O que a API responde ao `POST`?"
@@ -48,67 +48,92 @@ exercicios:
       - texto: "403, porque ele foi identificado e não tem a permissão"
         correta: true
         explicacao: "Autenticação aprovada, autorização negada. Entrar de novo com a mesma conta não mudaria o resultado."
-      - texto: "404, para que ele não saiba que a rota existe"
-        explicacao: "Algumas APIs fazem isso com recursos sigilosos. Aqui a rota é conhecida, e o 404 só dificultaria o diagnóstico."
+      - texto: "400, porque o pedido não pode ser atendido"
+        explicacao: "O 400 trata de um pedido malfeito. Este está bem escrito, e a recusa tem outro motivo."
+      - texto: "500, porque a API interrompeu a operação"
+        explicacao: "A API fez exatamente o que deveria. A faixa 5xx é para falhas do servidor."
   - tipo: quiz
     enunciado: "Um colega propõe ler o conteúdo do JWT decodificando o Base64, sem conferir a assinatura, \"porque o token veio do nosso site\". Qual é o risco?"
     opcoes:
       - texto: "Nenhum, desde que a API use HTTPS."
         explicacao: "O HTTPS protege o caminho. Ele não impede que o próprio remetente envie um token inventado."
       - texto: "O conteúdo vem criptografado, e a leitura vai falhar."
-        explicacao: "O conteúdo de um JWT assinado é legível por qualquer pessoa. O que a assinatura garante é que ele não foi alterado."
+        explicacao: "O conteúdo de um JWT assinado é legível por qualquer pessoa. A leitura funcionaria, e aí está o perigo."
       - texto: "Qualquer pessoa pode escrever um token dizendo ser quem quiser."
         correta: true
         explicacao: "Sem a assinatura, o token é só um texto. A API não tem como saber que ele veio do site, porque qualquer programa pode chamá-la."
+      - texto: "O token deixaria de vencer, porque a validade fica na assinatura."
+        explicacao: "A validade é uma claim, `exp`, e está no conteúdo. Ela continuaria legível, só que sem garantia."
   - tipo: quiz
     enunciado: "O token foi emitido pelo Entra ID da empresa, está no prazo e a assinatura confere, mas o `aud` é o de outra aplicação. O que a API deve fazer?"
     opcoes:
       - texto: "Recusar, porque o token foi feito para outro destino."
         correta: true
-        explicacao: "Sem conferir o `aud`, um token obtido para um sistema qualquer da empresa abriria também a sua API."
+        explicacao: "Sem conferir o `aud`, um token obtido para um sistema qualquer da empresa abriria também esta API."
       - texto: "Aceitar, porque o emissor é de confiança e a assinatura está correta."
         explicacao: "O emissor atesta para quem emitiu e para qual destino. Ignorar o destino joga fora metade da garantia."
-      - texto: "Aceitar somente leitura."
-        explicacao: "Não há meio-termo: ou o token é para esta API, ou não é."
-  - tipo: pratico
+      - texto: "Aceitar somente leitura, porque a pessoa foi identificada."
+        explicacao: "Não há meio-termo nessa conferência. A permissão de leitura também seria a de outra aplicação."
+      - texto: "Trocar o `aud` pelo valor certo e seguir."
+        explicacao: "A API não altera um token assinado por outro. Mudar o conteúdo invalidaria a assinatura."
+  - tipo: quiz
     enunciado: |
-      Com o emissor local e a API no ar, monte uma tabela com o resultado de seis chamadas: sem token, token da Ana no GET e no POST, token do Bruno no GET e no POST, e token vencido da Carla no GET.
+      A API espera `iss` igual a `https://identidade.exemplo.com` e `aud` igual a `api-solicitacoes`. Às 15h, chega um `POST /solicitacoes`, que exige `Solicitacoes.Criar`. A assinatura do token confere, o `exp` corresponde às 14h do mesmo dia, e o resto do conteúdo é este:
 
-      Depois, crie a rota `GET /eu`, que devolve `nome` e `escopos` (uma lista) de quem está chamando. Está pronto quando os seis resultados baterem com a solução e `/eu` responder 401 sem token.
-    solucao: |
-      | Chamada | Status |
-      |---|---|
-      | sem token | 401 |
-      | Ana, GET | 200 |
-      | Ana, POST | 201 |
-      | Bruno, GET | 200 |
-      | Bruno, POST | 403 |
-      | Carla, GET (vencido) | 401 |
-
-      A rota nova também precisa do middleware, porque o `app.use` protege só `/solicitacoes`:
-
-      ```js
-      app.get('/eu', exigirToken(token), (req, res) => {
-        res.json({
-          nome: req.usuario.name,
-          escopos: (req.usuario.scp ?? '').split(' ').filter(Boolean),
-        });
-      });
+      ```json
+      {
+        "name": "Carla",
+        "scp": "Solicitacoes.Ler",
+        "iss": "https://identidade.exemplo.com",
+        "aud": "api-solicitacoes"
+      }
       ```
 
-      O `.filter(Boolean)` descarta o texto vazio que o `split` produz quando não há escopos. Coloque a rota antes do middleware de 404.
+      Qual é a resposta?
+    opcoes:
+      - texto: "201, porque emissor, público e assinatura conferem"
+        explicacao: "Três das quatro conferências passaram. Compare a última com a hora do pedido."
+      - texto: "403, porque falta o escopo `Solicitacoes.Criar`"
+        explicacao: "O escopo falta mesmo, mas a API nem chega a olhar para ele. Veja a ordem dos dois middlewares."
+      - texto: "404, porque Carla não tem solicitações"
+        explicacao: "O pedido é para criar, e não para buscar. E o token é conferido antes da rota."
+      - texto: "401, porque o token está vencido"
+        correta: true
+        explicacao: "A identidade é conferida primeiro. Com o token vencido, a API não aceita quem está chamando e para ali."
+  - tipo: quiz
+    enunciado: "No login pelo Entra ID, quem recebe a senha da pessoa?"
+    opcoes:
+      - texto: "A página, que a troca por um token"
+        explicacao: "A página troca um código temporário por um token. Esse código não é a senha."
+      - texto: "O Entra ID, e mais ninguém"
+        correta: true
+        explicacao: "A pessoa digita a senha na tela do servidor de identidade. A página e a API só lidam com o que ele emite depois."
+      - texto: "A API, que a confere no banco a cada requisição"
+        explicacao: "A API recebe um token e confere a assinatura dele. Ela não tem tabela de senhas."
+      - texto: "A página e a API, protegidas por HTTPS"
+        explicacao: "O objetivo do OAuth 2.0 é justamente evitar que os aplicativos conheçam a senha."
+  - tipo: quiz
+    enunciado: "Com o login funcionando, Bruno envia `POST /solicitacoes` com `\"solicitante\": \"Ana\"` no corpo e o próprio token no cabeçalho. Qual valor a API deveria gravar?"
+    opcoes:
+      - texto: "Ana, porque o campo passou pela validação"
+        explicacao: "A validação confere se o texto existe e cabe na coluna. Ela não sabe se é verdade."
+      - texto: "Ana, porque a assinatura do token cobre a requisição inteira"
+        explicacao: "A assinatura cobre o conteúdo do token. O corpo da requisição fica fora dela."
+      - texto: "Bruno, porque a identidade sai do token, e não do corpo"
+        correta: true
+        explicacao: "O corpo é o que a pessoa digitou. O token é o que o servidor de identidade atestou."
 ---
 
-Até aqui, qualquer programa que alcance a porta 3000 lê e cria solicitações. O campo `solicitante` é o que a pessoa digitar: Bruno pode abrir um pedido em nome da Ana. Antes de publicar uma API, ela precisa saber quem está chamando e o que essa pessoa pode fazer.
+Até aqui, qualquer programa que alcance a API lê e cria solicitações. O campo `solicitante` é o que a pessoa digitar: Bruno pode abrir um pedido em nome da Ana. Antes de publicar uma API, ela precisa saber quem está chamando e o que essa pessoa pode fazer.
 
 ## Duas perguntas diferentes
 
 - **Autenticação**: quem é você? Se a resposta não convence, o status é **401**.
 - **Autorização**: você pode fazer isto? Se não pode, o status é **403**.
 
-A primeira se resolve uma vez, no login. A segunda é conferida em cada operação.
+A primeira se resolve uma vez, no login. A segunda é conferida em cada operação. A diferença ajuda quem recebe o erro: em um 401, entrar de novo pode resolver; em um 403, não.
 
-Você poderia criar uma tabela de usuários com senhas. Em uma empresa, quase nunca é a melhor escolha: seria mais uma senha para cada pessoa, e alguém teria de cuidar de recuperação, bloqueio e desligamento. O comum é delegar o login a um **servidor de identidade**. No Microsoft 365, ele é o **Entra ID**, antes chamado de Azure Active Directory.
+Seria possível criar uma tabela de usuários com senhas. Em uma empresa, quase nunca é a melhor escolha: seria mais uma senha para cada pessoa, e alguém teria de cuidar de recuperação, bloqueio e desligamento. O comum é delegar o login a um **servidor de identidade**. No Microsoft 365, ele é o **Entra ID**, antes chamado de Azure Active Directory.
 
 ## O caminho do login no OAuth 2.0
 
@@ -120,17 +145,30 @@ O **OAuth 2.0** é o padrão que permite a um aplicativo chamar uma API em nome 
 4. A página chama a API com o cabeçalho `Authorization: Bearer <token>`.
 5. A API valida o token e responde.
 
-Esta aula cuida do passo 5. Os anteriores ficam com uma biblioteca no front-end.
+Cada participante tem um papel só:
+
+| Participante | O que faz | O que nunca recebe |
+|---|---|---|
+| Servidor de identidade | confere a senha e emite o token | os dados da API |
+| Cliente (a página) | pede o token e o envia | a senha |
+| API | confere o token e responde | a senha |
 
 ## Por dentro de um JWT
 
-O token de acesso costuma ser um **JWT** (JSON Web Token): três partes separadas por ponto, com cabeçalho, conteúdo e assinatura. O conteúdo é um JSON com afirmações, chamadas de **claims**:
+O token de acesso costuma ser um **JWT** (JSON Web Token): três partes separadas por ponto, com cabeçalho, conteúdo e assinatura.
+
+```text
+eyJhbGciOiJSUzI1NiIs….eyJuYW1lIjoiQW5hIiwic2Nw….q3ZrX0pB…
+     cabeçalho              conteúdo          assinatura
+```
+
+As duas primeiras são JSON escrito em Base64, uma forma de representar texto. Decodificado, o conteúdo traz afirmações, chamadas de **claims**:
 
 ```json
 {
   "name": "Ana",
   "scp": "Solicitacoes.Ler Solicitacoes.Criar",
-  "iss": "http://localhost:4000",
+  "iss": "https://identidade.exemplo.com",
   "aud": "api-solicitacoes",
   "sub": "ana",
   "iat": 1798000000,
@@ -138,9 +176,13 @@ O token de acesso costuma ser um **JWT** (JSON Web Token): três partes separada
 }
 ```
 
-O conteúdo é apenas codificado, e não criptografado: qualquer um lê. O que ninguém consegue é alterá-lo, porque a assinatura deixaria de conferir. Ela é feita com uma chave **privada**, que só o servidor de identidade tem, e conferida com a chave **pública**, que ele divulga em um endereço.
+`iat` e `exp` são instantes contados em segundos. A diferença entre eles é 3.600, então este token vale por uma hora.
 
-A API confere quatro coisas:
+Base64 é uma codificação, e não criptografia: **qualquer um lê o conteúdo**. O que ninguém consegue é alterá-lo sem ser percebido. A assinatura é feita com uma chave **privada**, que só o servidor de identidade tem, e conferida com a chave **pública**, que ele divulga. Se Bruno trocar `Bruno` por `Ana` no próprio token, a conta deixa de fechar.
+
+## O que a API confere
+
+São quatro conferências, e cada uma fecha uma porta:
 
 | Verificação | Claim | Protege contra |
 |---|---|---|
@@ -149,166 +191,62 @@ A API confere quatro coisas:
 | Público | `aud` | token feito para outra aplicação |
 | Validade | `exp` | token antigo, talvez vazado |
 
-## Validar o token na API
-
-Faça isto em uma branch separada, chamada `autenticacao`. Os módulos de React e de Dashboards HTML chamam a API sem token, e a versão principal precisa continuar atendendo.
-
-```bash
-npm install jose
-```
+Basta uma falhar para a resposta ser 401. Uma biblioteca faz as quatro, e a API só informa os valores esperados. Este é o trecho central do middleware, com o pacote `jose`:
 
 ```js
-// src/autenticacao.js
-import { createRemoteJWKSet, errors, jwtVerify } from 'jose';
-import { ErroDaApi } from './erros.js';
-
-// Devolve um middleware que só deixa passar quem traz um token válido.
-export function exigirToken({ emissor, publico, chaves }) {
-  const chavesPublicas = createRemoteJWKSet(new URL(chaves));
-
-  return async (req, res, next) => {
-    const [tipo, token] = (req.get('Authorization') ?? '').split(' ');
-    if (tipo !== 'Bearer' || !token) {
-      throw new ErroDaApi(401, 'Envie um token de acesso.');
-    }
-    try {
-      const { payload } = await jwtVerify(token, chavesPublicas, {
-        issuer: emissor,
-        audience: publico,
-        algorithms: ['RS256'],
-      });
-      req.usuario = payload;
-    } catch (erro) {
-      // Só culpa o token se a falha for dele. Rede fora do ar vira erro 500.
-      if (!(erro instanceof errors.JOSEError)) throw erro;
-      throw new ErroDaApi(401, 'Token inválido ou vencido.', { cause: erro });
-    }
-    next();
-  };
-}
-
-// Use depois de exigirToken. A lista de escopos vem na claim scp.
-export function exigirEscopo(escopo) {
-  return (req, res, next) => {
-    const escopos = (req.usuario.scp ?? '').split(' ');
-    if (!escopos.includes(escopo)) {
-      throw new ErroDaApi(403, `Seu acesso não inclui a permissão ${escopo}.`);
-    }
-    next();
-  };
-}
+const { payload } = await jwtVerify(token, chavesPublicas, {
+  issuer: 'https://identidade.exemplo.com',
+  audience: 'api-solicitacoes',
+  algorithms: ['RS256'],
+});
+req.usuario = payload; // a partir daqui, a rota sabe quem chamou
 ```
 
-O pacote `jose` baixa as chaves públicas, guarda em memória e faz as quatro conferências. Não escreva essa verificação à mão.
+Se algo não confere, `jwtVerify` lança um erro, e a API responde 401.
 
-**Escopo** é uma permissão com nome, que o servidor de identidade inclui no token. No `app.js`, receba `token` nas opções e proteja as rotas:
+## Depois da identidade, a permissão
+
+**Escopo** é uma permissão com nome, que o servidor de identidade inclui na claim `scp`. Um segundo middleware confere se ela está lá:
 
 ```js
-export function criarApp(repositorio, { origens = [], token } = {}) {
-  // … o começo continua igual, até o express.json()
-
-  app.use('/solicitacoes', exigirToken(token));
-
-  app.get('/solicitacoes', exigirEscopo('Solicitacoes.Ler'), async (req, res) => {
-    // … o corpo da rota não muda
-  });
-
-  app.post('/solicitacoes', exigirEscopo('Solicitacoes.Criar'), async (req, res) => {
-    // … o corpo da rota não muda
-  });
+app.use('/solicitacoes', exigirToken);                          // 401 se falhar
+app.get('/solicitacoes', exigirEscopo('Solicitacoes.Ler'), …);  // 403 se falhar
+app.post('/solicitacoes', exigirEscopo('Solicitacoes.Criar'), …);
 ```
 
-Em `config.js`, acrescente os três valores, e no `servidor.js` passe `token: config.token`:
+A ordem do arquivo decide o status, como em qualquer middleware. Primeiro a API descobre quem é; só depois pergunta se pode:
 
-```js
-  token: {
-    emissor: obrigatoria('TOKEN_EMISSOR'),
-    publico: obrigatoria('TOKEN_PUBLICO'),
-    chaves: obrigatoria('TOKEN_CHAVES'),
-  },
-```
+| Quem chama | `GET` | `POST` |
+|---|---|---|
+| ninguém (sem token) | 401 | 401 |
+| Ana, com os dois escopos | 200 | 201 |
+| Bruno, só com `Solicitacoes.Ler` | 200 | 403 |
+| Carla, com `Solicitacoes.Ler` e token vencido | 401 | 401 |
 
-## Testar sem depender do Entra ID
+Repare na Carla. No `POST`, faltam a ela a validade e o escopo, e a resposta é 401: a API parou na primeira conferência.
 
-Para estudar, um script faz o papel do servidor de identidade na sua máquina:
+## O que muda com o Entra ID
 
-```js
-// ferramentas/emissor-local.js
-// Só para estudo: faz na sua máquina o papel do servidor de identidade.
-import { createServer } from 'node:http';
-import { exportJWK, generateKeyPair, SignJWT } from 'jose';
+O código da API é o mesmo para qualquer servidor de identidade. O que muda são três valores de configuração: o emissor esperado, o público esperado e o endereço das chaves públicas. Eles saem do registro do aplicativo no Entra ID, que depende de permissão. Quem faz o registro, quais escopos existem e se a empresa usa outro provedor são perguntas para o mentor.
 
-const EMISSOR = 'http://localhost:4000';
-const { publicKey, privateKey } = await generateKeyPair('RS256');
-const chavePublica = { ...(await exportJWK(publicKey)), kid: 'estudo', alg: 'RS256', use: 'sig' };
+Uma armadilha conhecida: o Entra ID emite tokens em duas versões. Na v2.0, o `iss` termina em `/v2.0` e o `aud` é o identificador da API. Na v1.0, os dois podem ter outra forma. Uma API que espera uma versão recusa a outra com 401, mesmo com a pessoa certa e o token novo.
 
-function emitir(nome, escopos, validade) {
-  return new SignJWT({ name: nome, scp: escopos })
-    .setProtectedHeader({ alg: 'RS256', kid: 'estudo' })
-    .setIssuer(EMISSOR)
-    .setAudience('api-solicitacoes')
-    .setSubject(nome.toLowerCase())
-    .setIssuedAt()
-    .setExpirationTime(validade)
-    .sign(privateKey);
-}
-
-console.log('Ana, lê e cria:\n', await emitir('Ana', 'Solicitacoes.Ler Solicitacoes.Criar', '1h'));
-console.log('Bruno, só lê:\n', await emitir('Bruno', 'Solicitacoes.Ler', '1h'));
-console.log('Carla, vencido:\n', await emitir('Carla', 'Solicitacoes.Ler', '-5m'));
-
-// Qualquer endereço desta porta devolve a chave pública.
-createServer((req, res) => {
-  res.setHeader('Content-Type', 'application/json');
-  res.end(JSON.stringify({ keys: [chavePublica] }));
-}).listen(4000);
-```
-
-No `.env`:
-
-```text
-TOKEN_EMISSOR=http://localhost:4000
-TOKEN_PUBLICO=api-solicitacoes
-TOKEN_CHAVES=http://localhost:4000/chaves
-```
-
-Rode `node ferramentas/emissor-local.js` em um terminal e a API em outro. Copie um dos tokens para o `requisicoes.http`:
-
-```http
-GET http://localhost:3000/solicitacoes
-Authorization: Bearer cole-o-token-aqui
-```
-
-Cada vez que o emissor reinicia, ele cria chaves novas, e os tokens antigos deixam de valer.
-
-## Trocar pelo Entra ID
-
-O código da API continua o mesmo. Mudam as três variáveis, com os dados do registro do aplicativo:
-
-```text
-TOKEN_EMISSOR=https://login.microsoftonline.com/ID-DO-LOCATARIO/v2.0
-TOKEN_PUBLICO=ID-DO-APLICATIVO-DA-API
-TOKEN_CHAVES=https://login.microsoftonline.com/ID-DO-LOCATARIO/discovery/v2.0/keys
-```
-
-Registrar aplicativos no Entra ID depende de permissão. Combine com o mentor quem faz o registro, quais escopos criar e se a empresa usa outro provedor.
-
-O Entra ID emite tokens em duas versões, com `iss` e `aud` diferentes. Os valores acima valem para a v2.0, que o registro da API pede definindo `requestedAccessTokenVersion` como `2` no manifesto.
-
-## Erros comuns
-
-**401 com um token novo do Entra ID.** Quase sempre é `iss` ou `aud` diferente do configurado, por causa da versão. Compare as claims com o `.env`.
+## Confusões comuns
 
 **Enviar o ID token para a API.** Ele serve para a página saber quem entrou. A API recebe o token de acesso.
 
-**Autorizar pelo e-mail.** E-mail e nome podem mudar ou ser reaproveitados. Para reconhecer a pessoa no Entra ID, use as claims `oid` e `tid`, que identificam a conta e o locatário.
+**Autorizar pelo e-mail.** E-mail e nome podem mudar ou ser reaproveitados. Para reconhecer a pessoa no Entra ID, usam-se as claims `oid` e `tid`, que identificam a conta e o locatário (a organização).
 
 **Confiar no `solicitante` enviado no corpo.** Com login, o nome sai do token, e não do que a pessoa digitou.
+
+**Guardar segredo dentro do token.** O conteúdo é legível por quem o tiver em mãos. A assinatura impede a alteração, e não a leitura.
+
+**Achar que CORS faz esse papel.** Ele limita quais páginas leem a resposta no navegador. Não identifica ninguém.
 
 ## O que levar daqui
 
 - 401: não sei quem você é. 403: sei, e você não pode.
 - O login fica no servidor de identidade, e a API só valida tokens.
-- Assinatura, emissor, público e validade são conferidos sempre, por uma biblioteca.
-- O conteúdo do JWT é legível: não guarde segredos nele.
-- Trocar o emissor de estudo pelo Entra ID é mudar configuração.
+- Assinatura, emissor, público e validade são conferidos juntos, por uma biblioteca.
+- O conteúdo do JWT é legível, e a assinatura impede que seja alterado.
+- A identidade vem do token. O corpo da requisição é só o que alguém digitou.

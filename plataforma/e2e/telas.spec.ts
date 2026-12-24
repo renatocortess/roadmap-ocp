@@ -16,11 +16,17 @@ test('aluno estuda, conclui a aula e vê o progresso', async ({ page }) => {
   await expect(page.getByText('Você está aqui')).toBeVisible();
   await page.getByRole('link', { name: 'Começar módulo' }).click();
   await expect(page.getByRole('heading', { name: 'Vídeos', exact: true })).toBeVisible();
-  const pergunta = page.locator('form.exercicio').first();
-  await pergunta.getByRole('radio').first().check();
-  await pergunta.getByRole('button', { name: 'Conferir resposta' }).click();
-  await expect(pergunta.getByRole('status')).toBeVisible();
-  await page.getByRole('button', { name: 'Marcar como concluída' }).click();
+  const concluir = page.getByRole('button', { name: 'Marcar como concluída' });
+  await expect(concluir).toBeDisabled();
+  for (const pergunta of await page.locator('form.exercicio').all()) {
+    for (const opcao of await pergunta.getByRole('radio').all()) {
+      await opcao.check();
+      await pergunta.getByRole('button', { name: 'Conferir resposta' }).click();
+      await expect(pergunta.getByRole('status')).toBeVisible();
+      if (await pergunta.getByText('Resposta certa.').isVisible()) break;
+    }
+  }
+  await concluir.click();
   await expect(page.getByRole('button', { name: 'Reabrir aula' })).toBeVisible();
   await page.goto('/');
   await expect(page.getByText('1 aula concluída nas últimas 4 semanas.')).toBeVisible();

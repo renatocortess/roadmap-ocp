@@ -1,8 +1,8 @@
 {
-  "https://learn.microsoft.com/pt-br/sql/linux/install-upgrade/quickstart-install-docker": {
+  "https://dbfiddle.uk/": {
     "verificadoEm": "2026-12-23"
   },
-  "https://learn.microsoft.com/pt-br/sql/relational-databases/performance/display-an-actual-execution-plan": {
+  "https://learn.microsoft.com/pt-br/sql/relational-databases/databases/databases": {
     "verificadoEm": "2026-12-23"
   },
   "https://learn.microsoft.com/pt-br/sql/relational-databases/performance/joins": {
@@ -32,6 +32,9 @@
   "https://learn.microsoft.com/pt-br/sql/t-sql/data-types/data-type-precedence-transact-sql": {
     "verificadoEm": "2026-12-23"
   },
+  "https://learn.microsoft.com/pt-br/sql/t-sql/data-types/data-types-transact-sql": {
+    "verificadoEm": "2026-12-23"
+  },
   "https://learn.microsoft.com/pt-br/sql/t-sql/functions/count-transact-sql": {
     "verificadoEm": "2026-12-23"
   },
@@ -48,6 +51,9 @@
     "verificadoEm": "2026-12-23"
   },
   "https://learn.microsoft.com/pt-br/sql/t-sql/language-elements/begin-transaction-transact-sql": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/sql/t-sql/language-elements/coalesce-transact-sql": {
     "verificadoEm": "2026-12-23"
   },
   "https://learn.microsoft.com/pt-br/sql/t-sql/language-elements/exists-transact-sql": {
@@ -74,9 +80,6 @@
   "https://learn.microsoft.com/pt-br/sql/t-sql/queries/select-transact-sql": {
     "verificadoEm": "2026-12-23"
   },
-  "https://learn.microsoft.com/pt-br/sql/t-sql/queries/top-transact-sql": {
-    "verificadoEm": "2026-12-23"
-  },
   "https://learn.microsoft.com/pt-br/sql/t-sql/queries/update-transact-sql": {
     "verificadoEm": "2026-12-23"
   },
@@ -89,13 +92,31 @@
   "https://learn.microsoft.com/pt-br/sql/t-sql/statements/create-table-transact-sql": {
     "verificadoEm": "2026-12-23"
   },
-  "https://learn.microsoft.com/pt-br/ssms/install/install": {
+  "https://learn.microsoft.com/pt-br/training/modules/explore-relational-data-offerings/": {
     "verificadoEm": "2026-12-23"
   },
-  "https://learn.microsoft.com/pt-br/ssms/quickstarts/ssms-connect-query-sql-server": {
+  "https://pgexercises.com/questions/updates/": {
     "verificadoEm": "2026-12-23"
   },
-  "https://www.microsoft.com/pt-br/sql-server/sql-server-downloads": {
+  "https://sqlbolt.com/lesson/select_queries_with_aggregates": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://sqlbolt.com/lesson/select_queries_with_constraints": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://sqlbolt.com/lesson/select_queries_with_joins": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://sqlzoo.net/wiki/SELECT_within_SELECT_Tutorial": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://use-the-index-luke.com/3-minute-quiz": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.sql-practice.com/": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.windowfunctions.com/": {
     "verificadoEm": "2026-12-23"
   },
   "https://www.youtube.com/watch?v=_C6vXSCazts": {
@@ -107,22 +128,19 @@
   "https://www.youtube.com/watch?v=4nbECYDlAwc": {
     "verificadoEm": "2026-12-23"
   },
-  "https://www.youtube.com/watch?v=7qEXpbl7yhg": {
-    "verificadoEm": "2026-12-23"
-  },
   "https://www.youtube.com/watch?v=AEE9pp11hIM": {
     "verificadoEm": "2026-12-23"
   },
   "https://www.youtube.com/watch?v=bITEhYGrOPQ": {
     "verificadoEm": "2026-12-23"
   },
+  "https://www.youtube.com/watch?v=bTUnv7tfeKc": {
+    "verificadoEm": "2026-12-23"
+  },
   "https://www.youtube.com/watch?v=ds851l9r028": {
     "verificadoEm": "2026-12-23"
   },
   "https://www.youtube.com/watch?v=eb71ZN5HX5M": {
-    "verificadoEm": "2026-12-23"
-  },
-  "https://www.youtube.com/watch?v=g1GdIrHX4MI": {
     "verificadoEm": "2026-12-23"
   },
   "https://www.youtube.com/watch?v=gJyg3oOf9Ls": {
@@ -144,6 +162,9 @@
     "verificadoEm": "2026-12-23"
   },
   "https://www.youtube.com/watch?v=OQjYN4bomoo": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://www.youtube.com/watch?v=pCpr4gRjBsI": {
     "verificadoEm": "2026-12-23"
   },
   "https://www.youtube.com/watch?v=SrcLATMztlQ": {

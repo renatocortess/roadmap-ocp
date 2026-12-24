@@ -3,12 +3,12 @@ titulo: JOINs (INNER, LEFT) e chaves
 resumo: Juntar tabelas pelas chaves certas, escolher entre INNER e LEFT JOIN e evitar linhas duplicadas.
 nivel: basico
 tipo: aula
-duracaoMin: 95
+duracaoMin: 65
 objetivos:
-  - Explicar o que são chave primária e chave estrangeira e achar as duas em uma tabela
+  - Reconhecer a chave primária e a chave estrangeira de uma tabela
   - Escolher entre INNER JOIN e LEFT JOIN de acordo com a pergunta
-  - Encontrar registros sem correspondência usando LEFT JOIN com IS NULL
-  - Reconhecer quando um JOIN multiplicou linhas e corrigir a consulta
+  - Prever quais linhas uma consulta com JOIN devolve
+  - Explicar por que um JOIN multiplica linhas e como isso altera um total
 videos:
   - youtubeId: "4nbECYDlAwc"
     titulo: "22 - T-SQL - JOINS e INNER JOIN - Selecionar dados de duas ou mais tabelas - SQL Server"
@@ -35,6 +35,10 @@ referencias:
     url: https://learn.microsoft.com/pt-br/sql/relational-databases/tables/primary-and-foreign-key-constraints
     descricao: O que cada chave garante e as regras para criar as duas.
     tipo: documentacao
+  - titulo: SQLBolt - Multi-table queries with JOINs
+    url: https://sqlbolt.com/lesson/select_queries_with_joins
+    descricao: Lição curta em inglês com exercícios corrigidos na hora, no navegador e sem cadastro. Faça esta e a seguinte, sobre OUTER JOIN. A sintaxe do JOIN é a mesma do SQL Server.
+    tipo: ferramenta
 exercicios:
   - tipo: quiz
     enunciado: "Você precisa listar **todos** os produtos e, quando houver, o nome da subcategoria. Qual consulta atende?"
@@ -66,56 +70,64 @@ exercicios:
         explicacao: "O dado está certo na tabela de pedidos. A repetição nasce na consulta."
       - texto: "Era para usar LEFT JOIN no lugar de INNER JOIN."
         explicacao: "Os dois repetem o pedido quando há vários itens. O tipo de JOIN decide o que fazer com quem não tem par, e não evita a multiplicação."
-  - tipo: pratico
+  - tipo: quiz
     enunciado: |
-      No AdventureWorks, liste os **produtos que nunca foram vendidos**, com `ProductID` e `Name`, em ordem alfabética.
+      Considere estas duas tabelas:
 
-      Dica: um produto vendido aparece em `Sales.SalesOrderDetail`. Está pronto quando nenhum `ProductID` da sua lista existir nessa tabela.
-    solucao: |
-      ```sql
-      SELECT p.ProductID, p.Name
-      FROM Production.Product AS p
-      LEFT JOIN Sales.SalesOrderDetail AS d
-          ON d.ProductID = p.ProductID
-      WHERE d.SalesOrderDetailID IS NULL
-      ORDER BY p.Name;
-      ```
+      | Produto | SubcategoriaID |
+      |---|---|
+      | Capacete | 31 |
+      | Parafuso | nulo |
+      | Bicicleta | 1 |
 
-      O LEFT JOIN mantém todos os produtos. Quem nunca foi vendido não acha par, então as colunas de `d` vêm nulas, e o `WHERE` guarda só esses.
+      | SubcategoriaID | Nome |
+      |---|---|
+      | 1 | Mountain Bikes |
+      | 31 | Helmets |
+      | 40 | Bottles |
 
-      Teste a coluna que é **chave primária** da tabela da direita (`SalesOrderDetailID`). Ela nunca é nula em uma linha que existe, então um nulo ali só pode significar falta de par.
-
-      Para conferir, use outra forma de escrever a mesma pergunta. O número de linhas tem que ser igual:
-
-      ```sql
-      SELECT COUNT(*)
-      FROM Production.Product AS p
-      WHERE NOT EXISTS (
-          SELECT 1 FROM Sales.SalesOrderDetail AS d WHERE d.ProductID = p.ProductID
-      );
-      ```
-  - tipo: pratico
+      Quantas linhas devolve `Produtos INNER JOIN Subcategorias`, ligando pelo `SubcategoriaID`?
+    opcoes:
+      - texto: "2"
+        correta: true
+        explicacao: "Só Capacete e Bicicleta têm par. O Parafuso tem a chave nula, e a subcategoria Bottles não tem produto: os dois ficam fora."
+      - texto: "3"
+        explicacao: "Esse seria o resultado se todos os produtos fossem mantidos. Confira o que o INNER JOIN faz com quem não tem par."
+      - texto: "4"
+        explicacao: "Você contou também quem ficou sem par, dos dois lados. Veja o que o INNER JOIN exige para devolver uma linha."
+      - texto: "9"
+        explicacao: "Isso é cada produto combinado com cada subcategoria, o que acontece quando falta a condição de junção."
+  - tipo: quiz
     enunciado: |
-      Monte uma lista com o nome do produto, o nome da subcategoria e o nome da **categoria**. Inclua os produtos sem classificação e mostre o texto `Sem categoria` para eles.
+      O que esta consulta responde?
 
-      Você vai precisar de três tabelas: `Production.Product`, `Production.ProductSubcategory` e `Production.ProductCategory`.
-    solucao: |
       ```sql
-      SELECT
-          p.Name                               AS Produto,
-          s.Name                               AS Subcategoria,
-          COALESCE(c.Name, N'Sem categoria')   AS Categoria
-      FROM Production.Product AS p
-      LEFT JOIN Production.ProductSubcategory AS s
-          ON s.ProductSubcategoryID = p.ProductSubcategoryID
-      LEFT JOIN Production.ProductCategory AS c
-          ON c.ProductCategoryID = s.ProductCategoryID
-      ORDER BY Categoria, Subcategoria, Produto;
+      SELECT c.Nome
+      FROM Clientes AS c
+      LEFT JOIN Pedidos AS p
+          ON p.ClienteID = c.ClienteID
+      WHERE p.PedidoID IS NULL;
       ```
-
-      Os dois JOINs precisam ser LEFT. Se o segundo fosse INNER, os produtos sem subcategoria seriam descartados nele: a coluna `s.ProductCategoryID` está nula, e nulo não encontra par.
-
-      `COALESCE` devolve o primeiro valor que não é nulo da lista.
+    opcoes:
+      - texto: "Quais pedidos estão sem cliente cadastrado."
+        explicacao: "A tabela preservada é a que vem antes do LEFT JOIN. Veja qual é ela e o que está sendo listado."
+      - texto: "Quais clientes têm pelo menos um pedido."
+        explicacao: "Para esses clientes, `p.PedidoID` vem preenchido, e o filtro os descarta."
+      - texto: "Todos os clientes, com ou sem pedido."
+        explicacao: "Isso vale antes do `WHERE`. O filtro ainda descarta uma parte das linhas."
+      - texto: "Quais clientes nunca fizeram um pedido."
+        correta: true
+        explicacao: "O LEFT JOIN mantém todos os clientes. Quem não tem pedido fica com as colunas de `p` nulas, e o filtro guarda só esses."
+  - tipo: quiz
+    enunciado: "Em `Production.Product`, a coluna `ProductSubcategoryID` se repete em vários produtos e fica nula em alguns. O que ela é?"
+    opcoes:
+      - texto: "A chave primária de `Product`."
+        explicacao: "Uma chave primária não se repete e não pode ser nula. Esta coluna faz as duas coisas."
+      - texto: "Uma chave estrangeira, que aponta para a tabela de subcategorias."
+        correta: true
+        explicacao: "Ela guarda a chave primária de outra tabela. Vários produtos podem apontar para a mesma subcategoria, e alguns para nenhuma."
+      - texto: "Uma coluna com erro de cadastro, porque uma chave não deveria se repetir."
+        explicacao: "A regra de não repetir vale para um tipo de chave só. Pense no que esta coluna aponta."
 ---
 
 O produto está em uma tabela, a subcategoria em outra e a venda em uma terceira. Bancos relacionais guardam cada assunto uma única vez, para que uma correção em um lugar valha em todos. O preço é que quase toda pergunta de negócio precisa juntar tabelas, e é isso que o `JOIN` faz.
@@ -132,7 +144,21 @@ A **chave estrangeira** (FK) é a coluna que guarda a chave primária de outra t
 | `Production.ProductSubcategory` | `ProductSubcategoryID` | `ProductCategoryID` |
 | `Production.ProductCategory` | `ProductCategoryID` | não tem |
 
-No SSMS, abra a tabela no Pesquisador de Objetos e expanda **Chaves** para ver as duas. Antes de escrever um JOIN, faça essa busca: a condição quase sempre é "chave estrangeira de uma igual à chave primária da outra".
+Identificar as chaves é o primeiro passo de qualquer JOIN, porque a condição quase sempre é "chave estrangeira de uma igual à chave primária da outra".
+
+Os exemplos desta aula usam três produtos e três subcategorias do AdventureWorks:
+
+| ProductID | Name (Product) | ProductSubcategoryID |
+|---|---|---|
+| 1 | Adjustable Race | nulo |
+| 707 | Sport-100 Helmet, Red | 31 |
+| 771 | Mountain-100 Silver, 38 | 1 |
+
+| ProductSubcategoryID | Name (ProductSubcategory) |
+|---|---|
+| 1 | Mountain Bikes |
+| 28 | Bottles and Cages |
+| 31 | Helmets |
 
 ## INNER JOIN: só quem tem par
 
@@ -144,7 +170,14 @@ INNER JOIN Production.ProductSubcategory AS s
 ORDER BY p.Name;
 ```
 
-Leia assim: para cada produto, procure a subcategoria com o mesmo `ProductSubcategoryID` e junte as duas linhas. Se não encontrar, o produto fica fora do resultado.
+Leia assim: para cada produto, procure a subcategoria com o mesmo `ProductSubcategoryID` e junte as duas linhas. Se não encontrar, o produto fica fora do resultado:
+
+| Produto | Subcategoria |
+|---|---|
+| Mountain-100 Silver, 38 | Mountain Bikes |
+| Sport-100 Helmet, Red | Helmets |
+
+O `Adjustable Race` sumiu, porque a chave dele é nula. `Bottles and Cages` também não aparece, porque nenhum dos três produtos aponta para ela.
 
 As letras `p` e `s` são apelidos (aliases). Eles encurtam a consulta e deixam claro de onde vem cada coluna. Isso é obrigatório aqui, porque as duas tabelas têm uma coluna `Name`: sem o apelido, o SQL Server devolve erro de nome ambíguo.
 
@@ -161,6 +194,12 @@ LEFT JOIN Production.ProductSubcategory AS s
     ON s.ProductSubcategoryID = p.ProductSubcategoryID
 ORDER BY p.Name;
 ```
+
+| Produto | Subcategoria |
+|---|---|
+| Adjustable Race | NULL |
+| Mountain-100 Silver, 38 | Mountain Bikes |
+| Sport-100 Helmet, Red | Helmets |
 
 "Esquerda" é a tabela escrita antes do `LEFT JOIN`. Todas as linhas dela aparecem. Quando não há par, as colunas da direita vêm com `NULL`.
 
@@ -182,6 +221,8 @@ LEFT JOIN Production.ProductSubcategory AS s
     ON s.ProductSubcategoryID = p.ProductSubcategoryID
 WHERE s.ProductSubcategoryID IS NULL;
 ```
+
+Com os três produtos do exemplo, sobra só o `Adjustable Race`.
 
 Use sempre `IS NULL`. A comparação `= NULL` nunca é verdadeira, porque nulo significa "valor desconhecido", e dois desconhecidos não são iguais.
 
@@ -205,20 +246,27 @@ WHERE s.Name = N'Helmets'
 
 O `ON` decide quem forma par. O `WHERE` roda depois e descarta linhas prontas, inclusive as que vieram com nulo. A versão B virou um INNER JOIN disfarçado.
 
-## Erros comuns
+| Produto | Subcategoria em A | Aparece em B? |
+|---|---|---|
+| Adjustable Race | NULL | Não |
+| Mountain-100 Silver, 38 | NULL | Não |
+| Sport-100 Helmet, Red | Helmets | Sim |
 
-**O total ficou maior que o esperado.** Um pedido tem vários itens. Ao juntar `Sales.SalesOrderHeader` com `Sales.SalesOrderDetail`, o cabeçalho se repete em cada item, e somar `Freight` ou `TotalDue` conta o mesmo valor várias vezes. Para reconhecer, conte as linhas antes e depois do JOIN:
+## Quando o JOIN multiplica linhas
 
-```sql
-SELECT COUNT(*) FROM Sales.SalesOrderHeader;
+Um pedido tem um cabeçalho, com o frete, e vários itens. Veja o pedido 1, com frete de 10 e três itens, depois de juntar as duas tabelas:
 
-SELECT COUNT(*)
-FROM Sales.SalesOrderHeader AS h
-INNER JOIN Sales.SalesOrderDetail AS d
-    ON d.SalesOrderID = h.SalesOrderID;
-```
+| Pedido | Frete | Item | Valor do item |
+|---|---|---|---|
+| 1 | 10 | Capacete | 35 |
+| 1 | 10 | Garrafa | 5 |
+| 1 | 10 | Luva | 24 |
 
-Se o número cresceu, some apenas colunas do lado "muitos" (como `LineTotal`), ou agregue os itens antes de juntar.
+A linha do lado "um" se repete para cada linha do lado "muitos". Somar o valor dos itens dá 64, que está certo. Somar o frete dá 30, e o pedido só teve 10.
+
+O sinal é a contagem de linhas: se ela cresce depois do JOIN, alguma tabela se repetiu. Há duas saídas: somar só colunas do lado "muitos", ou resumir os itens em uma linha por pedido antes de juntar.
+
+## Confusões comuns
 
 **DISTINCT para esconder repetição.** Se linhas apareceram duplicadas, quase sempre falta uma parte da condição de junção. `DISTINCT` mascara o sintoma e mantém o total errado.
 

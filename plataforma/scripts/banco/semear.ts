@@ -98,6 +98,7 @@ export async function semearConteudo(banco: Banco, { atualizar = false } = {}): 
         .orderBy(trilhas.ordem)
         .limit(1);
       if (!destino) continue;
+      if (atualizar) await tx.update(trilhas).set(trilha).where(eq(trilhas.id, destino.id));
 
       for (const aula of lista) {
         const chave = `${dados.slug}/${aula.slug}`;

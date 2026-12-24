@@ -35,9 +35,6 @@
   "https://learn.microsoft.com/pt-br/power-apps/maker/canvas-apps/delegation-overview": {
     "verificadoEm": "2026-12-23"
   },
-  "https://learn.microsoft.com/pt-br/power-apps/maker/canvas-apps/global-apps": {
-    "verificadoEm": "2026-12-23"
-  },
   "https://learn.microsoft.com/pt-br/power-apps/maker/canvas-apps/license-designation": {
     "verificadoEm": "2026-12-23"
   },
@@ -57,9 +54,6 @@
     "verificadoEm": "2026-12-23"
   },
   "https://learn.microsoft.com/pt-br/power-apps/maker/data-platform/environmentvariables": {
-    "verificadoEm": "2026-12-23"
-  },
-  "https://learn.microsoft.com/pt-br/power-apps/mobile/run-powerapps-on-mobile": {
     "verificadoEm": "2026-12-23"
   },
   "https://learn.microsoft.com/pt-br/power-automate/guidance/coding-guidelines/asychronous-flow-pattern": {
@@ -89,6 +83,9 @@
   "https://learn.microsoft.com/pt-br/power-platform/power-fx/reference/function-form": {
     "verificadoEm": "2026-12-23"
   },
+  "https://learn.microsoft.com/pt-br/power-platform/power-fx/reference/function-if": {
+    "verificadoEm": "2026-12-23"
+  },
   "https://learn.microsoft.com/pt-br/power-platform/power-fx/reference/function-iferror": {
     "verificadoEm": "2026-12-23"
   },
@@ -102,6 +99,30 @@
     "verificadoEm": "2026-12-23"
   },
   "https://learn.microsoft.com/pt-br/power-platform/power-fx/reference/operators": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/training/modules/author-basic-formula-change-properties-powerapps/": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/training/modules/author-basic-formula-tables-records-powerapps/": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/training/modules/connect-to-other-data-in-powerapps-canvas-app/": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/training/modules/get-started-with-powerapps/": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/training/modules/navigation-canvas-app/": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/training/modules/perform-custom-updates-powerapps-canvas-app/": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/training/modules/use-imperative-dev-techniques-powerapps-canvas-app/": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/training/modules/work-with-data-source-limits-powerapps-canvas-app/": {
     "verificadoEm": "2026-12-23"
   },
   "https://www.microsoft.com/en-us/power-platform/blog/power-apps/default-values-for-complex-sharepoint-types/": {

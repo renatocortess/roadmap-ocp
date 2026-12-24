@@ -1,32 +1,28 @@
 ---
 titulo: Gráficos com Chart.js
-resumo: Escolher o gráfico pela pergunta, desenhar barras, linha e rosca com Chart.js e atualizar sem recriar.
+resumo: Escolher o gráfico pela pergunta, ler a configuração de um gráfico do Chart.js e reconhecer os que enganam.
 nivel: intermediario
 tipo: aula
-duracaoMin: 105
+duracaoMin: 75
 objetivos:
-  - Escolher entre barras, linha e rosca de acordo com a pergunta
-  - Desenhar os três gráficos a partir da mesma lista de dados
-  - Atualizar um gráfico quando o filtro muda, sem criar outro
-  - Fazer o gráfico acompanhar o tamanho do cartão
+  - Escolher entre barras, linha, rosca e número de acordo com a pergunta
+  - Prever o desenho de um gráfico a partir da configuração dele
+  - Reconhecer um gráfico que leva a uma conclusão errada
+  - Explicar por que um gráfico é criado uma vez e depois atualizado
 videos:
   - youtubeId: "chWW55Y85Rs"
     titulo: "Introdução ao Chart.js: Como Criar Gráficos para Web com HTML e JavaScript"
     canal: "Bóson Treinamentos"
     idioma: pt
     duracaoSeg: 1489
-    descricao: "Introdução de 2026, a partir de um arquivo HTML simples, como nesta aula. Mostra a instalação da biblioteca e os primeiros gráficos. Comece por ele."
+    descricao: "Introdução de 2026, a partir de um arquivo HTML simples. Mostra como a biblioteca entra na página e os primeiros gráficos tomando forma. Comece por ele."
   - youtubeId: "uJL40wlqbGI"
     titulo: "Aprendendo criar GRÁFICOS em Javascript com CHARTJS #P1 - Curso de Javascript - Aula 126"
     canal: "CFBCursos"
     idioma: pt
     duracaoSeg: 544
-    descricao: "Primeira parte de uma sequência curta sobre a biblioteca. Bom para ver outro exemplo simples antes de escrever o graficos.js."
+    descricao: "Primeira parte de uma sequência curta sobre a biblioteca. Bom para ver outro exemplo simples de tipo, rótulos e valores."
 referencias:
-  - titulo: Instalação
-    url: https://www.chartjs.org/docs/latest/getting-started/installation.html
-    descricao: As formas de incluir a biblioteca, por npm ou CDN. Em inglês.
-    tipo: documentacao
   - titulo: Gráficos responsivos
     url: https://www.chartjs.org/docs/latest/configuration/responsive.html
     descricao: Por que o canvas precisa de um contêiner próprio e como usar em grades. Em inglês.
@@ -35,6 +31,14 @@ referencias:
     url: https://www.chartjs.org/docs/latest/developers/updates.html
     descricao: Como trocar dados e opções de um gráfico que já existe. Em inglês.
     tipo: documentacao
+  - titulo: Exemplos editáveis do Chart.js
+    url: https://www.chartjs.org/docs/latest/samples/bar/vertical.html
+    descricao: O gráfico aparece com a configuração em um editor logo abaixo, e as mudanças valem na hora. Em inglês, sem cadastro. Troque o tipo de bar para line e compare.
+    tipo: ferramenta
+  - titulo: From Data to Viz
+    url: https://www.data-to-viz.com/
+    descricao: Árvore de decisão em inglês que leva do tipo de dado ao gráfico adequado. Os exemplos usam a linguagem R, mas a escolha vale para qualquer ferramenta.
+    tipo: ferramenta
 exercicios:
   - tipo: quiz
     enunciado: "A pergunta é: \"o número de pedidos está crescendo ao longo do ano?\". Qual gráfico responde melhor?"
@@ -45,39 +49,79 @@ exercicios:
         correta: true
         explicacao: "A inclinação da linha mostra a direção de um valor ao longo do tempo."
       - texto: "Barras ordenadas da maior para a menor quantidade."
-        explicacao: "Ordenar por quantidade embaralha os meses, e a evolução se perde. Barras servem, desde que os meses fiquem em ordem."
+        explicacao: "Ordenar por quantidade embaralha os meses, e a evolução se perde."
+      - texto: "Um número grande, com o total do ano."
+        explicacao: "O total responde \"quanto\". Ele não diz se o fim do ano foi maior que o começo."
   - tipo: quiz
     enunciado: "Ao trocar o filtro, o console mostra `Canvas is already in use`. O que o código está fazendo?"
     opcoes:
-      - texto: "Criando outro `new Chart` no mesmo canvas."
-        correta: true
-        explicacao: "Cada canvas aceita um gráfico por vez. Guarde o gráfico criado, troque os dados e chame `update()`. Se precisar mesmo recriar, chame `destroy()` antes."
       - texto: "Passando ao gráfico uma lista de dados vazia."
         explicacao: "Lista vazia gera um gráfico vazio, sem erro."
-      - texto: "Carregando a biblioteca pelo CDN duas vezes."
-        explicacao: "Carregar duas vezes é desperdício, mas a mensagem fala do canvas, e não da biblioteca."
-      - texto: "Usando o mesmo id em dois canvas diferentes da página."
-        explicacao: "O id repetido é um erro, e o segundo gráfico tentaria usar o primeiro canvas. Mas aqui o problema surge só ao trocar o filtro, na recriação."
-  - tipo: pratico
+      - texto: "Trocando os dados sem chamar `update()`."
+        explicacao: "Nesse caso não haveria erro: o desenho apenas ficaria como estava."
+      - texto: "Criando outro `new Chart` no mesmo canvas."
+        correta: true
+        explicacao: "Cada canvas aceita um gráfico por vez. O caminho é guardar o gráfico criado, trocar os dados e chamar `update()`."
+      - texto: "Desenhando mais barras do que cabem no canvas."
+        explicacao: "A biblioteca ajusta o tamanho das barras ao espaço. A mensagem fala de outra coisa."
+  - tipo: quiz
     enunciado: |
-      Troque o gráfico de barras para mostrar as áreas **da maior para a menor** quantidade, e destaque a primeira com a cor `#b45309`.
-
-      Está pronto quando a ordem e o destaque continuarem certos depois de mudar o filtro.
-    solucao: |
-      No `mostrarGraficos`, conte primeiro e ordene pelo total:
+      O que esta configuração desenha?
 
       ```js
-      const areas = [...new Set(lista.map((s) => s.area))]
-        .map((area) => ({ area, total: contar((s) => s.area === area) }))
-        .sort((a, b) => b.total - a.total);
-
-      porArea.data.datasets[0].backgroundColor = areas.map((_, i) => (i === 0 ? '#b45309' : '#1d4ed8'));
-      atualizar(porArea, areas.map((a) => a.area), areas.map((a) => a.total));
+      new Chart(canvas, {
+        type: 'bar',
+        data: {
+          labels: ['Financeiro', 'Operações', 'TI'],
+          datasets: [{ label: 'Solicitações', data: [2, 2, 1] }],
+        },
+        options: { indexAxis: 'y' },
+      });
       ```
-
-      A cor é definida antes de `atualizar`, que chama o `update()` uma vez só.
-
-      `backgroundColor` aceita uma cor para todas as barras ou uma lista, com uma cor para cada. Se houver empate no primeiro lugar, o destaque fica com quem aparece antes. Decida se isso atrapalha a leitura no seu caso.
+    opcoes:
+      - texto: "Três barras deitadas, uma por área, e a de TI com metade do comprimento das outras."
+        correta: true
+        explicacao: "Cada rótulo vira uma barra, na mesma posição do valor. O `indexAxis: 'y'` põe os nomes no eixo vertical, e as barras crescem para o lado."
+      - texto: "Três barras em pé, com a altura indicando a quantidade de cada área."
+        explicacao: "Seria assim sem a opção do final. Veja em qual eixo ficam os rótulos."
+      - texto: "Uma barra só, dividida em três partes, com o total de 5."
+        explicacao: "Isso seria um gráfico empilhado, com uma série para cada área. Aqui há uma série com três valores."
+      - texto: "Cinco barras, uma para cada solicitação."
+        explicacao: "O gráfico não conhece as solicitações, só os três valores já contados."
+  - tipo: quiz
+    enunciado: "Um gráfico de barras mostra 50 pedidos em outubro e 52 em novembro. A barra de novembro tem o dobro da altura. O que explica isso?"
+    opcoes:
+      - texto: "Os valores foram arredondados para caber no eixo."
+        explicacao: "Arredondar 50 e 52 não produz uma diferença de duas vezes."
+      - texto: "O gráfico de barras mostra a variação, e não o valor."
+        explicacao: "A barra representa o valor pelo comprimento. Isso só funciona se uma condição do eixo for respeitada."
+      - texto: "Os meses estão fora de ordem."
+        explicacao: "A ordem atrapalharia a leitura da evolução, mas não muda a altura das barras."
+      - texto: "O eixo não começa no zero, e a diferença ficou exagerada."
+        correta: true
+        explicacao: "Com o eixo começando em 48, as alturas são 2 e 4. Quem olha vê o dobro, e o aumento foi de 4%."
+  - tipo: quiz
+    enunciado: "Um painel tem filtro de status e uma rosca \"Divisão por status\". A pessoa escolhe `Aberta`, e a rosca fica de uma cor só. O que isso indica?"
+    opcoes:
+      - texto: "O gráfico perdeu os dados e precisa ser recriado."
+        explicacao: "Os dados chegaram certos. A lista filtrada é que só tem um status."
+      - texto: "O filtro anula a pergunta da rosca, e o time deve decidir se ela obedece a ele."
+        correta: true
+        explicacao: "Com um status só, não há divisão para mostrar. Em um painel real, define-se quais partes cada filtro afeta, e a tela deixa isso claro."
+      - texto: "A rosca aceita no máximo quatro valores e descartou os outros."
+        explicacao: "Poucas fatias é uma recomendação de leitura, e não um limite da biblioteca."
+      - texto: "Falta uma lista de cores, com uma para cada fatia."
+        explicacao: "Com uma fatia só, qualquer lista de cores daria o mesmo resultado."
+  - tipo: quiz
+    enunciado: "O painel carrega o Chart.js de um CDN, sem dizer a versão. Um dia os gráficos param de aparecer, e ninguém mexeu no código. Qual é a explicação mais provável?"
+    opcoes:
+      - texto: "O canvas perdeu a altura, porque o navegador foi atualizado."
+        explicacao: "A altura vem do CSS do painel, que não mudou."
+      - texto: "O CDN bloqueia páginas que usam a biblioteca há muito tempo."
+        explicacao: "Um CDN não conta o tempo de uso. Pense no que ele entrega quando a versão não é informada."
+      - texto: "O CDN passou a entregar uma versão mais nova, com mudanças incompatíveis."
+        correta: true
+        explicacao: "Sem versão no endereço, vem sempre a mais recente. Com a versão fixa, a troca só acontece quando o time decide e testa."
 ---
 
 A tabela responde "qual é o status do pedido do Bruno?". Ela não responde "qual área mais pede?" sem que alguém conte linhas. Um gráfico responde de relance, desde que o tipo combine com a pergunta.
@@ -91,168 +135,141 @@ A tabela responde "qual é o status do pedido do Bruno?". Ela não responde "qua
 | Qual parte do total? | Rosca | Poucas fatias, no máximo quatro ou cinco |
 | Quanto é, exatamente? | Número ou tabela | Um valor sozinho não precisa de gráfico |
 
-Na dúvida, use barras. Comparar comprimentos é mais fácil do que comparar ângulos.
+Na dúvida, barras. Comparar comprimentos é mais fácil do que comparar ângulos.
 
-## Incluir a biblioteca
+A mesma lista de solicitações alimenta os três tipos. Com os cinco pedidos da aula 3, a contagem é esta:
 
-**Chart.js** é uma biblioteca que desenha gráficos em um `canvas`, um elemento que funciona como uma tela de pintura. Antes do seu script, no fim do `body`, acrescente:
-
-```html
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js"></script>
-<script type="module" src="painel.js"></script>
+```text
+Por área          Por mês           Por status
+Financeiro  2     11/2026  4        Aberta      2
+Operações   2     12/2026  1        Em análise  1
+TI          1                       Aprovada    1
+                                    Recusada    1
 ```
 
-O endereço é de um **CDN**, um serviço que distribui bibliotecas prontas. A versão está fixa em `4.6.3`. Sem ela, viria sempre a mais nova, e uma mudança poderia quebrar o painel sem ninguém ter mexido nele.
+## O gráfico que engana sem mentir
 
-Se a rede da empresa bloquear CDNs, baixe o arquivo, salve na pasta e use `src="chart.umd.min.js"`.
+Os números podem estar certos e o desenho levar à conclusão errada. O caso mais comum é o eixo cortado. Outubro teve 50 pedidos, e novembro, 52:
 
-## Um contêiner para cada gráfico
-
-Entre o resumo e a lista, acrescente:
-
-```html
-<section aria-labelledby="titulo-graficos">
-  <h2 id="titulo-graficos">Gráficos</h2>
-  <div class="graficos">
-    <figure>
-      <figcaption>Solicitações por área</figcaption>
-      <div class="grafico"><canvas id="grafico-area"></canvas></div>
-    </figure>
-    <figure>
-      <figcaption>Solicitações criadas por mês</figcaption>
-      <div class="grafico"><canvas id="grafico-mes"></canvas></div>
-    </figure>
-    <figure>
-      <figcaption>Divisão por status</figcaption>
-      <div class="grafico"><canvas id="grafico-status"></canvas></div>
-    </figure>
-  </div>
-</section>
+```text
+Eixo a partir de 0                 Eixo a partir de 48
+out  ██████████████████████  50    out  █████  50
+nov  ███████████████████████ 52    nov  ██████████  52
 ```
 
-E no `estilos.css`:
+À esquerda, os meses parecem iguais, e quase são: a diferença é de 4%. À direita, novembro parece o dobro. Em barras, o comprimento **é** o valor, então o eixo precisa começar no zero. Em uma linha, o que se lê é a inclinação, e o corte é mais aceitável, desde que o eixo esteja visível.
 
-```css
-.graficos {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
-  gap: 1rem;
-}
-figure {
-  min-width: 0; /* sem isto, o gráfico não encolhe dentro da grade */
-  margin: 0;
-  padding: 1rem;
-  background: var(--cartao);
-  border: 1px solid var(--borda);
-  border-radius: 8px;
-}
-figcaption { font-weight: 600; margin-bottom: 0.5rem; }
-.grafico { position: relative; height: 16rem; }
+Outros dois enganos frequentes: uma cor para cada barra, que faz o leitor procurar um significado que não existe, e verde contra vermelho como única diferença, que parte das pessoas não distingue.
+
+## Como o Chart.js descreve um gráfico
+
+**Chart.js** é uma biblioteca que desenha gráficos em um `canvas`, um elemento que funciona como uma tela de pintura. O gráfico é descrito por um objeto com três partes:
+
+```js
+new Chart(document.querySelector('#grafico-area'), {
+  type: 'bar',                                  // 1. o tipo
+  data: {                                       // 2. os dados
+    labels: ['Financeiro', 'Operações', 'TI'],
+    datasets: [{ label: 'Solicitações', data: [2, 2, 1], backgroundColor: '#1d4ed8' }],
+  },
+  options: {                                    // 3. as opções
+    indexAxis: 'y',
+    scales: { x: { beginAtZero: true, ticks: { precision: 0 } } },
+    plugins: { legend: { display: false } },
+  },
+});
 ```
 
-O Chart.js mede o elemento **pai** do canvas para saber o tamanho do desenho. Esse pai precisa ter `position: relative`, uma altura e nada além do canvas dentro. O `min-width: 0` no `figure` deixa o gráfico encolher quando a janela estreita.
+```text
+Financeiro  ████████████████████
+Operações   ████████████████████
+TI          ██████████
+            0         1         2
+```
+
+- `labels` são os nomes, e `data`, os valores. A ligação é pela **posição**: o primeiro nome com o primeiro valor.
+- `datasets` é uma lista porque pode haver mais de uma série, como este ano e o ano passado.
+- `indexAxis: 'y'` deita as barras, e os nomes compridos cabem inteiros.
+- `beginAtZero` começa o eixo no zero, e `precision: 0` evita marcas como 1,5 em uma contagem.
+
+Trocar `type` para `'line'` ou `'doughnut'` muda o desenho, com os mesmos dados. A biblioteca não avisa quando o tipo não combina com a pergunta. Essa parte é de quem escolhe.
+
+## Do registro à contagem
+
+O gráfico não conhece as solicitações. Ele recebe valores já contados, e a contagem é o que mais merece atenção:
+
+```js
+const areas = [...new Set(lista.map((s) => s.area))].sort();
+// ['Financeiro', 'Operações', 'TI']
+
+const totais = areas.map((area) => lista.filter((s) => s.area === area).length);
+// [2, 2, 1]
+```
+
+O `Set` guarda valores sem repetir. Assim, a lista de áreas nasce dos dados, e uma área nova aparece sozinha no gráfico.
+
+Para os meses, o começo da data já serve: `'2026-11-03T09:12:00'` vira `'2026-11'`, que tem uma vantagem sobre `'11/2026'`. Escrito com o ano na frente, o texto fica na ordem certa do tempo ao ser ordenado.
 
 ## Criar uma vez, atualizar sempre
 
-Crie `graficos.js`:
+Quando o filtro muda, os valores mudam. O gráfico continua o mesmo:
 
 ```js
-const STATUS = ['Aberta', 'Em análise', 'Aprovada', 'Recusada'];
-const CORES_STATUS = ['#1d4ed8', '#b45309', '#15803d', '#b91c1c'];
-
-const inteiros = { beginAtZero: true, ticks: { precision: 0 } };
-const semLegenda = { legend: { display: false } };
-
-function criarGrafico(id, type, dataset, options) {
-  return new Chart(document.querySelector(id), {
-    type,
-    data: { labels: [], datasets: [{ label: 'Solicitações', data: [], ...dataset }] },
-    options: { maintainAspectRatio: false, ...options },
-  });
-}
-
-// Cada gráfico nasce uma única vez, vazio.
-const porArea = criarGrafico('#grafico-area', 'bar', { backgroundColor: '#1d4ed8' }, {
-  indexAxis: 'y', // barras deitadas: o nome da área cabe inteiro
-  scales: { x: inteiros },
-  plugins: semLegenda,
-});
-const porMes = criarGrafico('#grafico-mes', 'line', { borderColor: '#1d4ed8' }, {
-  scales: { y: inteiros },
-  plugins: semLegenda,
-});
-const porStatus = criarGrafico('#grafico-status', 'doughnut', { backgroundColor: CORES_STATUS }, {
-  plugins: { legend: { position: 'bottom' } },
-});
-
 function atualizar(grafico, labels, valores) {
   grafico.data.labels = labels;
   grafico.data.datasets[0].data = valores;
-  grafico.update();
-}
-
-export function mostrarGraficos(lista) {
-  const contar = (teste) => lista.filter(teste).length;
-
-  const areas = [...new Set(lista.map((s) => s.area))].sort();
-  atualizar(porArea, areas, areas.map((area) => contar((s) => s.area === area)));
-
-  // '2026-11-03T09:12:00' vira '2026-11', que ordena certo como texto
-  const meses = [...new Set(lista.map((s) => s.criadaEm.slice(0, 7)))].sort();
-  atualizar(
-    porMes,
-    meses.map((mes) => `${mes.slice(5)}/${mes.slice(0, 4)}`),
-    meses.map((mes) => contar((s) => s.criadaEm.startsWith(mes))),
-  );
-
-  atualizar(porStatus, STATUS, STATUS.map((status) => contar((s) => s.status === status)));
+  grafico.update(); // redesenha com os dados novos
 }
 ```
 
-A parte importante é a divisão. Os gráficos são criados uma vez, vazios, quando o arquivo carrega. Depois, `atualizar` só troca os rótulos e os valores e chama `update()`, que anima a passagem de um estado para o outro.
+Criar outro com `new Chart` no mesmo canvas dá o erro `Canvas is already in use`, porque o anterior ainda está lá. Atualizar também é mais agradável: a biblioteca anima a passagem de um estado para o outro.
 
-Três opções que valem conhecer:
+Esquecer o `update()` tem um sintoma diferente: nenhum erro, e o desenho parado nos valores antigos.
 
-- `maintainAspectRatio: false` faz o gráfico ocupar a altura do contêiner, em vez de manter uma proporção fixa;
-- `beginAtZero: true` começa o eixo no zero;
-- `precision: 0` evita marcas como 1,5 em uma contagem.
+Veja o que acontece com os três gráficos quando o filtro vai para `Aberta`:
 
-O `Set` guarda valores sem repetir. É assim que a lista de áreas nasce dos dados, sem escrever os nomes no código.
+| Gráfico | Com `Todas` | Com `Aberta` |
+|---|---|---|
+| Por área | 2, 2, 1 | Só Financeiro, com 2 |
+| Por mês | 4, 1 | 1, 1 |
+| Por status | 2, 1, 1, 1 | Uma fatia só |
 
-## Ligar ao painel
+A última linha mostra um limite: filtrar por status esvazia a pergunta do gráfico de status. Em um painel real, o time decide quais partes cada filtro afeta e deixa isso claro na tela.
 
-No `painel.js`, importe a função no topo:
+## Um contêiner para cada gráfico
 
-```js
-import { mostrarGraficos } from './graficos.js';
+O Chart.js mede o elemento **pai** do canvas para saber o tamanho do desenho. Esse pai precisa ter altura definida, posição relativa e nada além do canvas dentro:
+
+```css
+.grafico { position: relative; height: 16rem; }
 ```
 
-E chame-a dentro de `mostrarTela`, logo depois de `mostrarNumeros(visiveis)`:
+Sem altura, o gráfico pode crescer sem parar ou nem aparecer: ele se ajusta ao pai, e o pai se ajusta a ele.
 
-```js
-mostrarGraficos(visiveis);
+## De onde vem a biblioteca
+
+Uma página simples costuma carregar o Chart.js de um **CDN**, um serviço que distribui bibliotecas prontas por um endereço:
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js"></script>
 ```
 
-Recarregue. Com `Todas`, são três áreas. Escolha `Aberta`: a barra do Financeiro fica sozinha, e a rosca, de uma cor só. O resumo, os gráficos e a tabela contam a mesma história porque recebem a mesma lista.
+O `@4.6.3` fixa a versão. Sem ele, viria sempre a mais nova, e uma mudança poderia quebrar o painel sem ninguém ter mexido nele. Outro ponto a considerar é a rede: algumas empresas bloqueiam CDNs, e nesse caso o arquivo é servido junto com o painel.
 
-Isso mostra também um limite: filtrar por status esvazia o gráfico de status. Em um painel real, decida quais partes cada filtro afeta e deixe isso claro na tela.
+## Confusões comuns
 
-## Erros comuns
+**`Chart is not defined`.** A biblioteca não carregou, ou o script dela vem depois do código que a usa. O navegador executa na ordem.
 
-**`Chart is not defined`.** A biblioteca não carregou, ou o script dela está depois do seu. Confira a ordem e a aba Rede.
+**Rosca com dez fatias.** Ninguém compara dez ângulos. Barras ordenadas respondem melhor, ou as menores se juntam em "Outras".
 
-**`Canvas is already in use`.** Um segundo `new Chart` no mesmo canvas. Atualize o que existe, ou chame `destroy()` antes de criar outro.
+**Linha ligando categorias.** Uma linha entre Financeiro, Operações e TI sugere uma evolução que não existe. Linha é para o que tem ordem, como o tempo.
 
-**O gráfico cresce sem parar ou não aparece.** O contêiner está sem altura definida ou tem outros elementos junto do canvas.
-
-**Uma cor para cada barra, sem motivo.** O leitor procura um significado que não existe. Use uma cor só e reserve o destaque para o que importa.
-
-**Verde e vermelho como única diferença.** Parte das pessoas não distingue os dois. Mantenha a legenda ou os rótulos.
+**O total do gráfico não bate com o número ao lado.** Os dois precisam sair da mesma lista. Quando não batem, há um filtro aplicado em um só.
 
 ## O que levar daqui
 
 - A pergunta escolhe o gráfico: comparar, evoluir ou dividir.
-- Fixe a versão da biblioteca.
-- Cada canvas tem um contêiner só dele, com altura.
-- Crie o gráfico uma vez e use `update()` para mudar os dados.
-- Números, gráficos e tabela devem sair da mesma lista.
+- Barras começam no zero. Um eixo cortado exagera a diferença.
+- Uma configuração tem tipo, dados e opções, e rótulo e valor se ligam pela posição.
+- O gráfico é criado uma vez e depois atualizado com `update()`.
+- Números, gráficos e tabela saem da mesma lista.

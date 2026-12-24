@@ -1,27 +1,27 @@
 ---
 titulo: "Branches e merge: trabalhar sem atrapalhar ninguém"
-resumo: Criar um branch para cada tarefa, alternar entre eles com segurança e juntar o resultado ao principal.
+resumo: Entender um branch como um nome que aponta para um commit e prever o histórico depois de cada merge.
 nivel: basico
 tipo: aula
-duracaoMin: 80
+duracaoMin: 65
 objetivos:
   - Explicar o que é um branch e o que o HEAD indica
-  - Criar um branch para uma tarefa e alternar entre ele e o main
-  - Juntar um branch ao main e reconhecer um fast-forward e um merge commit
-  - Publicar um branch no GitHub e apagar os que já foram juntados
+  - Prever qual branch avança depois de um commit ou de um merge
+  - Diferenciar um fast-forward de um merge commit, lendo o histórico
+  - Interpretar o que acontece ao publicar e ao apagar um branch
 videos:
   - youtubeId: "gcOhd8rvBOc"
     titulo: "GIT BRANCH E GIT MERGE - Git e GitHub #03"
     canal: "Gustavo Caetano"
     idioma: pt
     duracaoSeg: 1024
-    descricao: "Trata só de branch e merge, o assunto desta aula, e indica o jogo Learn Git Branching para praticar. É de 2022."
+    descricao: "Trata só de branch e merge, o assunto desta aula, e apresenta o jogo Learn Git Branching. É de 2022."
   - youtubeId: "NR9jc5ODvuM"
     titulo: "Github: Criando um Branch e  fazendo um Merge"
     canal: "Michelli Brito"
     idioma: pt
     duracaoSeg: 625
-    descricao: "Cria um branch e faz o merge em um projeto com GitHub. É de 2018 e chama o branch principal de master. Leia main onde ela disser master."
+    descricao: "Mostra um branch e um merge em um projeto com GitHub. É de 2018 e chama o branch principal de master. Leia main onde ela disser master."
 referencias:
   - titulo: Pro Git - Branches em poucas palavras
     url: https://git-scm.com/book/pt-br/v2/Ramifica%C3%A7%C3%A3o-Branching-no-Git-Branches-em-Poucas-Palavras
@@ -31,180 +31,231 @@ referencias:
     url: https://git-scm.com/book/pt-br/v2/Ramifica%C3%A7%C3%A3o-Branching-no-Git-Ramifica%C3%A7%C3%A3o-Branching-e-Mesclagem-Merging-B%C3%A1sicas
     descricao: Um caso completo com uma correção urgente no meio do trabalho.
     tipo: documentacao
-  - titulo: Manual do git switch
-    url: https://git-scm.com/docs/git-switch
-    descricao: Todas as opções do comando que cria e alterna branches. Em inglês.
-    tipo: documentacao
+  - titulo: Learn Git Branching - Branches e Merge
+    url: https://learngitbranching.js.org/?locale=pt_BR
+    descricao: Jogo visual em português, no navegador e sem cadastro. Na sequência introdutória, faça os níveis "Branches no Git" e "Merge no Git" e veja os ponteiros se moverem.
+    tipo: ferramenta
+  - titulo: Visualizing Git
+    url: https://git-school.github.io/visualizing-git/
+    descricao: Um quadro livre, em inglês e sem cadastro, que desenha o histórico a cada comando digitado. Use para conferir os desenhos desta aula. Ele usa o git checkout, mais antigo, para trocar de branch.
+    tipo: ferramenta
 exercicios:
   - tipo: quiz
-    enunciado: "Você está no `main`, cria um branch com `git switch -c ajuste-titulo` e faz um commit. O que acontece com o `main`?"
+    enunciado: "Bruno está no `main`, cria um branch com `git switch -c ajuste-titulo` e faz um commit. O que acontece com o `main`?"
     opcoes:
-      - texto: "Avança junto, porque o branch nasceu dele."
-        explicacao: "Só avança o branch em que você está. Os dois apontavam para o mesmo commit, e agora só o novo andou."
-      - texto: "Fica bloqueado até você fazer o merge."
+      - texto: "Avança junto, porque o novo branch nasceu dele."
+        explicacao: "Os dois apontavam para o mesmo commit, mas isso não os deixa amarrados. Veja quem o HEAD está indicando."
+      - texto: "Fica bloqueado até o merge."
         explicacao: "Um branch não trava o outro. Outras pessoas podem continuar gravando no `main`."
       - texto: "Continua no commit em que estava."
         correta: true
-        explicacao: "O commit move apenas o branch atual, indicado pelo HEAD. O `main` só muda quando alguém faz merge ou commit nele."
+        explicacao: "O commit move apenas o branch atual, indicado pelo HEAD. O `main` só muda quando alguém faz um commit ou um merge nele."
+      - texto: "Recebe uma cópia do commit, com outro código."
+        explicacao: "Criar um commit não gera cópias em outros branches. Nada chega ao `main` sem alguém pedir."
   - tipo: quiz
-    enunciado: "Para levar o trabalho de `ajuste-titulo` para o `main`, qual sequência está certa?"
+    enunciado: "O trabalho está em `ajuste-titulo` e precisa entrar no `main`. Qual sequência faz isso?"
     opcoes:
-      - texto: "`git switch main` e depois `git merge ajuste-titulo`"
+      - texto: "`git switch main`, depois `git merge ajuste-titulo`"
         correta: true
-        explicacao: "O merge traz outro branch para dentro do atual. Por isso, primeiro você vai para o branch que deve receber."
-      - texto: "`git switch ajuste-titulo` e depois `git merge main`"
-        explicacao: "Isso faz o contrário: traz o `main` para dentro do seu branch. É útil para se atualizar, mas não entrega o trabalho."
-      - texto: "`git switch main` e depois `git branch -d ajuste-titulo`"
-        explicacao: "Esse comando apaga o branch. Como ele ainda não foi juntado, o Git avisa e recusa."
-  - tipo: pratico
+        explicacao: "O merge traz outro branch para dentro do atual. Por isso, quem deve receber precisa ser o branch atual."
+      - texto: "`git switch ajuste-titulo`, depois `git merge main`"
+        explicacao: "Isso atualiza o `ajuste-titulo` com o que há no `main`. Confira qual dos dois branches muda."
+      - texto: "`git switch main`, depois `git branch -d ajuste-titulo`"
+        explicacao: "Esse comando apaga o nome do branch. Como o trabalho ainda não foi juntado, o Git recusa."
+      - texto: "`git switch -c main`, depois `git merge ajuste-titulo`"
+        explicacao: "O `-c` serve para criar um branch, e o `main` já existe. O comando falha na primeira linha."
+  - tipo: quiz
     enunciado: |
-      Simule uma tarefa interrompida por uma correção urgente:
+      Este é o histórico antes do merge:
 
-      1. crie o branch `nova-consulta` e grave nele um commit com um arquivo novo;
-      2. volte ao `main`, crie o branch `corrige-readme` e grave uma correção no `README.md`;
-      3. junte `corrige-readme` ao `main` e, em seguida, junte `nova-consulta`;
-      4. apague os dois branches.
-
-      Está pronto quando o `git log --oneline --graph` mostrar os dois trabalhos no `main` e o `git branch` não listar mais nenhum dos dois branches. Anote qual dos merges foi fast-forward e explique por quê.
-    solucao: |
-      ```bash
-      git switch -c nova-consulta
-      # crie o arquivo abertas.sql
-      git add abertas.sql
-      git commit -m "Adiciona consulta de solicitações abertas"
-
-      git switch main
-      git switch -c corrige-readme
-      # corrija o README.md
-      git add README.md
-      git commit -m "Corrige descrição no README"
-
-      git switch main
-      git merge corrige-readme
-      git merge nova-consulta
-
-      git branch -d corrige-readme nova-consulta
-      git log --oneline --graph
-      git branch
+      ```text
+      main:          A───B
+                          \
+      nova-consulta:       C───D
       ```
 
-      O merge de `corrige-readme` é **fast-forward**: o `main` não tinha andado desde a criação do branch, então bastou avançar o ponteiro.
+      O branch atual é o `main`, e ninguém gravou nada nele depois do `B`. O que `git merge nova-consulta` faz?
+    opcoes:
+      - texto: "Cria um commit novo, `E`, que une `B` e `D`."
+        explicacao: "Isso acontece quando os dois lados têm commits próprios. Veja se o `main` andou depois do ponto de partida."
+      - texto: "Avança o `main` até o `D`, sem criar commit."
+        correta: true
+        explicacao: "É um fast-forward. Só um lado andou, e basta mover o ponteiro para o fim da linha."
+      - texto: "Para e pede uma decisão, porque os branches são diferentes."
+        explicacao: "Ser diferente não gera conflito. Aqui, o `main` não tem nenhuma alteração que dispute com a outra."
+      - texto: "Copia `C` e `D` para o `main` e apaga o `nova-consulta`."
+        explicacao: "O merge não copia commits nesse caso nem apaga branches. A limpeza é um comando separado."
+  - tipo: quiz
+    enunciado: "Carla gravou `por-area.sql` no branch `consulta-por-area`. Ao voltar para o `main`, o arquivo não está mais na pasta. O que houve?"
+    opcoes:
+      - texto: "O arquivo foi apagado, porque trocar de branch limpa a pasta."
+        explicacao: "A pasta muda, mas nada gravado em commit se perde ao trocar de branch."
+      - texto: "O commit falhou, e o arquivo só existia como rascunho."
+        explicacao: "Um arquivo que o Git não acompanha continuaria na pasta depois da troca. O sumiço indica o contrário."
+      - texto: "O arquivo foi enviado ao GitHub e saiu do computador."
+        explicacao: "Trocar de branch não fala com o GitHub, e enviar commits não remove arquivos."
+      - texto: "A pasta passou a mostrar o conteúdo do `main`, que não tem esse arquivo."
+        correta: true
+        explicacao: "Ao alternar, o Git deixa os arquivos como estão no branch de destino. O `por-area.sql` reaparece quando ela voltar."
+  - tipo: quiz
+    enunciado: |
+      Ao apagar um branch, Ana recebe:
 
-      O merge de `nova-consulta` cria um **merge commit**: o `main` já tinha avançado com a correção, e havia commits diferentes dos dois lados. O Git abre o editor com uma mensagem pronta. Salve e feche.
+      ```text
+      error: the branch 'relatorio-mensal' is not fully merged
+      ```
 
-      Não houve conflito porque cada branch mexeu em um arquivo diferente.
+      O que essa mensagem quer dizer?
+    opcoes:
+      - texto: "Há um conflito aberto que precisa ser resolvido."
+        explicacao: "Conflito aparece durante um merge. Aqui, o comando era de apagar."
+      - texto: "O branch tem commits que não estão no branch atual."
+        correta: true
+        explicacao: "Apagar o nome deixaria esses commits sem referência. O Git recusa para Ana conferir antes se o trabalho já foi juntado."
+      - texto: "O branch ainda existe no GitHub e precisa sair de lá primeiro."
+        explicacao: "As duas cópias são independentes. A mensagem fala de trabalho que não foi juntado."
+      - texto: "Ana não tem permissão para apagar branches."
+        explicacao: "Não há controle de permissão no repositório local. O motivo está na palavra \"merged\"."
+  - tipo: quiz
+    enunciado: "Bruno fez três commits no branch `melhora-readme`. Carla abre o repositório no GitHub e não encontra esse branch. Qual é a causa mais provável?"
+    opcoes:
+      - texto: "O branch só aparece depois do merge com o `main`."
+        explicacao: "Branches aparecem no GitHub sem merge. É assim que se propõe uma mudança antes de juntar."
+      - texto: "O GitHub mostra só o `main` para quem não é o autor."
+        explicacao: "Quem tem acesso ao repositório vê todos os branches que estão lá."
+      - texto: "Bruno ainda não enviou o branch com `git push`."
+        correta: true
+        explicacao: "Um branch criado no computador só existe nele até o primeiro envio, feito com `git push -u origin melhora-readme`."
 ---
 
-Você está no meio de uma mudança grande, com o projeto quebrado, e chega um pedido urgente de correção. Se tudo acontece no mesmo lugar, a correção sai misturada com o trabalho pela metade. Com branches, cada tarefa tem a sua linha própria, e o principal continua funcionando.
+Você está no meio de uma mudança grande, com o projeto quebrado, e chega um pedido urgente de correção. Se tudo acontece no mesmo lugar, a correção sai misturada com o trabalho pela metade. Com branches, cada tarefa tem a sua linha própria, e a versão principal continua funcionando.
 
-## Um branch é um ponteiro
+## Um branch é um nome que aponta para um commit
 
-Cada commit conhece o commit anterior, e isso forma uma corrente. Um **branch** é só um nome que aponta para um commit dessa corrente. Quando você grava um commit novo, o nome avança.
+Cada commit conhece o commit anterior, e isso forma uma corrente. Um **branch** é só um nome que aponta para um commit dessa corrente:
 
-Por isso criar um branch é instantâneo: o Git não copia os arquivos, apenas cria mais um nome.
-
-O **HEAD** indica em qual branch você está agora. É ele que avança quando você faz um commit. O branch principal costuma se chamar `main` e, na maioria dos times, guarda a versão que funciona.
-
-## Uma tarefa, um branch
-
-Vamos trabalhar em uma consulta nova sem tocar no `main`. Comece sempre de um `main` atualizado:
-
-```bash
-git switch main
-git pull
-git switch -c consulta-por-area
+```text
+A───B───C
+        ^
+        main
 ```
 
-O `-c` vem de *create*: cria o branch e já muda para ele. Sem o `-c`, o comando só muda para um branch que já existe.
+Quando alguém grava um commit novo, o nome avança para ele. Por isso criar um branch é instantâneo: o Git não copia os arquivos, apenas cria mais um nome.
 
-Em tutoriais mais antigos você vai ver `git checkout -b`. O efeito é o mesmo. O `git switch` é mais novo e faz só isso, então é mais difícil errar.
+O **HEAD** indica em qual branch você está agora. É esse branch que avança no próximo commit. Os outros ficam parados.
 
-Crie o arquivo `por-area.sql` e grave:
+O branch principal costuma se chamar `main`. Na maioria dos times, ele guarda a versão que funciona, e por isso ninguém trabalha direto nele.
 
-```sql
-SELECT Area, COUNT(*) AS Quantidade
-FROM Solicitacoes
-GROUP BY Area;
+## O que muda a cada comando
+
+Acompanhe uma tarefa: Carla vai acrescentar uma consulta. O `git switch -c consulta-por-area` cria o branch e já passa para ele. O `-c` vem de *create*. Sem ele, o comando só muda para um branch que já existe.
+
+Logo depois de criar, os dois nomes apontam para o mesmo commit:
+
+```text
+A───B───C
+        ^
+        main, consulta-por-area (HEAD)
 ```
 
-```bash
-git add por-area.sql
-git commit -m "Adiciona contagem de solicitações por área"
+Carla grava o arquivo `por-area.sql`. Só o branch atual anda:
+
+```text
+A───B───C───────────D
+        ^           ^
+        main        consulta-por-area (HEAD)
 ```
 
-Agora volte ao principal e olhe a pasta:
+Se ela voltar com `git switch main`, a pasta muda junto, e o `por-area.sql` some da tela. Ele não foi perdido. O Git deixa os arquivos como estão no branch de destino, e no `main` esse arquivo não existe. Com `git switch consulta-por-area`, ele reaparece.
+
+Em tutoriais mais antigos você vai ver `git checkout -b` no lugar de `git switch -c`. O efeito é o mesmo.
+
+## Merge: trazer o trabalho para o branch atual
+
+O **merge** traz os commits de outro branch para o branch em que você está. A direção importa. Para levar o trabalho ao `main`, primeiro se vai para o `main`:
 
 ```bash
-git switch main
-```
-
-O arquivo `por-area.sql` sumiu da pasta. Ele não foi perdido: está gravado no outro branch. Ao alternar, o Git deixa os arquivos como estão no branch de destino. Rode `git switch consulta-por-area`, e ele reaparece.
-
-Para nomear branches, use palavras curtas separadas por hífen que digam a tarefa, como `corrige-filtro-data`. Alguns times usam um prefixo, como `feature/` ou `fix/`. Confirme com o mentor.
-
-## Merge: juntar o trabalho
-
-O **merge** traz os commits de outro branch para o branch em que você está. Portanto, vá primeiro para quem vai receber:
-
-```bash
-git switch main
-git merge consulta-por-area
+git switch main                # quem vai receber
+git merge consulta-por-area    # de onde vem o trabalho
 ```
 
 O resultado depende do que aconteceu no `main` enquanto isso.
 
-### Fast-forward: o main ficou parado
+### Fast-forward: só um lado andou
 
-Se ninguém gravou nada no `main`, basta avançar o ponteiro até o último commit do seu branch. A saída mostra `Fast-forward`, e o histórico fica em linha reta.
+No desenho anterior, o `main` ficou parado no `C`. Basta avançar o nome até o `D`. Nenhum commit novo é criado, e o histórico fica em linha reta:
+
+```text
+Updating 2f5564d..815f9fa
+Fast-forward
+ por-area.sql | 1 +
+```
+
+```text
+A───B───C───D
+            ^
+            main, consulta-por-area
+```
 
 ### Merge commit: os dois lados andaram
 
-Se o `main` recebeu outros commits, o Git compara três versões: a sua, a do `main` e o último commit em comum. Depois grava um commit que une as duas linhas. A saída mostra `Merge made by the 'ort' strategy.`
+Agora suponha que, durante a tarefa, alguém gravou a correção `E` no `main`. As linhas se separaram a partir do `C`:
 
-Nos dois casos, veja o desenho do histórico:
-
-```bash
-git log --oneline --graph --all
+```text
+main:               ┌───E
+            A───B───C
+consulta-por-area:  └───D
 ```
 
-Quando os dois lados alteram a mesma linha, o Git para e pede a sua decisão. É um conflito, e a aula 6 é inteira sobre isso.
+Não dá para só avançar o nome, porque o `D` não contém o `E`. O Git compara as duas pontas com o último commit em comum, o `C`, e grava um commit que une as duas linhas. A saída mostra `Merge made by the 'ort' strategy.`, e o `git log --oneline --graph` desenha o encontro:
 
-## Publicar o branch e fazer a limpeza
-
-Um branch criado no seu computador não existe no GitHub até você enviar. No primeiro push, diga para onde ele vai:
-
-```bash
-git switch -c melhora-readme
-# edite o README.md, prepare e faça o commit
-git push -u origin melhora-readme
+```text
+*   7a12d76 Merge branch 'consulta-por-area'
+|\
+| * 815f9fa Adiciona contagem por área
+* | 5f5d61e Corrige o README
+|/
+* 2f5564d Cria o relatório
 ```
 
-O `-u` liga o seu branch ao do servidor. Nos próximos envios, basta `git push`. Publicar também serve de cópia de segurança: se o computador quebrar, o trabalho está no GitHub.
+Leia de baixo para cima: um ponto de partida comum, duas linhas separadas e um commit no topo com dois anteriores. Esse formato é a marca de um merge commit.
 
-Depois do merge, o branch cumpriu o papel e pode sair:
+| | Fast-forward | Merge commit |
+|---|---|---|
+| Quando acontece | Só um lado tem commits novos | Os dois lados têm commits novos |
+| Cria um commit | Não | Sim |
+| Formato do histórico | Linha reta | Duas linhas que se encontram |
+
+Se os dois lados alteraram o mesmo trecho, o Git para e pede uma decisão. É um conflito, e a aula 6 é inteira sobre isso.
+
+## Publicar e apagar um branch
+
+Um branch criado no computador não existe no GitHub até ser enviado. No primeiro envio, é preciso dizer para onde ele vai:
 
 ```bash
-git branch -d consulta-por-area
+git push -u origin consulta-por-area
 ```
 
-Os commits continuam no `main`, porque você apagou só o nome. Se o trabalho ainda não foi juntado, o Git avisa que o branch `is not fully merged` e recusa. Leia esse aviso antes de forçar com `-D` maiúsculo.
+O `-u` liga o branch local ao do servidor. Nos envios seguintes, basta `git push`. Sem essa ligação, o Git avisa que o branch atual `has no upstream branch`. Enviar cedo também serve de cópia de segurança: se o computador quebrar, o trabalho está no GitHub.
 
-Neste módulo você faz o merge no próprio computador para entender o mecanismo. No time, o caminho comum é outro: publicar o branch e pedir a entrada no `main` por um pull request, assunto da próxima aula.
+Depois do merge, o branch cumpriu o papel. O `git branch -d consulta-por-area` apaga **o nome**, e não os commits, que agora fazem parte do `main`.
 
-Para treinar vendo os ponteiros se moverem, use o [Learn Git Branching](https://learngitbranching.js.org/?locale=pt_BR), um jogo no navegador com versão em português.
+Se o trabalho ainda não foi juntado, o Git recusa com `is not fully merged`. Sem o nome, ninguém mais encontraria aqueles commits com facilidade. Existe o `-D`, maiúsculo, que apaga mesmo assim. Ele só faz sentido quando se tem certeza de que o conteúdo já está em outro lugar ou não interessa mais.
 
-## Erros comuns
+No dia a dia do time, o merge no `main` costuma acontecer no GitHub, por um pull request. O mecanismo é este mesmo, com uma revisão antes. É o assunto da próxima aula.
 
-- **Fazer o commit no `main` sem perceber.** Rode `git status` antes: a primeira linha diz o branch atual. Se ainda não gravou, `git switch -c nome-da-tarefa` leva as mudanças junto para o branch novo.
-- **O Git recusa trocar de branch.** Há mudanças não gravadas que seriam sobrescritas. Faça um commit no branch atual e tente de novo.
-- **Merge na direção errada.** O merge traz para o branch **atual**. Confira onde você está antes.
-- **`has no upstream branch` no push.** É o primeiro envio desse branch. Use `git push -u origin nome-do-branch`.
-- **Um branch que dura semanas.** Quanto mais tempo separado, maior a chance de conflito. Prefira tarefas pequenas e junte logo.
+## Confusões comuns
+
+- **"Criar um branch copia o projeto."** Ele cria um nome. Por isso dá para ter um por tarefa, sem peso.
+- **"Merge junta os dois, então a ordem não importa."** Só o branch atual muda. Trazer o `main` para o seu branch atualiza você. Trazer o seu branch para o `main` entrega o trabalho.
+- **"Comecei a editar no `main` por engano, vou ter de refazer."** Enquanto a mudança não virou commit, o `git switch -c nome-da-tarefa` leva a edição junto para o branch novo. A primeira linha do `git status` mostra o branch atual e evita o engano.
+- **"O Git não me deixa trocar de branch, quebrou."** Há uma edição sem commit que seria sobrescrita. Ele recusa para não perder o seu trabalho.
+- **"Um branch pode durar o projeto inteiro."** Quanto mais tempo separado, mais diferente do `main` ele fica, e mais conflitos aparecem no fim. Tarefas pequenas voltam rápido.
 
 ## O que levar daqui
 
-- Um branch é um nome que aponta para um commit. Criar um custa quase nada.
-- Uma tarefa, um branch. O `main` fica sempre em condição de uso.
-- `git merge` traz o outro branch para dentro do atual, então vá antes para quem recebe.
+- Um branch é um nome que aponta para um commit. O HEAD diz qual deles avança.
+- Uma tarefa, um branch. O `main` fica em condição de uso.
+- `git merge` traz o outro branch para dentro do atual.
 - Fast-forward acontece quando só um lado andou. Se os dois andaram, nasce um merge commit.
-- Depois do merge, apague o branch. Os commits ficam.
+- Apagar um branch já juntado remove o nome. Os commits ficam.

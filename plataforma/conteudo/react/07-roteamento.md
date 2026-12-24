@@ -1,14 +1,14 @@
 ---
 titulo: Várias páginas com React Router
-resumo: Dar um endereço a cada tela, passar dados pela URL e tratar o caminho que não existe, com a versão 8 do React Router.
+resumo: Entender como um endereço vira uma tela, o que guardar na URL e por que recarregar uma rota pode dar 404.
 nivel: avancado
 tipo: aula
-duracaoMin: 105
+duracaoMin: 65
 objetivos:
-  - Declarar rotas com uma moldura comum a todas as páginas
-  - Navegar por links e por código sem recarregar a página
-  - Ler um id do caminho e guardar o filtro na URL
-  - Tratar endereços inexistentes, na tela e na hospedagem
+  - Prever que página aparece para cada endereço
+  - Escolher entre link, link de menu e navegação por código
+  - Decidir o que vai no caminho, o que vai na busca e o que fica no state
+  - Explicar por que uma rota que funciona no clique falha ao recarregar
 videos:
   - youtubeId: "Q2zFYh1jvgU"
     titulo: "React Router V7 - Guia para iniciantes 2026"
@@ -29,134 +29,139 @@ referencias:
     url: https://reactrouter.com/start/declarative/url-values
     descricao: Leitura de parâmetros do caminho e da busca. Em inglês.
     tipo: documentacao
-  - titulo: Escolher um modo
-    url: https://reactrouter.com/start/modes
-    descricao: Os três modos do React Router e o que cada um acrescenta. Em inglês.
-    tipo: documentacao
 exercicios:
   - tipo: quiz
-    enunciado: "Qual vantagem de guardar o filtro em `?status=Aberta`, em vez de em um `useState`?"
+    enunciado: "Qual é a vantagem de guardar o filtro em `?status=Aberta`, em vez de em um `useState`?"
     opcoes:
       - texto: "O filtro fica escondido de quem usa a tela."
-        explicacao: "É o contrário: tudo o que está na URL é visível. Por isso não se coloca dado sigiloso ali."
-      - texto: "A API deixa de precisar validar o status."
+        explicacao: "Tudo o que está na URL é visível. Por isso não se coloca dado sigiloso ali."
+      - texto: "A API deixa de precisar validar o status recebido."
         explicacao: "A URL pode ser editada por qualquer pessoa. A validação na API fica ainda mais necessária."
-      - texto: "O endereço pode ser copiado, recarregado e enviado a um colega com o mesmo filtro."
+      - texto: "O link pode ser recarregado ou enviado a um colega com o mesmo filtro."
         correta: true
         explicacao: "A URL vira a fonte do valor. F5, favoritos e o botão Voltar passam a funcionar como a pessoa espera."
+      - texto: "O componente deixa de renderizar quando o filtro muda."
+        explicacao: "Ele renderiza do mesmo jeito, porque precisa mostrar outra lista. O que muda é de onde o valor vem."
   - tipo: quiz
-    enunciado: "O que faz o `<Outlet />` dentro do `Layout`?"
-    opcoes:
-      - texto: "Marca o lugar em que a página da rota atual aparece."
-        correta: true
-        explicacao: "O menu e a moldura ficam parados, e só o conteúdo do `Outlet` muda de uma rota para outra."
-      - texto: "Abre a página em outra aba."
-        explicacao: "Isso é o atributo `target` de um link."
-      - texto: "Lista todas as rotas do projeto."
-        explicacao: "Ele mostra só a rota filha que combina com o endereço atual."
-      - texto: "Redireciona para a página inicial."
-        explicacao: "Redirecionar é tarefa do componente `Navigate` ou do `useNavigate`."
-  - tipo: quiz
-    enunciado: "Depois de publicar, abrir `/nova` pelo menu funciona, mas recarregar nela dá erro 404. Qual é a causa?"
-    opcoes:
-      - texto: "A rota `nova` não foi declarada."
-        explicacao: "Se não tivesse sido, o clique no menu também falharia."
-      - texto: "O servidor procura um arquivo chamado `nova`, que não existe."
-        correta: true
-        explicacao: "Só existe o `index.html`. É preciso configurar a hospedagem para devolver esse arquivo em qualquer caminho, e então o React Router escolhe a página."
-      - texto: "O navegador guardou uma versão antiga."
-        explicacao: "Cache antigo mostraria uma página velha, e não um 404 do servidor."
-  - tipo: pratico
     enunciado: |
-      O texto "Voltar para a lista" leva sempre para a lista completa, e a pessoa perde o filtro que tinha escolhido. Mude para que ela volte à lista **com o filtro anterior**.
-
-      Está pronto quando este caminho funcionar: filtrar por `Aberta`, abrir uma solicitação, voltar e ver só as abertas. Abrir o detalhe direto pelo endereço também precisa ter um jeito de chegar à lista.
-    solucao: |
-      Uma saída é mandar o filtro junto com o link. Na `Lista`, passe `filtro={filtro}` para a tabela, e nela:
+      Estas são as rotas do site:
 
       ```jsx
-      <Link to={`/solicitacoes/${s.id}`} state={{ filtro }}>
-        {s.titulo}
-      </Link>
-      ```
-
-      No `Detalhe`, leia esse valor com `useLocation`, importado de `react-router`:
-
-      ```jsx
-      const { state } = useLocation();
-      const filtro = state?.filtro ?? 'Todas';
-      const volta = filtro === 'Todas' ? '/' : `/?${new URLSearchParams({ status: filtro })}`;
-      ```
-
-      E use `<Link to={volta}>Voltar para a lista</Link>`. Chame o `useLocation` no topo do componente, antes de qualquer `return`.
-
-      Quando a página é aberta direto pelo endereço, `state` é `null`, e o `?.` com `??` leva à lista completa. Usar "voltar uma página" no histórico falharia nesse caso, porque não há página anterior do seu site.
----
-
-A tela de solicitações cresceu. Lista, formulário e detalhes dividem o mesmo endereço, e não dá para mandar a um colega o link de um pedido específico. O **roteamento** resolve isso: cada endereço corresponde a uma página, e a troca acontece sem recarregar o site.
-
-## Instalar e envolver a aplicação
-
-O React não traz roteamento. A biblioteca mais usada é o React Router:
-
-```bash
-npm install react-router
-```
-
-Esta aula usa a versão 8, que pede Node.js 22.22 ou mais novo. Muito material na internet importa de `react-router-dom`. Esse pacote parou na versão 7; na 8, tudo vem de `react-router`.
-
-A biblioteca tem três modos de uso. Ficaremos no **declarativo**, o mais simples. Os outros dois acrescentam busca de dados e recursos de framework.
-
-Em `src/main.jsx`, envolva o `App`:
-
-```jsx
-import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
-import { BrowserRouter } from 'react-router';
-import './index.css';
-import App from './App.jsx';
-
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
-  </StrictMode>,
-);
-```
-
-## Declarar as rotas
-
-O `src/App.jsx` vira o mapa do site:
-
-```jsx
-import { Route, Routes } from 'react-router';
-import Layout from './componentes/Layout.jsx';
-import Detalhe from './paginas/Detalhe.jsx';
-import Lista from './paginas/Lista.jsx';
-import NaoEncontrada from './paginas/NaoEncontrada.jsx';
-import Nova from './paginas/Nova.jsx';
-
-export default function App() {
-  return (
-    <Routes>
       <Route element={<Layout />}>
         <Route index element={<Lista />} />
         <Route path="nova" element={<Nova />} />
         <Route path="solicitacoes/:id" element={<Detalhe />} />
         <Route path="*" element={<NaoEncontrada />} />
       </Route>
-    </Routes>
-  );
-}
+      ```
+
+      Alguém digita o endereço `/solicitacoes`, sem nada depois. Que página aparece dentro do `Layout`?
+    opcoes:
+      - texto: "`NaoEncontrada`"
+        correta: true
+        explicacao: "A rota do detalhe exige um valor no lugar de `:id`, e a lista está no endereço inicial, `/`. Sobra a rota `*`, que pega o que não combinou."
+      - texto: "`Lista`"
+        explicacao: "O nome engana. Veja em qual endereço a rota marcada com `index` responde."
+      - texto: "`Detalhe`, com o `id` vazio"
+        explicacao: "O `:id` aceita qualquer valor, mas precisa haver algum naquele trecho do endereço."
+      - texto: "Nenhuma: só o menu do `Layout`"
+        explicacao: "Isso aconteceria se faltasse a rota `*`. Ela existe para o endereço que não combina com as outras."
+  - tipo: quiz
+    enunciado: "Depois de criar uma solicitação, a tela deve ir sozinha para a página do registro novo. O que se usa?"
+    opcoes:
+      - texto: "Um `Link` no botão de envio, apontando para o registro."
+        explicacao: "O `Link` navega no clique, antes de a API responder. O id do registro ainda não existe nesse momento."
+      - texto: "O `useNavigate`, chamado depois que a API responde."
+        correta: true
+        explicacao: "A navegação é consequência de uma ação que terminou bem. Só então se conhece o id para montar o endereço."
+      - texto: "Um `NavLink`, que muda de página quando fica ativo."
+        explicacao: "O `NavLink` é um link de menu que ganha destaque na página atual. Ele não navega sem clique."
+      - texto: "Uma tag `a` comum, com o `href` do registro."
+        explicacao: "Também depende de clique, e ainda recarregaria o site inteiro."
+  - tipo: quiz
+    enunciado: "Depois de publicar, chegar a `/nova` pelo menu funciona, mas recarregar a página nela dá erro 404. Qual é a causa?"
+    opcoes:
+      - texto: "A rota `nova` não foi declarada."
+        explicacao: "Se não tivesse sido, o clique no menu também falharia."
+      - texto: "O navegador guardou uma versão antiga do site."
+        explicacao: "Uma cópia guardada mostraria uma página velha, e não um 404 enviado pelo servidor."
+      - texto: "O state do formulário se perde ao recarregar."
+        explicacao: "O state se perde mesmo, mas isso só limparia os campos. A página ainda apareceria."
+      - texto: "O servidor procura um arquivo `nova`, que não existe."
+        correta: true
+        explicacao: "Só existe o `index.html`. A hospedagem precisa devolver esse arquivo em qualquer caminho, e então o React Router escolhe a página."
+  - tipo: quiz
+    enunciado: |
+      Em `/solicitacoes/2`, a página diz que o pedido não existe, embora ele esteja na lista. Qual linha causa isso?
+
+      ```jsx
+      const { id } = useParams();
+      const solicitacao = dados.find((s) => s.id === id);
+      if (!solicitacao) return <p>Não existe solicitação {id}.</p>;
+      ```
+    opcoes:
+      - texto: "A do `useParams`, que deveria receber o nome do parâmetro."
+        explicacao: "O `useParams` devolve todos os parâmetros do caminho, e o `id` foi retirado com destructuring."
+      - texto: "A do `find`, porque compara um número com um texto."
+        correta: true
+        explicacao: "O id da URL é sempre texto, `'2'`, e o da API é o número `2`. Com `===`, os dois são diferentes. Converter um dos lados resolve."
+      - texto: "A do `if`, que deveria comparar com `null`."
+        explicacao: "O `!` cobre `undefined` e `null`. O teste está certo; o que chega nele é que não está."
+      - texto: "A do `find`, porque o certo seria usar `filter`."
+        explicacao: "O `filter` devolveria uma lista, mas com o mesmo teste ela viria vazia."
+  - tipo: quiz
+    enunciado: "O time escondeu do menu o link `/aprovacoes` para quem não é gestor. O que falta para a página ficar protegida?"
+    opcoes:
+      - texto: "Nada: sem o link, ninguém chega até ela."
+        explicacao: "Qualquer pessoa pode digitar o endereço na barra do navegador."
+      - texto: "Trocar o nome da rota por um difícil de adivinhar."
+        explicacao: "Os nomes das rotas estão no JavaScript que o navegador baixa, e endereços são copiados e enviados."
+      - texto: "Verificar a permissão na API, a cada pedido."
+        correta: true
+        explicacao: "A tela roda no computador do visitante e pode ser alterada por ele. Quem decide o que cada pessoa lê ou grava precisa ser o servidor."
+      - texto: "Usar `NavLink` com `end`, que exige combinação exata."
+        explicacao: "O `end` controla quando o link aparece destacado. Não tem relação com permissão."
+---
+
+Quando a tela de solicitações cresce, lista, formulário e detalhes passam a dividir o mesmo endereço. Não dá para mandar a um colega o link de um pedido específico, e o botão Voltar tira a pessoa do sistema. O **roteamento** resolve isso: cada endereço corresponde a uma página, e a troca acontece sem recarregar o site.
+
+## Um site, um arquivo HTML
+
+Em um site tradicional, cada endereço pede um documento ao servidor. Em uma aplicação React como a deste módulo, existe um único `index.html`. O JavaScript observa a barra de endereço e decide que componente desenhar.
+
+O React não traz isso pronto. A biblioteca mais usada é o **React Router**. Esta aula mostra a versão 8, no modo **declarativo**, o mais simples dos três que ela oferece. Muito material na internet importa de `react-router-dom`; esse pacote parou na versão 7, e na 8 tudo vem de `react-router`.
+
+## O mapa de rotas
+
+As rotas são declaradas em um lugar só, e funcionam como o mapa do site:
+
+```jsx
+<Routes>
+  <Route element={<Layout />}>
+    <Route index element={<Lista />} />
+    <Route path="nova" element={<Nova />} />
+    <Route path="solicitacoes/:id" element={<Detalhe />} />
+    <Route path="*" element={<NaoEncontrada />} />
+  </Route>
+</Routes>
 ```
 
-- `index` é a página inicial.
-- `:id` é um **parâmetro**: aceita qualquer valor naquele trecho do endereço.
+- `index` é a página do endereço inicial, `/`.
+- `:id` é um **parâmetro**: aceita qualquer valor naquele trecho, mas exige que haja um.
 - `*` pega o que não combinou com nenhuma outra rota.
 - A rota de fora não tem caminho. Ela serve de moldura para as demais.
 
-A moldura fica em `src/componentes/Layout.jsx`:
+| Endereço digitado | Página |
+|---|---|
+| `/` | `Lista` |
+| `/nova` | `Nova` |
+| `/solicitacoes/7` | `Detalhe`, com `id` valendo `'7'` |
+| `/solicitacoes` | `NaoEncontrada`: falta o valor do parâmetro |
+| `/solicitacoes/7/editar` | `NaoEncontrada`: há um trecho a mais |
+
+Repare que `/solicitacoes/999` abre o `Detalhe`. A rota combina; quem descobre que o pedido 999 não existe é a página, depois de procurar.
+
+## A moldura e o Outlet
 
 ```jsx
 import { NavLink, Outlet } from 'react-router';
@@ -180,182 +185,113 @@ export default function Layout() {
 }
 ```
 
-O **`Outlet`** marca o lugar da página atual. O `NavLink` é um link que recebe a classe `active` quando o endereço combina. O `end` exige combinação exata; sem ele, um caminho pai fica marcado também nas páginas filhas. No CSS:
+O **`Outlet`** marca o lugar da página atual. Ao ir de `/` para `/nova`, o menu fica parado e só o conteúdo dele muda:
 
-```css
-nav { display: flex; gap: 1rem; }
-nav a.active { font-weight: 700; }
+```text
+/                                    /nova
+┌─────────────────────────────┐      ┌─────────────────────────────┐
+│ [Solicitações]  Nova solic. │      │ Solicitações  [Nova solic.] │
+├─────────────────────────────┤      ├─────────────────────────────┤
+│ Outlet: Lista               │      │ Outlet: Nova                │
+└─────────────────────────────┘      └─────────────────────────────┘
 ```
 
-Links comuns usam `Link`. Uma tag `a` com `href` também muda de página, mas recarrega o site e apaga o state.
+Os colchetes mostram o item ativo do menu.
 
-## A lista, com o filtro na URL
+## Três jeitos de mudar de página
 
-Os avisos de carregamento e erro vão se repetir, então viram um componente, `src/componentes/Aviso.jsx`:
+| Recurso | Quando se usa |
+|---|---|
+| `Link` | A pessoa clica para ir a outra página |
+| `NavLink` | O mesmo, em um menu: recebe a classe `active` na página atual |
+| `useNavigate` | O código decide navegar, depois de uma ação |
+
+Uma tag `a` comum também muda de página, mas recarrega o site inteiro e apaga o state.
+
+O `useNavigate` aparece quando a navegação é consequência de algo, e não de um clique em link:
 
 ```jsx
-export default function Aviso({ situacao, erro, onTentar }) {
-  if (situacao === 'carregando') return <p role="status">Carregando solicitações…</p>;
-  if (situacao === 'erro') {
-    return (
-      <div className="erro" role="alert">
-        <p>{erro}</p>
-        <button type="button" onClick={onTentar}>
-          Tentar de novo
-        </button>
-      </div>
-    );
-  }
-  return null;
+const navegar = useNavigate();
+
+async function criar(dados) {
+  const nova = await criarSolicitacao(dados); // espera a API
+  navegar(`/solicitacoes/${nova.id}`);        // só agora existe um id
 }
 ```
 
-Crie a pasta `src/paginas` e, nela, `Lista.jsx`:
+Se a API falhar, a segunda linha não roda, e a pessoa continua no formulário.
+
+O `end`, no menu, exige combinação exata. Sem ele, um link de caminho pai fica destacado também nas páginas filhas.
+
+## O que guardar na URL
+
+A URL tem dois lugares para valores:
+
+```text
+/solicitacoes/7          caminho: QUAL registro
+/?status=Aberta          busca, depois do ?: COMO ver a lista
+```
+
+O id vai no caminho porque identifica a página: sem ele, não há o que mostrar. O filtro vai na busca porque é opcional: sem ele, a lista aparece completa.
+
+O `useParams` lê o caminho, e o `useSearchParams` lê e escreve a busca:
 
 ```jsx
-import { useSearchParams } from 'react-router';
-import Aviso from '../componentes/Aviso.jsx';
-import FiltroStatus from '../componentes/FiltroStatus.jsx';
-import TabelaSolicitacoes from '../componentes/TabelaSolicitacoes.jsx';
-import { useSolicitacoes } from '../useSolicitacoes.js';
+const [parametros, setParametros] = useSearchParams();
+const filtro = parametros.get('status') ?? 'Todas';
 
-export default function Lista() {
-  const [parametros, setParametros] = useSearchParams();
-  const filtro = parametros.get('status') ?? 'Todas';
-  const { situacao, dados, erro, recarregar } = useSolicitacoes(filtro);
-
-  function mudarFiltro(status) {
-    setParametros(status === 'Todas' ? {} : { status });
-  }
-
-  return (
-    <>
-      <h1>Solicitações</h1>
-      <FiltroStatus valor={filtro} onMudar={mudarFiltro} />
-      <Aviso situacao={situacao} erro={erro} onTentar={recarregar} />
-      {situacao === 'pronto' && <TabelaSolicitacoes solicitacoes={dados} />}
-    </>
-  );
+function mudarFiltro(status) {
+  setParametros(status === 'Todas' ? {} : { status });
 }
 ```
 
-O `useSearchParams` lê e escreve a parte do endereço depois do `?`. O filtro deixou de ser state: a URL é a fonte do valor. Escolha `Em análise`, recarregue a página e use o botão Voltar do navegador. Os três funcionam.
+O filtro deixou de ser state. A fonte do valor é a URL, e isso muda a experiência:
 
-Na tabela, o título vira link. Importe `Link` de `react-router` e troque a primeira célula:
+| Ação | Filtro em `useState` | Filtro na URL |
+|---|---|---|
+| Recarregar a página | Volta para "Todas" | Continua |
+| Enviar o link a um colega | Chega sem filtro | Chega com o filtro |
+| Botão Voltar | Sai da página | Desfaz o último filtro |
 
-```jsx
-<td>
-  <Link to={`/solicitacoes/${s.id}`}>{s.titulo}</Link>
-</td>
-```
+Nem tudo merece ir para lá. Um cartão aberto ou o texto pela metade em um formulário interessam só àquele momento, e ficam bem no state. A pergunta que decide: alguém gostaria de recarregar ou compartilhar isso?
 
-## O detalhe, com o id do caminho
+Dois cuidados. Tudo o que está na URL é visível, então dado sigiloso não vai ali. E qualquer pessoa pode editar o endereço, então o código não confia no que lê.
 
-```jsx
-// src/paginas/Detalhe.jsx
-import { Link, useParams } from 'react-router';
-import Aviso from '../componentes/Aviso.jsx';
-import { useSolicitacoes } from '../useSolicitacoes.js';
-
-export default function Detalhe() {
-  const { id } = useParams();
-  const { situacao, dados, erro, recarregar } = useSolicitacoes('Todas');
-
-  if (situacao !== 'pronto') {
-    return <Aviso situacao={situacao} erro={erro} onTentar={recarregar} />;
-  }
-
-  // O id da URL é sempre texto, e o da API é número.
-  const solicitacao = dados.find((s) => String(s.id) === id);
-  if (!solicitacao) return <p>Não existe solicitação com o número {id}.</p>;
-
-  return (
-    <article>
-      <h1>{solicitacao.titulo}</h1>
-      <p>Status: {solicitacao.status}</p>
-      <p>
-        Pedido por {solicitacao.solicitante}, da área {solicitacao.area}.
-      </p>
-      <Link to="/">Voltar para a lista</Link>
-    </article>
-  );
-}
-```
-
-Para funcionar com as duas rotas básicas da API, a página pega a lista e procura nela. Serve para dezenas de linhas. Se você fez o exercício do módulo Node.js que cria `GET /solicitacoes/:id`, prefira essa rota: ela traz só o registro pedido.
-
-## Navegar depois de criar
-
-Quando a navegação é consequência de uma ação, e não de um clique em link, use o `useNavigate`:
+## O id da URL é texto
 
 ```jsx
-// src/paginas/Nova.jsx
-import { useNavigate } from 'react-router';
-import { criarSolicitacao } from '../api.js';
-import FormularioSolicitacao from '../componentes/FormularioSolicitacao.jsx';
-
-export default function Nova() {
-  const navegar = useNavigate();
-
-  async function criar(dados) {
-    const nova = await criarSolicitacao(dados);
-    navegar(`/solicitacoes/${nova.id}`);
-  }
-
-  return (
-    <>
-      <h1>Nova solicitação</h1>
-      <FormularioSolicitacao onCriar={criar} />
-    </>
-  );
-}
+const { id } = useParams();            // '2', texto
+dados.find((s) => s.id === id);        // undefined: 2 é diferente de '2'
+dados.find((s) => String(s.id) === id); // encontra
 ```
 
-A última página é a do endereço errado:
+A comparação `===` considera o tipo. O número da API e o texto da URL nunca são iguais, e a página diz que o pedido não existe. Converter um dos lados resolve.
 
-```jsx
-// src/paginas/NaoEncontrada.jsx
-import { Link } from 'react-router';
+## Por que recarregar pode dar 404
 
-export default function NaoEncontrada() {
-  return (
-    <>
-      <h1>Página não encontrada</h1>
-      <p>
-        <Link to="/">Ir para a lista de solicitações</Link>
-      </p>
-    </>
-  );
-}
+Clicar em "Nova solicitação" não fala com o servidor: o React Router troca o endereço e desenha a página. Recarregar é diferente. O navegador pede `/nova` ao servidor, que procura um arquivo com esse nome.
+
+```text
+Clique no menu   o JavaScript troca a página                  funciona
+F5 em /nova      servidor: "não tenho o arquivo nova"         404
 ```
 
-## Avisar a hospedagem
+A solução é da hospedagem: configurá-la para devolver o `index.html` em qualquer caminho que não seja um arquivo existente. O JavaScript carrega, lê o endereço e mostra a página certa. As ferramentas de desenvolvimento já fazem isso, e por essa razão o problema só aparece depois de publicar.
 
-Existe um único arquivo HTML, e as rotas vivem no JavaScript. Se alguém abre `/nova` direto, o servidor procura um arquivo com esse nome e responde 404. O Vite já trata isso no seu computador; a hospedagem precisa ser configurada. Na Vercel, crie um `vercel.json` na raiz do projeto:
+## Confusões comuns
 
-```json
-{
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
-}
-```
+**Tela escondida não é tela protegida.** Tirar o link do menu não impede ninguém de digitar o endereço. A permissão é verificada na API, a cada pedido.
 
-Arquivos que existem de verdade, como imagens e scripts, continuam sendo entregues normalmente.
+**`useRoutes() may be used only in the context of a <Router> component.`** Falta o `BrowserRouter`, o componente que envolve o `App` inteiro e liga o React Router ao endereço do navegador.
 
-## Erros comuns
+**`Failed to resolve import "react-router-dom"`.** O código veio de um exemplo da versão 7 ou anterior. Na 8, o pacote é `react-router`.
 
-**`useRoutes() may be used only in the context of a <Router> component.`** O `BrowserRouter` não está em volta do `App`.
-
-**`Failed to resolve import "react-router-dom"`.** O código veio de um exemplo antigo. Troque por `react-router`.
-
-**O detalhe nunca encontra a solicitação.** O id da URL é texto. `'2' === 2` é falso, então converta um dos lados.
-
-**Uma tela escondida tratada como tela protegida.** Tirar o link do menu não impede ninguém de digitar o endereço. A permissão é verificada na API.
+**"O `Link` é igual ao `a`."** Na página, os dois viram um link. A diferença é que o `Link` troca a tela sem recarregar, e o que estava em memória continua lá.
 
 ## O que levar daqui
 
-- Uma rota liga um endereço a uma página; a rota de moldura guarda o que é comum.
+- Uma rota liga um endereço a uma página; a rota de moldura guarda o que é comum, e o `Outlet` marca o que muda.
 - `Link` para clicar, `NavLink` para menu, `useNavigate` depois de uma ação.
 - Id vai no caminho; filtro vai na busca, depois do `?`.
-- Valores da URL são texto e podem ser editados por qualquer pessoa.
+- Valores da URL são texto, visíveis e editáveis por qualquer pessoa.
 - Na hospedagem, qualquer caminho precisa devolver o `index.html`.

@@ -1,13 +1,13 @@
 ---
 titulo: Pull requests e revisão de código
-resumo: Propor uma mudança no GitHub, pedir revisão, responder aos comentários e juntar ao branch principal.
+resumo: Entender o caminho de uma mudança até o branch principal, o papel de quem revisa e as três formas de merge do GitHub.
 nivel: intermediario
 tipo: aula
-duracaoMin: 80
+duracaoMin: 70
 objetivos:
-  - Abrir um pull request com título e descrição que ajudem quem revisa
-  - Atualizar um pull request depois de receber comentários
-  - Revisar a mudança de um colega e escolher entre comentar, aprovar e pedir alterações
+  - Explicar para que serve um pull request e como ele acompanha o branch
+  - Avaliar se uma descrição e um comentário ajudam a revisão
+  - Escolher entre comentar, aprovar e pedir alterações
   - Comparar as três formas de merge oferecidas pelo GitHub
 videos:
   - youtubeId: "IMerCpaT_zM"
@@ -21,21 +21,17 @@ videos:
     canal: "SD Inovações"
     idioma: pt
     duracaoSeg: 285
-    descricao: "Vídeo curto, de 2024, que mostra os dois lados: quem abre o pull request e quem aceita. Bom para rever antes do exercício."
+    descricao: "Vídeo curto, de 2024, que mostra os dois lados: quem abre o pull request e quem aceita. Bom para ver as telas citadas no texto."
   - youtubeId: "jq4AxdaCID0"
     titulo: "Como fazer um bom CODE REVIEW"
     canal: "Eder TV"
     idioma: pt
     duracaoSeg: 645
-    descricao: "Fala da revisão em si, e não dos botões. Assista antes de revisar o trabalho de um colega pela primeira vez."
+    descricao: "Fala da revisão em si, e não dos botões. Complementa a seção sobre comentários que ajudam."
 referencias:
   - titulo: Fluxo do GitHub
     url: https://docs.github.com/pt/get-started/using-github/github-flow
     descricao: O fluxo completo em uma página, do branch ao merge.
-    tipo: documentacao
-  - titulo: Criar um pull request
-    url: https://docs.github.com/pt/pull-requests/how-tos/create-pull-requests/creating-a-pull-request
-    descricao: Passo a passo oficial, com a escolha dos branches e o modo rascunho.
     tipo: documentacao
   - titulo: Ajudar outras pessoas a revisar suas alterações
     url: https://docs.github.com/pt/pull-requests/concepts/helping-others-review-your-changes
@@ -43,192 +39,211 @@ referencias:
     tipo: documentacao
   - titulo: Revisões de pull requests
     url: https://docs.github.com/pt/pull-requests/reference/pull-request-reviews
-    descricao: O que significa cada tipo de revisão e quando ela impede o merge.
+    descricao: O que significa cada tipo de decisão em uma revisão.
     tipo: documentacao
+  - titulo: Fusão de pull requests
+    url: https://docs.github.com/pt/pull-requests/reference/pull-request-merges
+    descricao: Compara merge commit, squash e rebase e diz quando escolher cada um.
+    tipo: documentacao
+  - titulo: Microsoft Learn - Solicitações de pull no GitHub
+    url: https://learn.microsoft.com/pt-br/training/modules/manage-changes-pull-requests-github/
+    descricao: Módulo curto em português, com uma avaliação no fim. Leia "O que são solicitações de pull?" e faça a avaliação. O exercício do meio é opcional e exige uma conta no GitHub.
+    tipo: ferramenta
 exercicios:
   - tipo: quiz
-    enunciado: "O revisor pediu uma correção no seu pull request. Qual é o próximo passo?"
+    enunciado: "Ana pediu uma correção no pull request de Bruno. Como a correção chega ao pull request?"
     opcoes:
-      - texto: "Fechar este pull request e abrir outro com a versão corrigida."
-        explicacao: "Isso separa a conversa em dois lugares, e o revisor perde o contexto do que já viu."
-      - texto: "Fazer um commit no mesmo branch e dar `git push`."
+      - texto: "Bruno fecha este pull request e abre outro, com a versão corrigida."
+        explicacao: "Isso separa a conversa em dois lugares, e Ana perde o contexto do que já viu."
+      - texto: "Bruno faz um commit no mesmo branch e envia com `git push`."
         correta: true
-        explicacao: "O pull request acompanha o branch. O commit novo aparece nele sozinho. Depois, responda ao comentário e peça nova revisão."
-      - texto: "Fazer a correção direto no `main` e avisar o revisor."
-        explicacao: "A mudança entraria sem revisão, que é justamente o que o pull request evita."
+        explicacao: "O pull request acompanha o branch. O commit novo aparece nele sozinho, ao lado dos comentários."
+      - texto: "Bruno corrige direto no `main` e avisa a revisora."
+        explicacao: "A correção entraria sem revisão, que é justamente o que o pull request evita."
+      - texto: "Ana corrige no `main` depois do merge."
+        explicacao: "O erro já teria chegado a todos. A revisão existe para resolver antes."
   - tipo: quiz
-    enunciado: "Você marcou **Request changes** na revisão de um colega. Isso impede o merge?"
+    enunciado: "Ana marcou **Request changes** no pull request de Bruno. Isso impede o merge?"
     opcoes:
       - texto: "Só se o repositório tiver uma regra que exija revisão aprovada."
         correta: true
-        explicacao: "Sem proteção de branch ou ruleset exigindo revisão, o pedido fica registrado, mas o botão de merge continua disponível."
-      - texto: "Sempre, até você aprovar."
-        explicacao: "O bloqueio depende da configuração do repositório. Em um repositório recém-criado, não há regra nenhuma."
-      - texto: "Nunca, porque a revisão é apenas uma opinião."
-        explicacao: "Com uma regra de revisão obrigatória, o pedido de alterações bloqueia o merge."
+        explicacao: "O bloqueio vem da regra configurada no branch. Sem ela, o pedido fica registrado, mas o botão de merge continua disponível."
+      - texto: "Sim, em qualquer repositório, até Ana aprovar."
+        explicacao: "Um repositório recém-criado não tem esse bloqueio. Pense em quem define as exigências."
+      - texto: "Não, porque a revisão é apenas uma opinião registrada."
+        explicacao: "Em muitos times o merge fica mesmo travado. Falta considerar o que o administrador pode configurar."
   - tipo: quiz
-    enunciado: "Seu branch tem 9 commits pequenos, vários do tipo \"corrige erro de digitação\". O time quer um único commit no `main`. Qual opção usar?"
-    opcoes:
-      - texto: "Create a merge commit"
-        explicacao: "Mantém os 9 commits e ainda acrescenta um commit de merge."
-      - texto: "Rebase and merge"
-        explicacao: "Coloca os 9 commits, um a um, no fim do `main`, sem o commit de merge."
-      - texto: "Squash and merge"
-        correta: true
-        explicacao: "Junta o conteúdo dos 9 commits em um só no `main`. O histórico fica com uma linha por pull request."
-  - tipo: pratico
     enunciado: |
-      Abra um pull request no `estudos-da-stack` com uma mudança pequena, revise o seu próprio código e faça uma correção depois de aberto.
-
-      Está pronto quando:
-
-      1. a descrição disser o que mudou, por quê e como testar;
-      2. a aba **Files changed** tiver pelo menos um comentário seu em uma linha;
-      3. houver um segundo commit no pull request, feito depois do comentário;
-      4. o merge estiver feito e o branch, apagado no GitHub e no computador.
-    solucao: |
-      ```bash
-      git switch main
-      git pull
-      git switch -c consulta-recusadas
-      # crie recusadas.sql
-      git add recusadas.sql
-      git commit -m "Adiciona consulta de solicitações recusadas"
-      git push -u origin consulta-recusadas
-      ```
-
-      No GitHub, clique em **Compare & pull request** e preencha. Uma descrição que atende ao pedido:
+      O branch de Bruno tinha três commits: `D`, `E` e `F`. Depois do merge no GitHub, o histórico do `main` ficou assim:
 
       ```text
-      O que muda: nova consulta que lista as solicitações recusadas.
-      Por quê: a área de Operações pede essa lista toda semana.
-      Como testar: rodar recusadas.sql e conferir que só aparece o status Recusada.
+      * G  Adiciona consulta por área (#12)
+      * C  Corrige o README
+      * B  Cria o relatório
       ```
 
-      Em **Files changed**, passe o mouse sobre uma linha, clique no ícone azul e comente, por exemplo, que falta ordenar por data. Faça a correção:
-
-      ```bash
-      git add recusadas.sql
-      git commit -m "Ordena recusadas por data"
-      git push
-      ```
-
-      O commit aparece na conversa sem você fazer mais nada. Faça o merge, clique em **Delete branch** e atualize o computador:
-
-      ```bash
-      git switch main
-      git pull
-      git branch -d consulta-recusadas
-      ```
-
-      Se você usou **Squash and merge**, o `-d` pode recusar, porque o commit que entrou no `main` é outro. Confira que o conteúdo chegou ao `main` e use `git branch -D consulta-recusadas`.
-
-      Você não consegue aprovar o próprio pull request. Isso é esperado: o GitHub só aceita aprovação de outra pessoa.
+      Qual forma de merge foi usada?
+    opcoes:
+      - texto: "Create a merge commit"
+        explicacao: "Nesse caso, `D`, `E` e `F` também estariam no histórico, junto com o commit de merge."
+      - texto: "Rebase and merge"
+        explicacao: "Essa opção também dá uma linha reta, mas conta quantos commits do branch entrariam nela."
+      - texto: "Squash and merge"
+        correta: true
+        explicacao: "O conteúdo dos três commits virou um só, `G`. O histórico fica com uma linha por pull request."
+  - tipo: quiz
+    enunciado: "Carla mudou 2 arquivos, mas o pull request dela para o `main` mostra 14, com alterações que são de Bruno. Qual é a causa mais provável?"
+    opcoes:
+      - texto: "Bruno revisou o pull request e acrescentou arquivos."
+        explicacao: "Revisar gera comentários. Eles não aparecem como arquivos alterados."
+      - texto: "O GitHub mostra na revisão todos os arquivos do repositório, e não só os alterados."
+        explicacao: "A aba de arquivos mostra só o que difere entre os dois branches."
+      - texto: "Carla fez commits demais para uma mudança pequena."
+        explicacao: "A quantidade de commits não traz alterações de outra pessoa."
+      - texto: "O branch dela nasceu do branch de Bruno, que ainda não entrou no `main`."
+        correta: true
+        explicacao: "Tudo o que o branch tem e o `main` não tem aparece na comparação, inclusive os commits herdados. Por isso se parte do `main` atualizado."
+  - tipo: quiz
+    enunciado: "A consulta de Bruno descarta linhas em que `Data` é nula. Qual comentário de revisão ajuda mais?"
+    opcoes:
+      - texto: "\"Isso está errado, dá uma olhada de novo.\""
+        explicacao: "Aponta que há um problema, mas não diz qual nem onde. Bruno terá de adivinhar."
+      - texto: "\"Se `Data` vier nula, o pedido some do relatório. Podemos tratar esse caso?\""
+        correta: true
+        explicacao: "Diz a situação, o efeito e abre espaço para a solução. Fala do código, e não da pessoa."
+      - texto: "\"Você sempre esquece dos nulos.\""
+        explicacao: "Fala da pessoa. Bruno fica na defensiva e continua sem saber qual é o efeito no relatório."
+      - texto: "\"Eu teria escrito essa consulta de outro jeito.\""
+        explicacao: "É uma preferência, sem motivo nem consequência. Não ajuda a decidir se a mudança pode entrar."
+  - tipo: quiz
+    enunciado: "A descrição do pull request diz \"lista as solicitações recusadas\", mas o código filtra `Status = 'Aprovada'`. Qual decisão a revisão deve registrar?"
+    opcoes:
+      - texto: "Approve, com um comentário pedindo para corrigir depois do merge."
+        explicacao: "Aprovar diz que pode entrar como está. O relatório chegaria errado a quem usa."
+      - texto: "Comment, porque é só uma dúvida."
+        explicacao: "Essa opção serve para perguntas e sugestões sem posição sobre o merge. Aqui existe um defeito claro."
+      - texto: "Request changes, porque há algo a corrigir antes do merge."
+        correta: true
+        explicacao: "O código não faz o que a descrição promete. É o caso de deixar registrado que precisa mudar antes de entrar."
 ---
 
-Seu branch está pronto. Se você fizer o merge direto no `main`, um erro que ninguém viu chega a todos. O **pull request** (PR) abre um espaço entre "terminei" e "entrou": você propõe a mudança, alguém lê, vocês conversam, e só então ela é juntada.
+O branch está pronto. Se o merge for direto no `main`, um erro que ninguém viu chega a todos. O **pull request** (PR) abre um espaço entre "terminei" e "entrou": alguém propõe a mudança, outra pessoa lê, as duas conversam, e só então ela é juntada.
 
-## O caminho até o main
+## O caminho de uma mudança até o main
 
-1. Você cria um branch, faz commits e envia com `git push`.
-2. No GitHub, abre um pull request do seu branch para o `main`.
-3. Uma pessoa revisa, comenta e pede ajustes.
-4. Você corrige no mesmo branch. O PR se atualiza sozinho.
+1. O autor cria um branch, faz commits e envia com `git push`.
+2. No GitHub, abre um pull request do branch para o `main`.
+3. Outra pessoa revisa, comenta e pede ajustes.
+4. O autor corrige no mesmo branch. O PR se atualiza sozinho.
 5. Com a aprovação, alguém faz o merge e apaga o branch.
 
-O nome vem daí: você pede (*request*) que o `main` puxe (*pull*) os seus commits.
+O nome vem daí: pede-se (*request*) que o `main` puxe (*pull*) os commits.
 
-## Abrir um pull request
+Todo PR compara dois branches. A **base** é quem recebe, em geral o `main`. O **compare** é quem traz a mudança. O GitHub mostra a diferença entre os dois na aba **Files changed**, linha por linha:
 
-Prepare uma mudança pequena:
-
-```bash
-git switch main
-git pull
-git switch -c ordena-por-data
-# edite consulta.sql para ordenar por data
-git add consulta.sql
-git commit -m "Ordena solicitações pela mais recente"
-git push -u origin ordena-por-data
+```diff
+ SELECT Titulo, Status, Data
+ FROM Solicitacoes
+-ORDER BY Titulo;
++ORDER BY Data DESC;
 ```
 
-Abra o repositório no GitHub. Um aviso amarelo oferece **Compare & pull request**. Se ele não aparecer, vá em **Pull requests > New pull request**.
+A comparação explica um susto comum: o PR aparece com arquivos que o autor nem tocou. Isso acontece quando o branch nasceu de outro branch, que ainda não entrou no `main`. Tudo o que vem a mais aparece na diferença, inclusive o trabalho herdado. É por isso que um branch novo parte do `main` atualizado.
 
-Confira os dois branches no topo: **base** é quem recebe (`main`) e **compare** é o seu. Depois escreva o título e a descrição. Este modelo funciona bem:
+Existe também o **rascunho** (draft): um PR aberto para mostrar o trabalho no meio do caminho e pedir opinião. Ele não pode ser juntado até o autor marcar que está pronto.
+
+## Uma descrição que dispensa adivinhação
+
+Quem revisa não sabe o que o autor estava pensando. Compare duas descrições para a mudança acima:
 
 ```text
-O que muda: a consulta passa a mostrar as solicitações mais recentes primeiro.
-Por quê: a equipe precisava rolar a lista até o fim para achar as novas.
-Como testar: rodar consulta.sql e conferir a coluna Data em ordem decrescente.
+Título: Ajustes
+Descrição: (vazia)
 ```
 
-Se o trabalho ainda não terminou, mas você quer uma opinião, escolha **Create draft pull request**. O rascunho não pode ser juntado até você marcá-lo como pronto.
+```text
+Título: Mostra as solicitações mais recentes primeiro
 
-À direita, em **Reviewers**, escolha quem vai revisar. Para aparecer na lista, a pessoa precisa ter acesso ao repositório.
+O que muda: a consulta passa a ordenar pela data, da mais nova para a mais antiga.
+Por quê: a equipe precisava rolar a lista até o fim para achar as novas.
+Como testar: conferir se a coluna Data sai em ordem decrescente.
+```
 
-## Facilitar a vida de quem revisa
+Com a primeira, o revisor lê o código e tenta deduzir a intenção. Com a segunda, ele confere se o código faz o que foi prometido. São trabalhos bem diferentes.
 
-Quem revisa não sabe o que você estava pensando. Antes de pedir a revisão:
+Outros hábitos que melhoram a revisão:
 
-- **Leia o próprio PR** na aba **Files changed**. Você vai achar um comentário esquecido ou um arquivo que não devia estar ali.
-- **Mantenha pequeno.** Uma mudança de 50 linhas recebe uma leitura atenta. Uma de 800 recebe um "ok".
-- **Um assunto por PR.** Se aproveitou para corrigir outra coisa, abra outro branch.
-- **Aponte onde você tem dúvida.** Um comentário seu na linha direciona a atenção.
+- **Reler o próprio PR antes de pedir a revisão.** É comum achar um comentário esquecido ou um arquivo que não devia estar ali.
+- **Manter pequeno.** Uma mudança de 50 linhas recebe uma leitura atenta. Uma de 800 recebe um "ok".
+- **Um assunto por PR.** Se surgiu outra correção no meio, ela merece outro branch.
+- **Apontar a dúvida.** Um comentário do autor na linha direciona a atenção de quem lê.
 
-## Revisar o trabalho de outra pessoa
+## Três decisões possíveis ao revisar
 
-Na aba **Files changed**, leia a descrição e depois as linhas alteradas. Passe o mouse sobre uma linha e clique no ícone azul para comentar. **Start a review** junta os comentários e envia de uma vez, o que evita uma notificação para cada um.
+Ao terminar a leitura, quem revisa escolhe uma:
 
-Ao terminar, clique em **Review changes** e escolha:
-
-| Opção | Quando usar |
+| Opção | O que comunica |
 |---|---|
-| Comment | Você tem perguntas ou sugestões, sem decidir se pode entrar |
+| Comment | Tenho perguntas ou sugestões, sem decidir se pode entrar |
 | Approve | Pode entrar como está |
 | Request changes | Há algo que precisa ser corrigido antes |
 
-Procure primeiro o que causa problema: faz o que a descrição promete? E se vier um valor nulo? Tem alguma senha no meio? Estilo vem depois.
+Procura-se primeiro o que causa problema. O código faz o que a descrição promete? E se vier um valor nulo? Tem alguma senha no meio? Estilo vem depois.
 
-Comente o código, e não a pessoa, e diga o motivo. "Se `Data` vier nula, essa linha some do relatório. Podemos tratar?" ajuda mais do que "está errado". Quando a correção for simples, use a sugestão do GitHub: você escreve a linha nova, e o autor aplica com um clique.
+O pedido de alterações nem sempre trava o merge. O bloqueio só existe quando o repositório tem uma **regra de proteção** no branch, que exige revisão aprovada. Sem a regra, o pedido fica registrado, e a decisão é das pessoas. Muitos times protegem o `main` exatamente por isso.
 
-## Responder à revisão
+Uma pessoa não aprova o próprio PR. O GitHub só aceita aprovação de outra.
 
-Leia todos os comentários antes de mexer. Faça as correções no mesmo branch, com `commit` e `push`, e responda a cada comentário: o que você mudou, ou por que prefere manter. Discordar é normal, desde que com um argumento.
+### Comentários que ajudam
 
-Quando terminar, clique no ícone ao lado do nome do revisor para pedir nova revisão. Sem isso, a pessoa pode não saber que é a vez dela.
+Um bom comentário fala do código, diz o efeito e abre a conversa:
 
-## Fazer o merge
-
-O botão verde oferece três formas:
-
-| Opção | O que acontece no `main` |
+| Em vez de | Prefira |
 |---|---|
-| Create a merge commit | Entram os seus commits e mais um commit de merge |
-| Squash and merge | Os commits viram um só |
-| Rebase and merge | Os commits entram um a um, sem commit de merge |
+| "Está errado." | "Se `Data` vier nula, essa linha some do relatório. Podemos tratar?" |
+| "Você não testou isso?" | "Com a lista vazia, o que aparece aqui?" |
+| "Troca o nome." | "`x` não diz o que guarda. Que tal `totalAbertas`?" |
 
-O time costuma escolher uma e manter. Muitos também protegem o `main`, com regras que exigem PR e aprovação. Confirme com o mentor qual é a prática e quem faz o merge.
+Do outro lado, quem recebe os comentários lê todos antes de mexer, corrige com novos commits **no mesmo branch** e responde a cada um: o que mudou, ou por que prefere manter. Discordar é normal, desde que com um argumento. Depois, pede nova revisão, para que a outra pessoa saiba que é a vez dela.
 
-Depois, apague o branch no GitHub e atualize o seu computador:
+## As três formas de merge
 
-```bash
-git switch main
-git pull
-git branch -d ordena-por-data
+Suponha um branch com três commits, `D`, `E` e `F`, e um `main` parado no `C`. O GitHub oferece três caminhos:
+
+```text
+Create a merge commit     A──B──C───────────M      entram D, E, F e o commit de merge M
+                                 \         /
+                                  D──E──F
+
+Squash and merge          A──B──C──G               G tem o conteúdo de D, E e F
+
+Rebase and merge          A──B──C──D'──E'──F'      os três, em linha reta, sem commit de merge
 ```
 
-## Erros comuns
+| Opção | Commits novos no `main` | Combina com |
+|---|---|---|
+| Create a merge commit | 4 | Times que querem o histórico completo |
+| Squash and merge | 1 | PR com muitos commits pequenos, do tipo "corrige digitação" |
+| Rebase and merge | 3 | Commits já bem organizados, em histórico linear |
 
-- **Abrir o PR com a base errada.** Confira **base** e **compare** antes de criar.
-- **PR cheio de mudanças que não são suas.** O branch nasceu de outro branch, e não do `main` atualizado.
-- **Título "Ajustes" e descrição vazia.** O revisor precisa adivinhar o objetivo, e a revisão demora.
-- **Corrigir e não avisar.** Responda aos comentários e peça nova revisão.
-- **Começar a próxima tarefa no branch antigo.** Volte ao `main`, rode `git pull` e crie outro.
+Repare que a primeira opção cria o `M` mesmo com o `main` parado, situação em que o `git merge` do computador faria um fast-forward. O GitHub deixa a marca do merge de propósito.
+
+As marcas em `D'`, `E'` e `F'` indicam commits refeitos: o conteúdo é o mesmo, mas o identificador muda. O squash também cria um commit diferente dos originais. Por isso, depois dele, o `git branch -d` pode recusar com `not fully merged`, mesmo com o trabalho já no `main`: o Git procura os commits originais e não acha.
+
+O time costuma escolher uma forma e manter. Qual é a adotada, e quem faz o merge, depende da empresa. Confirme com o mentor.
+
+## Confusões comuns
+
+- **"O PR é uma cópia do meu código no momento em que abri."** Ele acompanha o branch. Cada `push` atualiza a proposta.
+- **"PR é do Git."** O Git só conhece branches e commits. Pull request, revisão e aprovação são do GitHub.
+- **"Aprovado quer dizer juntado."** São dois passos. Um PR aprovado pode ficar dias parado até alguém fazer o merge.
+- **"Vou continuar no mesmo branch na próxima tarefa."** Depois do merge, ele cumpriu o papel. A próxima tarefa parte do `main` atualizado, em outro branch.
+- **"Revisar é achar erro."** Também é entender. Se quem revisa não entendeu um trecho, quem vier depois também não vai entender.
 
 ## O que levar daqui
 
-- O pull request acompanha o branch: cada `push` atualiza a proposta.
+- O pull request propõe a mudança e guarda a conversa sobre ela antes de entrar no `main`.
+- Ele acompanha o branch: correções entram com novos commits no mesmo lugar.
 - A descrição responde a três perguntas: o que muda, por que e como testar.
-- Seja o primeiro revisor do seu código.
-- PRs pequenos recebem revisões melhores e mais rápidas.
-- Depois do merge, apague o branch e atualize o seu `main`.
+- Comment pergunta, Approve libera, Request changes pede correção. O bloqueio depende da regra do repositório.
+- Merge commit preserva tudo, squash resume em um commit, rebase enfileira os commits.

@@ -1,5 +1,5 @@
 {
-  "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/default-time-zones": {
+  "https://excalidraw.com/": {
     "verificadoEm": "2026-12-23"
   },
   "https://learn.microsoft.com/pt-br/azure/logic-apps/error-exception-handling": {
@@ -26,16 +26,7 @@
   "https://learn.microsoft.com/pt-br/power-apps/maker/canvas-apps/working-with-flows": {
     "verificadoEm": "2026-12-23"
   },
-  "https://learn.microsoft.com/pt-br/power-apps/maker/data-platform/create-connection-reference": {
-    "verificadoEm": "2026-12-23"
-  },
   "https://learn.microsoft.com/pt-br/power-apps/maker/data-platform/environmentvariables": {
-    "verificadoEm": "2026-12-23"
-  },
-  "https://learn.microsoft.com/pt-br/power-automate/add-condition": {
-    "verificadoEm": "2026-12-23"
-  },
-  "https://learn.microsoft.com/pt-br/power-automate/add-manage-connections": {
     "verificadoEm": "2026-12-23"
   },
   "https://learn.microsoft.com/pt-br/power-automate/approvals-howto": {
@@ -65,9 +56,6 @@
   "https://learn.microsoft.com/pt-br/power-automate/desktop-flows/run-unattended-desktop-flows": {
     "verificadoEm": "2026-12-23"
   },
-  "https://learn.microsoft.com/pt-br/power-automate/desktop-flows/trigger-desktop-flows": {
-    "verificadoEm": "2026-12-23"
-  },
   "https://learn.microsoft.com/pt-br/power-automate/get-started-approvals": {
     "verificadoEm": "2026-12-23"
   },
@@ -75,9 +63,6 @@
     "verificadoEm": "2026-12-23"
   },
   "https://learn.microsoft.com/pt-br/power-automate/guidance/coding-guidelines/error-handling": {
-    "verificadoEm": "2026-12-23"
-  },
-  "https://learn.microsoft.com/pt-br/power-automate/guidance/coding-guidelines/implement-parallel-execution": {
     "verificadoEm": "2026-12-23"
   },
   "https://learn.microsoft.com/pt-br/power-automate/limits-and-config": {
@@ -90,9 +75,6 @@
     "verificadoEm": "2026-12-23"
   },
   "https://learn.microsoft.com/pt-br/power-automate/run-scheduled-tasks": {
-    "verificadoEm": "2026-12-23"
-  },
-  "https://learn.microsoft.com/pt-br/power-automate/teams/send-a-message-in-teams": {
     "verificadoEm": "2026-12-23"
   },
   "https://learn.microsoft.com/pt-br/power-automate/triggers-introduction": {
@@ -108,6 +90,33 @@
     "verificadoEm": "2026-12-23"
   },
   "https://learn.microsoft.com/pt-br/sharepoint/dev/business-apps/power-automate/guidance/working-with-get-items-and-get-files": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/training/modules/build-approval-flows/": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/training/modules/identify-microsoft-power-automate-components/": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/training/modules/implement-resilient-cloud-flows/": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/training/modules/import-export-solutions/": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/training/modules/introduction-expressions/": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/training/modules/robotic-process-automation/": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/training/modules/streamline-processes/": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/training/modules/troubleshoot-slow-flows/": {
+    "verificadoEm": "2026-12-23"
+  },
+  "https://learn.microsoft.com/pt-br/training/powerplatform/power-automate": {
     "verificadoEm": "2026-12-23"
   },
   "https://www.youtube.com/watch?v=-ZFDrh6IXUs": {

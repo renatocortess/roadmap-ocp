@@ -1,21 +1,22 @@
 ---
 titulo: INSERT, UPDATE e DELETE com segurança
-resumo: Alterar dados com uma rotina que evita acidentes, testando antes, usando transação e conferindo as linhas afetadas.
+resumo: Entender o que cada comando altera e por que a rotina de testar o filtro, abrir transação e conferir as linhas evita acidentes.
 nivel: intermediario
 tipo: aula
-duracaoMin: 95
+duracaoMin: 60
 objetivos:
-  - Inserir, alterar e excluir linhas informando colunas e filtros
-  - Testar com SELECT o filtro de um UPDATE ou DELETE antes de executar
-  - Usar transação para conferir uma alteração e desfazê-la se estiver errada
-  - Validar com @@ROWCOUNT se a quantidade de linhas afetadas é a esperada
+  - Prever o que um INSERT grava nas colunas que não foram informadas
+  - Prever quantas linhas um UPDATE ou DELETE altera a partir do filtro
+  - Explicar o que uma transação permite desfazer e quando não há volta
+  - Decidir entre COMMIT e ROLLBACK a partir de @@ROWCOUNT
+  - Reconhecer o risco de uma transação deixada aberta
 videos:
   - youtubeId: "gJyg3oOf9Ls"
     titulo: "Comando UPDATE - Atualizando registros em uma tabela no SQL Server"
     canal: "Bóson Treinamentos"
     idioma: pt
     duracaoSeg: 619
-    descricao: "Mostra o UPDATE no SQL Server, com e sem filtro. Comece por ele se nunca alterou dados."
+    descricao: "Mostra o UPDATE no SQL Server, com e sem filtro. Comece por ele se o comando for novo para você."
   - youtubeId: "OQjYN4bomoo"
     titulo: "Curso SQL Server Para Iniciantes (Aula 23) - Transações"
     canal: "Zurubabel"
@@ -41,209 +42,248 @@ referencias:
     url: https://learn.microsoft.com/pt-br/sql/t-sql/functions/rowcount-transact-sql
     descricao: Quais comandos definem o valor e quais o zeram.
     tipo: documentacao
+  - titulo: PostgreSQL Exercises - Modifying data
+    url: https://pgexercises.com/questions/updates/
+    descricao: Exercícios em inglês de INSERT, UPDATE e DELETE sobre um banco de clube, corrigidos no navegador. O erro lá não afeta ninguém. A sintaxe básica dos três comandos é a mesma do SQL Server.
+    tipo: ferramenta
 exercicios:
   - tipo: quiz
-    enunciado: "Você rodou `UPDATE` sem `WHERE` em uma tabela de produção, sem abrir transação. O que `ROLLBACK` faz agora?"
+    enunciado: "Alguém rodou um `UPDATE` sem `WHERE` em uma tabela de produção, sem abrir transação. O que `ROLLBACK` faz agora?"
     opcoes:
       - texto: "Desfaz o último comando, como um Ctrl+Z."
-        explicacao: "O SQL Server não tem desfazer automático. `ROLLBACK` só atua sobre uma transação aberta."
-      - texto: "Nada: devolve erro, porque a alteração já foi confirmada."
+        explicacao: "O SQL Server não tem um desfazer automático. Veja sobre o que o `ROLLBACK` atua."
+      - texto: "Dá erro e não desfaz nada, porque a alteração já foi confirmada."
         correta: true
         explicacao: "Sem `BEGIN TRANSACTION`, cada comando é confirmado assim que termina. A saída é avisar o responsável pelo banco na hora, porque talvez seja preciso recorrer a um backup."
-      - texto: "Desfaz só as linhas que ainda não foram lidas por outra pessoa."
-        explicacao: "Não existe esse meio-termo. Ou a transação está aberta e desfaz tudo, ou não há o que desfazer."
+      - texto: "Desfaz só as linhas que ninguém leu depois."
+        explicacao: "Não existe esse meio-termo. O que foi confirmado fica confirmado, com ou sem leitura."
+      - texto: "Pergunta quais linhas devem voltar ao valor antigo."
+        explicacao: "O banco não guarda uma lista de escolhas para você. Ele não faz perguntas nesse momento."
   - tipo: quiz
-    enunciado: "Depois de `BEGIN TRANSACTION` e de um `UPDATE` correto, você foi almoçar sem confirmar. Qual é o risco principal?"
+    enunciado: "Depois de `BEGIN TRANSACTION` e de um `UPDATE` correto, a pessoa saiu para almoçar sem encerrar a transação. Qual é o risco principal?"
     opcoes:
       - texto: "O SQL Server confirma sozinho depois de alguns minutos."
-        explicacao: "Não há confirmação automática por tempo. A transação fica aberta até alguém encerrá-la."
+        explicacao: "Não há confirmação automática por tempo. A transação espera por alguém."
       - texto: "Os dados alterados se perdem no mesmo instante."
-        explicacao: "Eles continuam lá, pendentes. Só voltam atrás com `ROLLBACK` ou se a conexão cair."
-      - texto: "O `UPDATE` roda de novo quando você voltar."
+        explicacao: "Eles continuam lá, pendentes. O problema é o que essa pendência causa."
+      - texto: "O `UPDATE` roda de novo quando a pessoa voltar."
         explicacao: "O comando já foi executado uma vez. Ele não se repete."
-      - texto: "Outras pessoas ficam travadas, esperando as linhas que você alterou."
+      - texto: "Outras pessoas ficam esperando as linhas alteradas."
         correta: true
-        explicacao: "A transação segura bloqueios até terminar. Aplicações podem parar de responder. Abra, confira e encerre logo."
+        explicacao: "A transação segura bloqueios até terminar. Telas e relatórios que precisam dessas linhas podem parar de responder."
   - tipo: quiz
-    enunciado: "Qual comando mostra quantas linhas o `UPDATE` anterior alterou?"
-    opcoes:
-      - texto: "`SELECT @@ROWCOUNT;` logo depois do `UPDATE`."
-        correta: true
-        explicacao: "A função guarda o número de linhas do último comando. Qualquer comando no meio troca esse valor, por isso ela vem imediatamente depois."
-      - texto: "`SELECT COUNT(*) FROM Tabela;` logo depois do `UPDATE`."
-        explicacao: "Isso conta todas as linhas da tabela, alteradas ou não."
-      - texto: "`SELECT @@ROWCOUNT;` no fim do script, depois das conferências."
-        explicacao: "Nesse ponto o valor já é o da última conferência, e não o do `UPDATE`."
-  - tipo: pratico
     enunciado: |
-      Use a tabela `#Solicitacoes` criada na aula (rode de novo o primeiro bloco se fechou a janela).
+      O `UPDATE` abaixo alterou 3 linhas. O que o último comando mostra?
 
-      Aprove todas as solicitações **Em análise** da área de **TI**, seguindo a rotina completa: SELECT, transação, UPDATE, conferência e decisão. O script deve confirmar sozinho se exatamente 1 linha foi alterada e desfazer em qualquer outro caso.
-
-      Está pronto quando a solicitação "Monitor adicional" estiver `Aprovada` e nenhuma outra tiver mudado.
-    solucao: |
       ```sql
-      -- 1. testar o filtro: tem que vir 1 linha
-      SELECT Id, Titulo, Area, Status
-      FROM #Solicitacoes
-      WHERE Area = N'TI' AND Status = N'Em análise';
+      UPDATE Solicitacoes SET Status = N'Em análise' WHERE Area = N'TI';
 
-      -- 2. alterar dentro de uma transação e decidir pela contagem
-      BEGIN TRANSACTION;
+      SELECT Titulo FROM Solicitacoes WHERE Id = 1;   -- devolve 1 linha
 
-      UPDATE #Solicitacoes
-      SET Status = N'Aprovada'
-      WHERE Area = N'TI' AND Status = N'Em análise';
-
-      DECLARE @Linhas INT = @@ROWCOUNT;
-
-      IF @Linhas = 1
-      BEGIN
-          COMMIT TRANSACTION;
-          PRINT 'Confirmado.';
-      END
-      ELSE
-      BEGIN
-          ROLLBACK TRANSACTION;
-          PRINT CONCAT('Desfeito: ', @Linhas, ' linhas, era esperada 1.');
-      END;
-
-      -- 3. conferir o resultado
-      SELECT Id, Titulo, Area, Status FROM #Solicitacoes ORDER BY Id;
+      SELECT @@ROWCOUNT AS Linhas;
       ```
+    opcoes:
+      - texto: "1"
+        correta: true
+        explicacao: "`@@ROWCOUNT` se refere ao comando imediatamente anterior, que foi o `SELECT` de uma linha. O 3 do `UPDATE` já foi substituído."
+      - texto: "3"
+        explicacao: "Esse era o valor logo depois do `UPDATE`. Veja o que aconteceu entre ele e a leitura."
+      - texto: "4"
+        explicacao: "A função não soma os comandos do script."
+      - texto: "0"
+        explicacao: "Um `SELECT` também define o valor da função, com o número de linhas que devolveu."
+  - tipo: quiz
+    enunciado: "O `SELECT` de teste trouxe 1 linha. Dentro da transação, o `UPDATE` correspondente informa 48 linhas afetadas. O que fazer?"
+    opcoes:
+      - texto: "Dar `COMMIT`, porque o `UPDATE` terminou sem erro."
+        explicacao: "Um `UPDATE` errado também termina sem erro. O sinal de alerta está na diferença entre os dois números."
+      - texto: "Dar `COMMIT` e corrigir depois as 47 linhas a mais."
+        explicacao: "Depois de confirmar, o valor antigo dessas linhas não está mais à mão. Corrigir pode ser impossível."
+      - texto: "Dar `ROLLBACK` e comparar os dois filtros."
+        correta: true
+        explicacao: "O número não é o esperado, e a transação ainda está aberta. Desfazer não custa nada, e a causa costuma ser um `WHERE` diferente do testado."
+      - texto: "Rodar o `UPDATE` de novo para ver se o número muda."
+        explicacao: "O filtro é o mesmo, então o efeito também seria. Repetir não explica as 47 linhas a mais."
+  - tipo: quiz
+    enunciado: |
+      A tarefa é aprovar a compra de cadeiras. A tabela está assim:
 
-      O valor de `@@ROWCOUNT` vai para uma variável na linha seguinte ao `UPDATE`, porque o próprio `IF` já o alteraria.
+      | Id | Titulo | Solicitante | Status |
+      |---|---|---|---|
+      | 1 | Compra de cadeiras | Ana | Aberta |
+      | 2 | Acesso ao painel | Bruno | Em análise |
+      | 3 | Monitor adicional | Carla | Em análise |
+      | 4 | Troca de notebook | Ana | Aberta |
 
-      Rode uma segunda vez: agora nenhuma linha atende ao filtro, a contagem dá 0 e o script desfaz. É o comportamento esperado.
+      O que faz `UPDATE Solicitacoes SET Status = N'Aprovada' WHERE Solicitante = N'Ana'`?
+    opcoes:
+      - texto: "Aprova só a compra de cadeiras, que é a primeira da Ana."
+        explicacao: "O comando não para na primeira linha encontrada. Ele altera todas as que atendem ao filtro."
+      - texto: "Aprova a compra de cadeiras e a troca de notebook."
+        correta: true
+        explicacao: "As linhas 1 e 4 são da Ana. Para atingir uma solicitação só, o filtro precisa ser pela chave: `WHERE Id = 1`."
+      - texto: "Dá erro, porque há mais de uma linha da Ana."
+        explicacao: "Alterar várias linhas é permitido. O banco não sabe que você queria uma só."
+      - texto: "Troca o solicitante de todas as linhas para Ana."
+        explicacao: "Quem recebe valor novo é a coluna do `SET`. A do `WHERE` só escolhe as linhas."
+  - tipo: quiz
+    enunciado: |
+      Na tabela `Solicitacoes`, `Id` é `IDENTITY` e `Status` tem `DEFAULT N'Aberta'`. O que este comando grava?
+
+      ```sql
+      INSERT INTO Solicitacoes (Titulo, Solicitante, Area)
+      VALUES (N'Cabo de rede', N'Davi', N'TI');
+      ```
+    opcoes:
+      - texto: "Nada: dá erro, porque faltam duas colunas."
+        explicacao: "Deixar uma coluna de fora só é erro quando o banco não tem de onde tirar o valor. Veja o que as duas têm de especial."
+      - texto: "Uma linha com `Id` e `Status` nulos."
+        explicacao: "Nulo entraria se não houvesse outra regra para essas colunas. As duas têm uma."
+      - texto: "Uma linha com `Id` 0 e `Status` vazio."
+        explicacao: "O banco não usa zero nem texto vazio como substituto. Reveja o que cada coluna define."
+      - texto: "Uma linha com o próximo `Id` e `Status` igual a `Aberta`."
+        correta: true
+        explicacao: "O `IDENTITY` gera o número, e o `DEFAULT` preenche o status. Por isso os dois podem ficar fora da lista."
 ---
 
-`UPDATE` sem `WHERE` é o acidente clássico de quem trabalha com banco de dados. O comando está certo, roda em menos de um segundo e altera a tabela inteira. Não há janela de "tem certeza?". O que protege você é uma rotina, seguida sempre, até quando a alteração parece boba.
+`UPDATE` sem `WHERE` é o acidente clássico de quem trabalha com banco de dados. O comando está certo, roda em menos de um segundo e altera a tabela inteira. Não há janela de "tem certeza?". O que protege é uma rotina, seguida até quando a alteração parece boba.
 
-## Uma tabela para praticar
+Os exemplos partem sempre desta tabela, `Solicitacoes`:
 
-Tudo aqui acontece em uma tabela temporária, que some quando você fecha a janela. Rode os blocos desta aula **na mesma janela**, em ordem:
+| Id | Titulo | Solicitante | Area | Status |
+|---|---|---|---|---|
+| 1 | Compra de cadeiras | Ana | Operações | Aberta |
+| 2 | Acesso ao painel | Bruno | Financeiro | Em análise |
+| 3 | Monitor adicional | Carla | TI | Em análise |
+| 4 | Troca de notebook | Ana | TI | Aberta |
+| 5 | Reembolso de transporte | Bruno | Financeiro | Recusada |
+
+## INSERT: o que você informa e o que o banco completa
 
 ```sql
-DROP TABLE IF EXISTS #Solicitacoes;
-
-CREATE TABLE #Solicitacoes (
-    Id          INT IDENTITY(1,1) PRIMARY KEY,
-    Titulo      NVARCHAR(120) NOT NULL,
-    Solicitante NVARCHAR(120) NOT NULL,
-    Area        NVARCHAR(60)  NOT NULL,
-    Status      NVARCHAR(20)  NOT NULL DEFAULT N'Aberta'
-);
-
-INSERT INTO #Solicitacoes (Titulo, Solicitante, Area, Status)
-VALUES
-    (N'Compra de cadeiras',     N'Ana',   N'Operações',  N'Aberta'),
-    (N'Acesso ao painel',       N'Bruno', N'Financeiro', N'Em análise'),
-    (N'Monitor adicional',      N'Carla', N'TI',         N'Em análise'),
-    (N'Troca de notebook',      N'Ana',   N'TI',         N'Aberta'),
-    (N'Reembolso de transporte', N'Bruno', N'Financeiro', N'Recusada');
+INSERT INTO Solicitacoes (Titulo, Solicitante, Area)
+VALUES (N'Cabo de rede', N'Davi', N'TI');
 ```
 
-Sobre o `INSERT`: liste sempre as colunas. Sem a lista, os valores entram pela ordem das colunas da tabela, e uma coluna nova quebra o comando. `Id` fica de fora porque `IDENTITY` o gera sozinho, e o que tem `DEFAULT` pode ser omitido.
+| Id | Titulo | Solicitante | Area | Status |
+|---|---|---|---|---|
+| 6 | Cabo de rede | Davi | TI | Aberta |
 
-## A rotina em cinco passos
+Duas colunas ficaram fora da lista e mesmo assim têm valor:
 
-A tarefa: "aprovar a solicitação 2".
+- `Id` é `IDENTITY`: o banco gera o próximo número.
+- `Status` tem `DEFAULT N'Aberta'`: o valor padrão entra quando ninguém informa outro.
 
-**1. Escreva o filtro como SELECT.**
+Se uma coluna não aceita nulo e não tem nenhuma dessas regras, deixá-la de fora dá erro.
+
+A lista de colunas depois do nome da tabela é opcional, e omiti-la é má ideia. Sem ela, os valores entram pela ordem das colunas da tabela. No dia em que alguém criar uma coluna nova, o comando quebra.
+
+## UPDATE: o WHERE decide tudo
+
+A tarefa é "aprovar a solicitação 2". O que muda é o `SET`, e quem escolhe as linhas é o `WHERE`:
+
+| Comando | Linhas alteradas |
+|---|---|
+| `UPDATE … SET Status = N'Aprovada' WHERE Id = 2` | 1: a linha 2 |
+| `UPDATE … SET Status = N'Aprovada' WHERE Solicitante = N'Bruno'` | 2: as linhas 2 e 5 |
+| `UPDATE … SET Status = N'Aprovada'` | Todas |
+
+O segundo parece razoável e aprovou um reembolso que já tinha sido recusado. Filtrar pela **chave primária** evita isso, porque ela não se repete. O terceiro é o acidente clássico. Nenhum dos três dá erro.
+
+## Transação: poder voltar atrás
+
+Uma **transação** é um conjunto de alterações que vale por inteiro ou não vale. Enquanto ela está aberta, dá para desistir.
+
+- `BEGIN TRANSACTION` abre.
+- `COMMIT TRANSACTION` confirma e torna definitivo.
+- `ROLLBACK TRANSACTION` desfaz tudo o que aconteceu desde a abertura.
+
+Sem o `BEGIN TRANSACTION`, cada comando é confirmado assim que termina. Um `ROLLBACK` rodado depois dá erro, porque não há transação para desfazer.
+
+## A rotina completa, comentada
 
 ```sql
+-- 1. O filtro é testado como SELECT. Veio 1 linha, a certa.
 SELECT Id, Titulo, Status
-FROM #Solicitacoes
+FROM Solicitacoes
 WHERE Id = 2;
-```
 
-Veio o que você esperava? Quantas linhas? Guarde esse número: aqui, 1.
-
-**2. Abra uma transação.** Uma **transação** é um conjunto de alterações que vale por inteiro ou não vale. Enquanto ela está aberta, dá para voltar atrás.
-
-**3. Troque o SELECT pelo UPDATE, mantendo o mesmo `WHERE`.**
-
-**4. Confira as linhas afetadas e o resultado.**
-
-```sql
+-- 2. A transação é aberta.
 BEGIN TRANSACTION;
 
-UPDATE #Solicitacoes
+-- 3. O SELECT vira UPDATE, com o mesmo WHERE.
+UPDATE Solicitacoes
 SET Status = N'Aprovada'
 WHERE Id = 2;
 
+-- 4. A quantidade é conferida.
 SELECT @@ROWCOUNT AS LinhasAfetadas;      -- esperado: 1
 
-SELECT Id, Titulo, Status FROM #Solicitacoes ORDER BY Id;
-```
-
-`@@ROWCOUNT` devolve quantas linhas o comando anterior afetou. Leia logo em seguida, porque qualquer outro comando troca o valor.
-
-**5. Decida.** Tudo certo, `COMMIT TRANSACTION;` torna a mudança definitiva. Algo estranho, `ROLLBACK TRANSACTION;` desfaz. Nesta vez, confirme:
-
-```sql
+-- 5. Bateu, então confirma. Se não batesse, seria ROLLBACK.
 COMMIT TRANSACTION;
 ```
 
-## O acidente, de propósito
+O número do passo 4 é o que decide o passo 5. `@@ROWCOUNT` devolve quantas linhas o comando **anterior** afetou ou devolveu. Um `SELECT` no meio do caminho troca o valor. Por isso ele é lido logo em seguida.
 
-Agora erre em um lugar seguro. Rode o `UPDATE` sem filtro, dentro de uma transação:
+Agora a mesma rotina com um erro:
 
 ```sql
 BEGIN TRANSACTION;
 
-UPDATE #Solicitacoes
+UPDATE Solicitacoes
 SET Status = N'Recusada';                 -- faltou o WHERE
 
 SELECT @@ROWCOUNT AS LinhasAfetadas;      -- 5, e não 1
 
 ROLLBACK TRANSACTION;
-
-SELECT Id, Titulo, Status FROM #Solicitacoes ORDER BY Id;
 ```
 
-O 5 denunciou o erro, e o `ROLLBACK` devolveu os dados. Sem o `BEGIN TRANSACTION`, cada comando é confirmado assim que termina, e não haveria o que desfazer.
+O 5 denunciou o problema, e o `ROLLBACK` devolveu a tabela ao estado de antes. Os cinco passos são os mesmos. A diferença é que aqui eles salvaram os dados.
 
-Repare no hábito que evita o problema: escrever o `WHERE` antes do `SET`, ou partir de um `SELECT` que já funciona.
+Quando a alteração faz parte de um script, a decisão pode ficar escrita nele:
+
+```sql
+BEGIN TRANSACTION;
+
+UPDATE Solicitacoes
+SET Status = N'Aprovada'
+WHERE Area = N'TI' AND Status = N'Em análise';
+
+DECLARE @Linhas INT = @@ROWCOUNT;         -- guarda antes que outro comando troque
+
+IF @Linhas = 1
+    COMMIT TRANSACTION;
+ELSE
+    ROLLBACK TRANSACTION;
+```
+
+Na tabela do exemplo, só a linha 3 atende, e o script confirma. Rodado pela segunda vez, nenhuma linha atende mais, a contagem dá 0 e ele desfaz.
 
 ## DELETE segue a mesma rotina
 
-```sql
-SELECT * FROM #Solicitacoes WHERE Status = N'Recusada';   -- 1 linha
+`DELETE FROM Solicitacoes WHERE Status = N'Recusada'` apaga a linha 5. Sem o `WHERE`, apaga todas.
 
-BEGIN TRANSACTION;
+Excluir perde história. Em muitos sistemas a linha não é apagada: só muda de situação e continua no banco, para que se possa explicar o que aconteceu. Antes de propor uma exclusão, descubra qual é a regra do sistema.
 
-DELETE FROM #Solicitacoes
-WHERE Status = N'Recusada';
+## Em dados reais
 
-SELECT @@ROWCOUNT AS LinhasAfetadas;      -- esperado: 1
+- **Autorização.** O normal, no começo, é ter só permissão de leitura. Alterar dados da empresa é decisão combinada com o responsável.
+- **Servidor e banco certos.** Muito acidente é o comando correto no ambiente errado, com produção aberta no lugar de teste.
+- **Uma segunda pessoa.** Dois pares de olhos sobre um `WHERE` pegam quase tudo.
+- **Um caminho de volta.** Guardar as linhas originais ou confirmar que existe backup, porque depois do `COMMIT` o valor antigo não está mais na tabela.
 
-ROLLBACK TRANSACTION;                     -- aqui era só um ensaio
-```
+## Confusões comuns
 
-Excluir perde história. Em muitos sistemas, a linha só muda de situação (`Status = N'Recusada'`) e continua no banco. Pergunte qual é a regra antes de apagar qualquer coisa.
+**Executar só um pedaço.** As ferramentas de consulta rodam apenas o trecho selecionado. Se a seleção parou antes do `WHERE`, o que rodou foi um `UPDATE` sem filtro.
 
-## Antes de tocar em dados reais
+**"Deixei a transação aberta para decidir depois."** As linhas alteradas ficam bloqueadas, e quem precisa delas espera. Uma transação deve durar o tempo da conferência. `SELECT @@TRANCOUNT` mostra quantas estão abertas na conexão, e o certo ao terminar é 0.
 
-- Confira em que servidor e em que banco você está. O canto inferior da janela do SSMS mostra os dois.
-- Peça autorização e combine o que será alterado. Nos seus primeiros meses, o normal é ter só permissão de leitura.
-- Peça que alguém leia o script. Duas pessoas olhando um `WHERE` pegam quase tudo.
-- Tenha como voltar: guarde as linhas originais ou confirme que existe backup.
-
-## Erros comuns
-
-**Executar só um pedaço.** O SSMS roda o trecho selecionado. Se a seleção parou antes do `WHERE`, você executou um `UPDATE` sem filtro. Olhe a seleção antes do F5.
-
-**Esquecer a transação aberta.** As linhas alteradas ficam bloqueadas, e outras pessoas esperam. `SELECT @@TRANCOUNT;` mostra quantas transações estão abertas na sua janela; o certo ao terminar é 0.
-
-**Filtrar pelo nome em vez do identificador.** `WHERE Solicitante = N'Ana'` pega todas as solicitações da Ana, e de qualquer outra Ana. Use a chave primária.
-
-**Estranhar um número pulado no Id.** Um `INSERT` desfeito consome o número do `IDENTITY`. Buracos na sequência são normais.
+**Estranhar um número pulado no Id.** Um `INSERT` desfeito consome o número do `IDENTITY`. Buracos na sequência são normais e não indicam linha apagada.
 
 ## O que levar daqui
 
-- Primeiro `SELECT`, depois `UPDATE` ou `DELETE`, com o mesmo `WHERE`.
-- `BEGIN TRANSACTION` antes, `COMMIT` ou `ROLLBACK` logo depois de conferir.
+- O `WHERE` do `UPDATE` é o mesmo do `SELECT` que o testou.
+- Filtre pela chave primária quando a intenção é alterar uma linha.
 - Saiba quantas linhas espera e compare com `@@ROWCOUNT`.
-- Sem transação aberta, não existe desfazer.
-- Em dados reais, só com autorização e com um segundo par de olhos.
+- `ROLLBACK` só desfaz o que está em uma transação aberta.
+- Transação aberta bloqueia os outros. Confira e encerre logo.

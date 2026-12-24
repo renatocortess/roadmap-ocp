@@ -2,7 +2,7 @@ slug: twilio
 titulo: "Twilio"
 sigla: "Tw"
 subtitulo: "SMS, WhatsApp e voz"
-descricao: "Plataforma de APIs de comunicação: envia e recebe SMS, WhatsApp e chamadas de voz. É o canal por onde bots e sistemas falam com as pessoas."
+descricao: "Plataforma de APIs de comunicação: envia e recebe SMS, WhatsApp e chamadas de voz. É o canal por onde bots e sistemas falam com as pessoas. Aqui você estuda o caminho de uma mensagem com requisições e respostas de exemplo, sem precisar de conta."
 area: ia
 periodo: "Semana 11"
 ordem: 13
@@ -15,4 +15,4 @@ termosPesquisa:
   - "WhatsApp 24 hour session window template"
 trilha:
   titulo: "Da primeira mensagem ao webhook seguro"
-  descricao: "Conheça o console, envie mensagens pela API, receba respostas por webhook, entenda as regras do WhatsApp e proteja as credenciais. Ao final, uma mensagem sai da sua API e a resposta é gravada no SQL Server."
+  descricao: "Siga uma mensagem do seu programa até o celular e de volta, aprenda as regras que o WhatsApp impõe às empresas e veja como se protegem as chaves e os webhooks. Ao final, você sabe dizer por que uma mensagem não chegou, o que pode ser enviado em cada momento e o que forma o custo."

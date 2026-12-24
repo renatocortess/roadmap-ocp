@@ -1,21 +1,21 @@
 ---
 titulo: "API REST com Express: rotas e middlewares"
-resumo: "Expor as solicitações em uma API REST, com rotas, códigos de status corretos, middlewares e CORS."
+resumo: "Ler as rotas de uma API, prever o status de cada resposta e entender a fila de middlewares e o CORS."
 nivel: intermediario
 tipo: aula
-duracaoMin: 105
+duracaoMin: 70
 objetivos:
-  - "Criar rotas GET e POST que recebem e devolvem JSON"
+  - "Prever o status e o corpo da resposta de uma rota lendo o código"
   - "Escolher o código de status que descreve o resultado"
   - "Explicar o que é um middleware e por que a ordem deles importa"
-  - "Liberar o acesso de uma página de outra origem com CORS"
+  - "Diagnosticar um erro de CORS e diferenciá-lo de falta de login"
 videos:
   - youtubeId: "ycIxWTEI908"
     titulo: "Como Criar uma API REST com Node.js e Express em 16 Minutos!"
     canal: "Hashtag Programação"
     idioma: pt
     duracaoSeg: 967
-    descricao: "Constrói uma API do zero com as operações básicas. Bom para ver o ciclo completo antes de montar a sua."
+    descricao: "Mostra uma API nascendo do zero com as operações básicas. Assista para ver o ciclo completo de pedido e resposta, sem precisar reproduzir."
   - youtubeId: "m43FLDDQ-TE"
     titulo: "Entendendo de uma vez o que é uma Middleware | Mini Curso Node #05 - Middleware"
     canal: "Tsunode"
@@ -39,6 +39,10 @@ referencias:
     url: https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Guides/CORS
     descricao: "Por que o navegador bloqueia chamadas entre origens e quais cabeçalhos liberam."
     tipo: documentacao
+  - titulo: "Hoppscotch"
+    url: https://hoppscotch.io/
+    descricao: "Opcional, sem cadastro e com menus em português. Envia requisições pelo navegador. Compare os status de GET em https://jsonplaceholder.typicode.com/todos/1 e /todos/9999, e de um POST em /todos."
+    tipo: ferramenta
 exercicios:
   - tipo: quiz
     enunciado: "O `POST /solicitacoes` chegou sem o campo `titulo`. Qual resposta descreve melhor o que houve?"
@@ -46,67 +50,99 @@ exercicios:
       - texto: "200, com `{ \"erro\": \"titulo é obrigatório\" }` no corpo"
         explicacao: "O corpo diz que falhou e o status diz que deu certo. Quem testa `resposta.ok` seguiria em frente."
       - texto: "500, porque a API não conseguiu criar o registro"
-        explicacao: "A faixa 5xx diz que a falha foi do servidor. Aqui o servidor funcionou, e o pedido é que veio incompleto."
+        explicacao: "A faixa 5xx diz que a falha foi do servidor. Aqui o servidor funcionou."
       - texto: "400, com a lista de problemas no corpo"
         correta: true
         explicacao: "A faixa 4xx indica um erro de quem chamou. A lista ajuda a pessoa a corrigir tudo de uma vez."
       - texto: "404, porque o título não foi encontrado"
         explicacao: "O 404 trata do endereço ou do registro pedido, e não de um campo que falta no corpo."
   - tipo: quiz
+    enunciado: |
+      A rota de criação é a desta aula. Chega este pedido:
+
+      ```http
+      POST /solicitacoes
+      Content-Type: application/json
+
+      { "titulo": "Notebook novo", "solicitante": "Bruno", "area": "TI", "status": "Aprovada" }
+      ```
+
+      O que acontece?
+    opcoes:
+      - texto: "A solicitação é criada com o status `Aberta`."
+        correta: true
+        explicacao: "A rota separa só `titulo`, `solicitante` e `area` do corpo. O `status` enviado é ignorado, e o repositório usa o valor inicial."
+      - texto: "A solicitação é criada com o status `Aprovada`."
+        explicacao: "Isso aconteceria se a rota passasse `req.body` inteiro ao repositório. Veja quais campos ela separa."
+      - texto: "A API responde 400, porque veio um campo a mais."
+        explicacao: "A validação confere três campos e não reclama dos outros. Nada no código recusa um campo extra."
+      - texto: "A API responde 403, porque Bruno não pode aprovar."
+        explicacao: "A API desta aula não sabe quem é Bruno nem o que ele pode fazer. Não há nada sobre permissão no código."
+  - tipo: quiz
     enunciado: "Em um `app.post`, `req.body` chega como `undefined`, embora o cliente envie JSON com o cabeçalho certo. Qual é a causa mais provável?"
     opcoes:
-      - texto: "O `app.use(express.json())` está depois da rota, ou não existe."
+      - texto: "Faltou o `await` antes de `req.body`."
+        explicacao: "`req.body` não é uma Promise. Quando a rota começa, ele já foi preenchido, ou não será mais."
+      - texto: "O Express só preenche o corpo em requisições PUT."
+        explicacao: "POST, PUT e PATCH costumam levar corpo, e o Express lê os três da mesma forma."
+      - texto: "A rota deveria ler `req.query`, onde o Express coloca o JSON."
+        explicacao: "`req.query` traz o que vem depois do `?` no endereço. O corpo é outra parte da requisição."
+      - texto: "O `express.json()` está depois da rota, ou não existe."
         correta: true
         explicacao: "É esse middleware que lê o corpo e preenche `req.body`. Como o Express segue a ordem do arquivo, ele precisa vir antes."
-      - texto: "O Express só aceita corpo em requisições PUT."
-        explicacao: "POST, PUT e PATCH costumam levar corpo, e o Express lê os três da mesma forma."
-      - texto: "Faltou o `await` antes de `req.body`."
-        explicacao: "`req.body` não é uma Promise. Quando a rota começa, ele já foi lido, ou nunca será."
   - tipo: quiz
-    enunciado: "A chamada funciona no VS Code, mas no navegador a página recebe um erro de CORS. O que isso indica?"
-    opcoes:
-      - texto: "A API está fora do ar para o navegador."
-        explicacao: "A API respondeu ao VS Code. E, no erro de CORS, muitas vezes ela responde também ao navegador, que esconde a resposta da página."
-      - texto: "A API não autorizou a origem daquela página."
-        correta: true
-        explicacao: "CORS é uma regra que só o navegador aplica. A API precisa declarar, em um cabeçalho, quais origens podem ler a resposta."
-      - texto: "A rota exige login, e a página ainda não enviou a senha da pessoa."
-        explicacao: "Falta de login aparece como 401. O CORS trata de qual site está chamando, e não de quem é a pessoa."
-  - tipo: pratico
     enunciado: |
-      Crie a rota `GET /solicitacoes/:id`, que devolve uma única solicitação.
-
-      Está pronto quando `/solicitacoes/2` devolver o registro do Bruno com status 200, `/solicitacoes/99` devolver 404 e `/solicitacoes/abc` devolver 400, os dois últimos com uma mensagem em `erro`.
-    solucao: |
-      No repositório:
+      O que `GET /solicitacoes` devolve nesta API?
 
       ```js
-      // src/repositorio-memoria.js (acrescente)
-      export function buscar(id) {
-        return solicitacoes.find((item) => item.id === id);
-      }
-      ```
+      app.use(express.json());
 
-      No `app.js`, junto das outras rotas e antes do middleware de 404:
+      app.use((req, res) => {
+        res.status(404).json({ erro: 'Rota não encontrada.' });
+      });
 
-      ```js
-      app.get('/solicitacoes/:id', async (req, res) => {
-        const id = Number(req.params.id); // o parâmetro sempre chega como texto
-        if (!Number.isInteger(id)) {
-          return res.status(400).json({ erro: 'O id precisa ser um número inteiro.' });
-        }
-        const solicitacao = await repositorio.buscar(id);
-        if (!solicitacao) {
-          return res.status(404).json({ erro: 'Solicitação não encontrada.' });
-        }
-        res.json(solicitacao);
+      app.get('/solicitacoes', async (req, res) => {
+        res.json(await repositorio.listar());
       });
       ```
-
-      Sem o `Number`, a comparação `item.id === '2'` seria sempre falsa. Os `return` impedem que a função continue e tente responder duas vezes.
+    opcoes:
+      - texto: "200, com a lista, porque a rota combina com o endereço"
+        explicacao: "A rota combina, mas a requisição precisa chegar até ela. Siga a fila de cima para baixo."
+      - texto: "404, porque a fila termina antes de chegar à rota"
+        correta: true
+        explicacao: "O segundo `app.use` vale para qualquer endereço, responde e não chama `next()`. A rota nunca é alcançada."
+      - texto: "Nada: a requisição fica carregando sem resposta"
+        explicacao: "Isso acontece quando um middleware nem responde nem chama `next()`. Aqui um deles responde."
+      - texto: "500, porque dois trechos tentam responder"
+        explicacao: "Só um trecho chega a executar. Para haver duas respostas, a requisição teria de seguir adiante depois da primeira."
+  - tipo: quiz
+    enunciado: "Uma chamada funciona em uma ferramenta de testes, mas a página no navegador recebe um erro de CORS. O que isso indica?"
+    opcoes:
+      - texto: "A API está fora do ar para o navegador."
+        explicacao: "A API respondeu à ferramenta. Fora do ar, ela falharia para as duas."
+      - texto: "A API não autorizou a origem daquela página."
+        correta: true
+        explicacao: "CORS é uma regra que o navegador aplica. A API precisa declarar, em um cabeçalho, quais origens podem ler a resposta."
+      - texto: "A rota exige login, e a página ainda não o fez."
+        explicacao: "Falta de login aparece como 401. O CORS trata de qual site está chamando, e não de quem é a pessoa."
+      - texto: "O corpo da requisição não está em JSON."
+        explicacao: "Um corpo no formato errado gera um 400 da API, e ele falharia também na ferramenta de testes."
+  - tipo: quiz
+    enunciado: |
+      Compare as chamadas com o código da rota `GET /solicitacoes/:id` desta aula. Não existe solicitação 99. Qual par de respostas está certo?
+    opcoes:
+      - texto: "`/solicitacoes/99` dá 400, e `/solicitacoes/abc` dá 404"
+        explicacao: "Os dois códigos estão trocados. Pense em qual dos pedidos é malfeito e qual só não achou o registro."
+      - texto: "As duas dão 404, porque nenhuma encontra um registro"
+        explicacao: "O código confere o formato do `id` antes de procurar. Uma das chamadas nem chega à busca."
+      - texto: "`/solicitacoes/99` dá 404, e `/solicitacoes/abc` dá 400"
+        correta: true
+        explicacao: "99 é um número válido que não existe na lista. `abc` vira `NaN`, não passa no teste de número inteiro e é recusado antes da busca."
+      - texto: "`/solicitacoes/99` dá 200 com `[]`, e `/solicitacoes/abc` dá 500"
+        explicacao: "Lista vazia é resposta de uma rota de listagem. E o código trata o valor inválido em vez de falhar."
 ---
 
-O módulo de solicitações já funciona, mas só para quem abre um terminal no seu computador. A página em React, o painel em HTML e um fluxo do Power Automate precisam dos mesmos dados e não podem importar o seu arquivo. Uma API resolve: ela recebe pedidos pela rede e devolve JSON a qualquer programa que saiba falar HTTP.
+O módulo de solicitações das aulas anteriores funciona, mas só para quem executa o arquivo. A página em React, o painel em HTML e um fluxo do Power Automate precisam dos mesmos dados e não podem importar esse arquivo. Uma API resolve: ela recebe pedidos pela rede e devolve JSON a qualquer programa que saiba falar HTTP.
 
 ## Recursos, verbos e códigos de status
 
@@ -114,137 +150,128 @@ O módulo de solicitações já funciona, mas só para quem abre um terminal no 
 
 Uma API **REST** organiza isso em torno de recursos. O endereço diz *o quê* (`/solicitacoes`), e o verbo diz *a ação*: `GET` lê, `POST` cria, `PATCH` altera parte, `DELETE` remove. Por isso o caminho não leva verbo: `POST /solicitacoes`, e não `/criarSolicitacao`.
 
-O código de status resume o resultado. A primeira cifra já diz muito:
+O código de status resume o resultado. A primeira cifra já diz muito: 2 é sucesso, 4 é erro de quem chamou, 5 é falha de quem respondeu.
 
-| Código | Significado | Quando usar aqui |
+| Código | Significado | Exemplo nesta API |
 |---|---|---|
-| 200 | deu certo | lista devolvida |
+| 200 | deu certo | lista devolvida, mesmo vazia |
 | 201 | criado | solicitação gravada |
-| 400 | pedido malfeito | falta um campo |
-| 404 | não existe | endereço errado |
+| 400 | pedido malfeito | falta um campo, ou o filtro é inválido |
+| 404 | não existe | endereço errado, ou registro inexistente |
 | 500 | falha do servidor | defeito no código |
 
-## A API completa
+Uma busca que não encontra nada em uma **lista** é 200 com `[]`: a pergunta foi entendida, e a resposta é "nenhum". Pedir **um** registro que não existe é 404.
 
-O **Express** cuida da parte repetitiva: ler a requisição, achar a função certa e montar a resposta. Instale também o pacote `cors`:
+## Duas rotas, linha por linha
 
-```bash
-npm install express cors
-npm pkg set scripts.dev="node --watch src/servidor.js"
-```
+O **Express** cuida da parte repetitiva: ler a requisição, achar a função certa e montar a resposta. Uma **rota** liga um verbo e um caminho a uma função, que recebe `req` (a requisição) e `res` (a resposta):
 
 ```js
-// src/app.js
-import cors from 'cors';
-import express from 'express';
-import { STATUS, validarNova } from './validacao.js';
+app.get('/solicitacoes', async (req, res) => {
+  const { status } = req.query; // o que vem depois do ? no endereço
+  if (status !== undefined && !STATUS.includes(status)) {
+    return res.status(400).json({ erro: `Status inválido. Use: ${STATUS.join(', ')}.` });
+  }
+  res.json(await repositorio.listar({ status }));
+});
 
-export function criarApp(repositorio) {
-  const app = express();
-
-  // Registra cada requisição no terminal.
-  app.use((req, res, next) => {
-    console.log(req.method, req.url);
-    next();
-  });
-  app.use(cors({ origin: 'http://localhost:5173' }));
-  app.use(express.json());
-
-  app.get('/solicitacoes', async (req, res) => {
-    const { status } = req.query;
-    if (status !== undefined && !STATUS.includes(status)) {
-      return res.status(400).json({ erro: `Status inválido. Use: ${STATUS.join(', ')}.` });
-    }
-    res.json(await repositorio.listar({ status }));
-  });
-
-  app.post('/solicitacoes', async (req, res) => {
-    const problemas = validarNova(req.body);
-    if (problemas.length > 0) {
-      return res.status(400).json({ erro: 'Dados inválidos.', problemas });
-    }
-    const { titulo, solicitante, area } = req.body;
-    res.status(201).json(await repositorio.criar({ titulo, solicitante, area }));
-  });
-
-  // Chega aqui quem não casou com nenhuma rota.
-  app.use((req, res) => {
-    res.status(404).json({ erro: 'Rota não encontrada.' });
-  });
-
-  return app;
-}
-```
-
-```js
-// src/servidor.js
-import { criarApp } from './app.js';
-import * as repositorio from './repositorio-memoria.js';
-
-const porta = 3000;
-
-criarApp(repositorio).listen(porta, (erro) => {
-  if (erro) throw erro;
-  console.log(`API em http://localhost:${porta}`);
+app.post('/solicitacoes', async (req, res) => {
+  const problemas = validarNova(req.body);
+  if (problemas.length > 0) {
+    return res.status(400).json({ erro: 'Dados inválidos.', problemas });
+  }
+  const { titulo, solicitante, area } = req.body; // só os campos aceitos
+  res.status(201).json(await repositorio.criar({ titulo, solicitante, area }));
 });
 ```
 
-Dois pontos merecem atenção:
+Com as três solicitações da segunda aula no repositório, as respostas são estas:
 
-- `criarApp` **recebe** o repositório em vez de importá-lo. Assim, na próxima aula, basta passar outro. Nos testes, passa-se um falso.
-- O `POST` escolhe os três campos que aceita. Se gravasse `req.body` inteiro, alguém poderia enviar `"status": "Aprovada"` e aprovar o próprio pedido.
+| Requisição | Status | Corpo |
+|---|---|---|
+| `GET /solicitacoes` | 200 | as três solicitações |
+| `GET /solicitacoes?status=Aprovada` | 200 | só a do Bruno |
+| `GET /solicitacoes?status=Recusada` | 200 | `[]` |
+| `GET /solicitacoes?status=Fechada` | 400 | `erro`, com os valores aceitos |
+| `POST` com os três campos | 201 | o registro criado, com `id` e `status` |
+| `POST` só com `titulo` | 400 | `problemas`, com solicitante e área |
 
-## Testar sem navegador
+O `POST` escolhe os três campos que aceita. Se gravasse `req.body` inteiro, alguém poderia enviar `"status": "Aprovada"` e aprovar o próprio pedido.
 
-Rode `npm run dev`. Abra `http://localhost:3000/solicitacoes?status=Aberta` no navegador para ver o GET. Para o POST, instale no VS Code a extensão REST Client, crie este arquivo e clique em **Send Request** acima de cada pedido:
+### Um registro só
 
-```http
-### requisicoes.http
-GET http://localhost:3000/solicitacoes?status=Aberta
+Os dois-pontos no caminho marcam um **parâmetro**, que chega em `req.params`:
 
-###
-POST http://localhost:3000/solicitacoes
-Content-Type: application/json
-
-{ "titulo": "Licença do Power BI", "solicitante": "Ana", "area": "Financeiro" }
+```js
+app.get('/solicitacoes/:id', async (req, res) => {
+  const id = Number(req.params.id); // o parâmetro chega como texto
+  if (!Number.isInteger(id)) {
+    return res.status(400).json({ erro: 'O id precisa ser um número inteiro.' });
+  }
+  const solicitacao = await repositorio.buscar(id);
+  if (!solicitacao) {
+    return res.status(404).json({ erro: 'Solicitação não encontrada.' });
+  }
+  res.json(solicitacao);
+});
 ```
 
-O segundo pedido volta com `201 Created` e o registro novo, já com `id` e `status`. Tire o `titulo` e envie de novo: volta 400, com o problema descrito.
+`/solicitacoes/2` devolve 200 com o registro do Bruno. Em `/solicitacoes/abc`, `Number('abc')` resulta em `NaN`, que não é inteiro, e o pedido é recusado antes da busca.
 
-Como os dados estão na memória, cada reinício apaga o que foi criado. O banco resolve isso na próxima aula.
+Os `return` importam: sem eles, a função continuaria e tentaria responder duas vezes.
 
 ## Middleware: a fila por onde a requisição passa
 
 Um **middleware** é uma função que recebe a requisição no meio do caminho. Ela pode examinar, alterar, responder ou chamar `next()` para passar adiante. O Express executa todos **na ordem em que aparecem no arquivo**:
 
-1. o registro anota e passa adiante;
-2. o `cors` acrescenta cabeçalhos;
-3. o `express.json()` lê o corpo e preenche `req.body`;
-4. a rota que casar responde, e a fila termina;
-5. se nenhuma casou, sobra o middleware de 404.
+```js
+app.use((req, res, next) => {       // 1. anota e passa adiante
+  console.log(req.method, req.url);
+  next();
+});
+app.use(cors({ origin: 'http://localhost:5173' })); // 2. acrescenta cabeçalhos
+app.use(express.json());            // 3. lê o corpo e preenche req.body
 
-Mover o 404 para o topo faria toda requisição receber 404. Mover o `express.json()` para o fim deixaria `req.body` indefinido.
+app.get('/solicitacoes', /* … */);  // 4. a rota que combinar responde
+app.post('/solicitacoes', /* … */);
+
+app.use((req, res) => {             // 5. ninguém respondeu até aqui
+  res.status(404).json({ erro: 'Rota não encontrada.' });
+});
+```
+
+Um `POST /solicitacoes` passa por 1, 2 e 3 e termina na rota. Um `DELETE /solicitacoes` passa pelos mesmos três, não combina com nenhuma rota e cai no 5, com 404.
+
+A ordem é parte do programa. Com o passo 5 no topo, toda requisição receberia 404. Com o passo 3 depois das rotas, `req.body` seria `undefined`.
 
 ## CORS: quem pode ler a resposta no navegador
 
-**Origem** é o conjunto de protocolo, domínio e porta. `http://localhost:5173`, onde roda a página em React durante o desenvolvimento, e `http://localhost:3000` são origens diferentes. Por segurança, o navegador não deixa uma página ler respostas de outra origem, a menos que a API autorize por cabeçalho. É isso que o pacote `cors` envia.
+**Origem** é o conjunto de protocolo, domínio e porta. `http://localhost:5173`, endereço comum de uma página em React durante o desenvolvimento, e `http://localhost:3000`, o da API, são origens diferentes, porque a porta muda. Por segurança, o navegador não deixa uma página ler respostas de outra origem, a menos que a API autorize por cabeçalho:
 
-Libere apenas as origens que você conhece. E não confunda CORS com proteção: ele limita páginas no navegador, e não impede ninguém de chamar a API por outro programa. Para isso existe a autenticação, na oitava aula.
+```http
+HTTP/1.1 200 OK
+Access-Control-Allow-Origin: http://localhost:5173
+Content-Type: application/json
+```
 
-## Erros comuns
+É essa linha que o pacote `cors` acrescenta. O recomendado é liberar apenas as origens conhecidas.
+
+CORS não é proteção da API. Ele limita páginas no navegador e não impede ninguém de chamar a API por outro programa. Por isso a mesma chamada funciona em uma ferramenta de testes e falha na página. Quem protege é a autenticação, na oitava aula.
+
+## Confusões comuns
 
 **A requisição fica carregando para sempre.** Algum middleware não respondeu nem chamou `next()`.
 
 **`Cannot set headers after they are sent to the client`.** A função respondeu duas vezes. Falta um `return` depois da primeira resposta.
 
-**`EADDRINUSE: address already in use`.** Já há um programa na porta 3000, normalmente a sua API em outro terminal. Encerre-a com `Ctrl+C`.
+**200 com uma mensagem de erro no corpo.** Quem chama decide pelo status. Um erro com 200 passa por sucesso.
 
-**Seguir um tutorial de Express 4.** Na versão 5, atual, o corpo ausente é `undefined` em vez de `{}`, e o caminho curinga `*` precisa de nome, como em `/*resto`.
+**Ler um tutorial de Express 4 como se fosse atual.** Na versão 5, o corpo ausente é `undefined` em vez de `{}`, e o caminho curinga `*` precisa de nome, como em `/*resto`.
 
 ## O que levar daqui
 
 - O endereço nomeia o recurso, o verbo diz a ação e o status conta o resultado.
-- Erro de quem chama é 4xx; falha sua é 5xx.
+- Erro de quem chama é 4xx; falha do servidor é 5xx.
 - Middlewares rodam na ordem do arquivo, e cada um responde ou chama `next()`.
-- Valide a entrada e grave só os campos que você escolheu.
+- A rota valida a entrada e grava só os campos que escolheu.
 - CORS libera páginas de outra origem, mas não substitui o login.

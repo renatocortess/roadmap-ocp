@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { ArrowRight, Award, Check, Clock, Flag, LifeBuoy, Pencil } from 'lucide-react';
 import { Link, useParams } from 'react-router';
-import { formatarMinutos, ROTULO_AREA, ROTULO_NIVEL } from '@plataforma/compartilhado';
+import { formatarMinutos, ROTULO_AREA, ROTULO_NIVEL, ROTULO_TIPO_AULA } from '@plataforma/compartilhado';
 import { consultas, useUsuario } from '../api/consultas.ts';
 import { Barra, Consultado, EtiquetaSituacao, Sigla, useTitulo, Vazio } from '../componentes/Basicos.tsx';
 import { plural } from '../util/formato.ts';
@@ -50,7 +50,7 @@ export default function Modulo() {
                         <div className="etiquetas">
                           <EtiquetaSituacao situacao={a.situacao} />
                           <span className="etiqueta">{ROTULO_NIVEL[a.nivel]}</span>
-                          {a.tipo === 'projeto' && <span className="etiqueta">Projeto</span>}
+                          {a.tipo === 'projeto' && <span className="etiqueta">{ROTULO_TIPO_AULA.projeto}</span>}
                           <span className="etiqueta">{formatarMinutos(a.duracaoMin)}</span>
                           {a.quantidadeVideos > 0 && <span className="etiqueta">{plural(a.quantidadeVideos, 'vídeo', 'vídeos')}</span>}
                           {!a.publicada && <span className="etiqueta rev">Rascunho</span>}

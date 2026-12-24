@@ -2,7 +2,9 @@
 
 Como escrever e conferir o conteúdo da plataforma. Vale para as aulas iniciais e para as próximas.
 
-Aula de referência: [sql-server/03-joins-e-chaves.md](sql-server/03-joins-e-chaves.md). Na dúvida sobre tom, profundidade ou formato, siga a dela.
+Aulas de referência: [sql-server/03-joins-e-chaves.md](sql-server/03-joins-e-chaves.md) para assuntos com código e [git/01-instalar-e-configurar.md](git/01-instalar-e-configurar.md) para assuntos de ferramenta. Na dúvida sobre tom, profundidade ou formato, siga as duas.
+
+**A regra principal: a plataforma é para estudar, não para configurar.** A pessoa aprende lendo, assistindo e respondendo a perguntas. Nenhuma aula pode depender de instalar programa, criar conta, ter licença ou montar ambiente. Se alguém só tiver o navegador aberto nesta página, consegue estudar a aula inteira e acertar todas as perguntas.
 
 ## 1. Quem lê
 
@@ -52,11 +54,11 @@ O cabeçalho YAML fica entre linhas `---`, e o texto em Markdown vem depois.
 | `resumo` | Uma frase: o que a aula ensina |
 | `nivel` | `basico`, `intermediario` ou `avancado`. Nunca volta atrás ao longo da trilha |
 | `tipo` | `aula` ou `projeto`. A trilha termina com um `projeto` |
-| `duracaoMin` | Tempo total realista: leitura, vídeos e exercícios |
-| `objetivos` | 2 a 5, começando por um verbo que dá para conferir ("Escrever", "Explicar", "Configurar") |
+| `duracaoMin` | Tempo total realista: leitura, vídeos e perguntas. Em geral, de 30 a 75 |
+| `objetivos` | 2 a 5, começando por um verbo que dá para conferir em uma pergunta ("Explicar", "Diferenciar", "Escolher", "Prever", "Reconhecer"). Evite "Instalar", "Configurar", "Criar" e "Publicar" |
 | `videos` | 1 a 3 por aula |
-| `referencias` | 2 a 4 por aula, com pelo menos uma `documentacao` |
-| `exercicios` | 2 ou 3 do tipo `quiz` e 1 ou 2 do tipo `pratico` |
+| `referencias` | 2 a 5 por aula, com pelo menos uma `documentacao` e, quando houver uma boa, 1 ou 2 do tipo `ferramenta` para treinar |
+| `exercicios` | Só `quiz`: 5 ou 6 por aula e de 8 a 10 no estudo de caso |
 
 Use aspas em textos com dois-pontos, `#`, crases ou aspas. Para textos longos, use blocos `|`.
 
@@ -68,25 +70,37 @@ O texto precisa ter, na ordem que fizer sentido:
 
 1. **O problema**: a situação de trabalho em que isso faz falta. Vá direto a ela, sem "Nesta aula vamos aprender".
 2. **O conceito**, com as palavras certas e uma comparação só se ela ajudar mesmo.
-3. **Um exemplo completo**, passo a passo, que a pessoa consiga reproduzir. Explique o porquê, e não só o clique.
-4. **Erros comuns**: o que dá errado na prática, como reconhecer e como corrigir.
+3. **Um exemplo comentado**, para ler e entender. Mostre a entrada, o que acontece e o resultado: a tabela antes e depois, a saída do comando, a resposta da API. Quem lê não precisa executar nada para saber o que sai.
+4. **Confusões comuns**: o que as pessoas trocam ou entendem errado, como reconhecer e por que está errado.
 5. **O que levar daqui**: 3 a 5 pontos curtos.
+
+### Explicar, em vez de mandar fazer
+
+- Troque o passo a passo de cliques e comandos pela explicação do que a ferramenta faz e de quando se usa. "Clique em Novo > Lista > Em branco" vira "uma lista pode nascer em branco, de um modelo ou de uma planilha; a diferença é...".
+- Instalação, contas, licenças, chaves, variáveis do sistema e telas de configuração ficam de fora. Quando o **conceito** por trás importa (o que é uma variável de ambiente, para que serve um gateway), explique o conceito e pare aí.
+- Código aparece para ser lido. Prefira trechos curtos, com o resultado logo abaixo, a programas inteiros.
+- Não escreva "abra", "rode", "crie", "configure" ou "no seu computador" como tarefa. Também não diga "na aula anterior você criou": diga "na aula anterior você viu".
+- Não peça entrega, captura de tela, commit, pull request nem envio ao mentor.
 
 Dê às seções títulos que digam o assunto ("Filtrar no ON ou no WHERE muda o resultado"), e não rótulos genéricos.
 
-Todo bloco de código tem linguagem: `sql`, `js`, `jsx`, `ts`, `json`, `bash`, `powershell`, `html`, `css`, `yaml`, `python`, `dax`, `powerfx`, `m` (Power Query), `http`, `diff` ou `text`. Código tem comentários em português, roda como está e usa a sintaxe atual.
+Todo bloco de código tem linguagem: `sql`, `js`, `jsx`, `ts`, `json`, `bash`, `powershell`, `html`, `css`, `yaml`, `python`, `dax`, `powerfx`, `m` (Power Query), `http`, `diff` ou `text`. Código tem comentários em português, está correto e usa a sintaxe atual.
 
-### Aulas do tipo projeto
+### Estudo de caso (`tipo: projeto`)
 
-O texto traz: o cenário, **O que entregar** (lista), um caminho sugerido em etapas, os **Critérios de avaliação** (tabela ou lista verificável) e **Como entregar** (branch, commit e pull request para o mentor revisar). Mínimo de 250 palavras. Vídeos e exercícios são opcionais.
+É a última aula da trilha e junta os assuntos do módulo. Na tela aparece como **Estudo de caso**, e o título começa com "Estudo de caso: ".
+
+O texto apresenta um caso **já resolvido**, para analisar: o cenário e o pedido, a solução pronta (tabelas, trechos de código, desenho do fluxo), **as decisões tomadas, com a alternativa descartada e o motivo**, o que deu errado no caminho e como foi percebido, e uma revisão dos conceitos do módulo que o caso usou. Mínimo de 600 palavras.
+
+As perguntas, de 8 a 10, cobrem o módulo inteiro e partem do caso: "o que aconteceria se...", "por que esta escolha...", "qual destas mudanças quebraria...". Vídeos são opcionais.
 
 ## 4. O fio condutor: "Solicitações"
 
-Vários módulos trabalham sobre o mesmo processo, para que as entregas se encaixem. Use sempre estes nomes:
+Vários módulos usam o mesmo processo como exemplo, para que a pessoa reconheça o cenário de uma aula para outra. Ele já existe na história: ninguém precisa montá-lo. Use sempre estes nomes:
 
 - **Lista do SharePoint "Solicitações"**: Título (texto), Solicitante (pessoa), Status (escolha), Data (data) e Área (pesquisa na lista "Áreas").
 - **Status possíveis**: `Aberta`, `Em análise`, `Aprovada`, `Recusada`. Começa em `Aberta`.
-- **Tabela no SQL Server**, criada no projeto do módulo SQL Server:
+- **Tabela no SQL Server**:
 
 ```sql
 CREATE TABLE dbo.Solicitacoes (
@@ -102,9 +116,7 @@ CREATE TABLE dbo.Solicitacoes (
 
 - **API do módulo Node.js**, em `http://localhost:3000`: `GET /solicitacoes?status=Aberta` devolve uma lista de `{ id, titulo, solicitante, area, status, criadaEm }`, e `POST /solicitacoes` recebe `{ titulo, solicitante, area }` e devolve 201 com o registro criado.
 - **Dados de exemplo**: nomes comuns (Ana, Bruno, Carla) e áreas genéricas (Operações, Financeiro, TI). Nunca dados reais.
-- **SQL Server e Power BI** usam também o banco de exemplo AdventureWorks (versão OLTP).
-
-Dependências já resolvidas: o app do Power Apps é entregue primeiro sem disparar o fluxo de aprovação, que só é criado no módulo Power Automate; é lá que a pessoa volta e liga os dois.
+- **SQL Server e Power BI** usam também o AdventureWorks (versão OLTP), um banco de exemplo da Microsoft. Mostre as linhas necessárias na própria aula.
 
 ## 5. Vídeos
 
@@ -128,10 +140,30 @@ Não repita o mesmo vídeo em várias aulas do módulo.
 - Não cite número, prazo ou limite que você não confirmou.
 - Certificações: as da Microsoft mudaram em 2026. Confira em `learn.microsoft.com/pt-br/credentials/` antes de citar um código de exame.
 
-## 7. Exercícios
+### Ferramentas para treinar
 
-- **quiz**: uma pergunta que exige entender, e não decorar. De 3 a 4 opções plausíveis, com exatamente uma correta. Cada opção tem uma `explicacao`: na errada, diga o que a pessoa provavelmente confundiu; na certa, por que está certa. Varie a posição da resposta certa e não deixe que ela seja sempre a mais longa.
-- **pratico**: uma tarefa para fazer no computador, com critério claro de pronto. A `solucao` traz o resultado e a explicação do caminho.
+Entram em `referencias` com `tipo: ferramenta` e aparecem na seção **Para treinar**, sempre como opcional. Só sugira o que:
+
+- abre no navegador, sem instalar nada, e dá para começar na hora ou com cadastro gratuito;
+- treina o assunto **desta** aula, e não a tecnologia em geral;
+- foi aberto e conferido por você.
+
+Na descrição, diga o que fazer lá e o que é preciso ter: idioma, cadastro e, se for o caso, a diferença para a ferramenta do time ("usa SQLite, e o `TOP` do SQL Server vira `LIMIT`"). Se não houver uma boa para o assunto, não coloque. Não repita a mesma em mais de três aulas do módulo.
+
+## 7. Perguntas
+
+As perguntas são a validação da aula: a pessoa só conclui quando acerta pelo menos 70%. Ela pode tentar de novo quantas vezes quiser, e cada opção mostra a própria explicação.
+
+- Só o tipo `quiz`, com 4 opções (3 quando a quarta seria enchimento) e exatamente uma correta.
+- **Tudo o que é perguntado foi ensinado no texto da aula.** Nada que só apareça no vídeo ou na documentação.
+- Cada objetivo da aula tem pelo menos uma pergunta.
+- Varie o que se pede. Em cada aula, no máximo uma pergunta de definição; as outras são de **situação** ("o time precisa de X; qual escolha serve?"), **leitura** (mostre um trecho de código, uma tabela ou uma mensagem de erro e pergunte o resultado), **diagnóstico** ("o total dobrou; qual é a causa mais provável?") ou **comparação**.
+- As opções erradas são confusões reais, não absurdos. Quem não estudou deve achar todas possíveis. Não use "todas as anteriores" nem "nenhuma das anteriores", e evite "sempre" e "nunca" só nas erradas.
+- Não pergunte onde fica um botão, a ordem de cliques, um número de versão ou um preço.
+- Varie a posição da resposta certa e deixe as opções com tamanho parecido. A certa não pode ser sempre a mais longa.
+- `explicacao`: na errada, diga qual foi a confusão **sem entregar a resposta certa**, para que a nova tentativa ainda faça pensar; na certa, por que está certa.
+
+Trechos de código cabem no `enunciado` (bloco `|`) e, entre crases, nas opções.
 
 ## 8. Estilo
 

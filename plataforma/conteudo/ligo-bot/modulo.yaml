@@ -14,5 +14,5 @@ termosPesquisa:
   - "chatbot human handoff best practices"
   - "conversational AI metrics"
 trilha:
-  titulo: "Entender e melhorar uma conversa automatizada"
-  descricao: "Observe como o bot é usado hoje, aprenda a desenhar conversas, a passar para uma pessoa na hora certa e a medir se está funcionando. Ao final, você propõe uma melhoria com base em um fluxo real."
+  titulo: "Entender e avaliar uma conversa automatizada"
+  descricao: "Das partes de um bot às métricas que mostram se ele ajuda, passando por intenções, fluxos de conversa, transferência para uma pessoa e integração com outros sistemas. Ao final, você sabe ler um fluxo, achar onde a pessoa fica presa e explicar as decisões de uma melhoria. Os exemplos usam conversas inventadas, com um bot imaginário."

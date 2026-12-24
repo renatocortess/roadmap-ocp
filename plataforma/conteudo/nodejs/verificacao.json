@@ -38,6 +38,9 @@
   "https://github.com/tediousjs/node-mssql": {
     "verificadoEm": "2026-12-23"
   },
+  "https://hoppscotch.io/": {
+    "verificadoEm": "2026-12-24"
+  },
   "https://learn.microsoft.com/pt-br/entra/identity-platform/access-tokens": {
     "verificadoEm": "2026-12-23"
   },
@@ -45,12 +48,6 @@
     "verificadoEm": "2026-12-23"
   },
   "https://learn.microsoft.com/pt-br/entra/identity-platform/claims-validation": {
-    "verificadoEm": "2026-12-23"
-  },
-  "https://learn.microsoft.com/pt-br/entra/identity-platform/quickstart-configure-app-expose-web-apis": {
-    "verificadoEm": "2026-12-23"
-  },
-  "https://learn.microsoft.com/pt-br/sql/database-engine/configure-windows/configure-a-server-to-listen-on-a-specific-tcp-port": {
     "verificadoEm": "2026-12-23"
   },
   "https://learn.microsoft.com/pt-br/sql/relational-databases/security/sql-injection": {
@@ -68,9 +65,6 @@
   "https://nodejs.org/docs/latest-v26.x/api/packages.html": {
     "verificadoEm": "2026-12-23"
   },
-  "https://nodejs.org/en/about/previous-releases": {
-    "verificadoEm": "2026-12-23"
-  },
   "https://nodejs.org/learn/command-line/how-to-read-environment-variables-from-nodejs": {
     "verificadoEm": "2026-12-23"
   },
@@ -80,8 +74,20 @@
   "https://nodejs.org/learn/test-runner/using-test-runner": {
     "verificadoEm": "2026-12-23"
   },
-  "https://nodejs.org/pt-br/download": {
-    "verificadoEm": "2026-12-23"
+  "https://semver.npmjs.com/": {
+    "verificadoEm": "2026-12-24"
+  },
+  "https://www.hacksplaining.com/lessons/sql-injection": {
+    "verificadoEm": "2026-12-24"
+  },
+  "https://www.jsv9000.app/": {
+    "verificadoEm": "2026-12-24"
+  },
+  "https://www.jwt.io/": {
+    "verificadoEm": "2026-12-24"
+  },
+  "https://www.w3schools.com/nodejs/nodejs_quiz.asp": {
+    "verificadoEm": "2026-12-24"
   },
   "https://www.youtube.com/watch?v=6Avdyl8YgWg": {
     "verificadoEm": "2026-12-23"
