@@ -5,7 +5,7 @@ subtitulo: "Painéis web interativos"
 descricao: "Painéis leves em HTML, CSS e JavaScript, para quando um relatório Power BI é pesado demais ou o visual precisa ser sob medida. Aqui você aprende a ler o código de um painel, a prever o que ele mostra e a reconhecer um gráfico que engana."
 area: visualizacao
 periodo: "Semana 10"
-ordem: 10
+ordem: 11
 certificacao: "Sem certificação central."
 conectaCom: [nodejs, react]
 termosPesquisa:

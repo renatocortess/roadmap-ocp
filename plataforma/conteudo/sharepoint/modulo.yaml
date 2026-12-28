@@ -5,7 +5,7 @@ subtitulo: "Listas e documentos"
 descricao: "Onde ficam documentos e listas das áreas. Listas do SharePoint são uma fonte de dados muito comum para Power Apps e Power Automate, porque não exigem banco de dados."
 area: fontes
 periodo: "Semana 1"
-ordem: 2
+ordem: 3
 certificacao: "Sem certificação específica. A PL-900 cobre Power Apps e Power Automate, que usam estas listas."
 conectaCom: [power-apps, power-automate]
 termosPesquisa:

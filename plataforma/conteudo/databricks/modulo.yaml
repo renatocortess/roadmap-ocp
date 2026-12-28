@@ -5,7 +5,7 @@ subtitulo: "Lakehouse para consumo"
 descricao: "Plataforma de dados em larga escala. Aqui o foco é entender e consumir: achar a tabela certa no catálogo, ler e escrever consultas em SQL e saber como o dado chega ao Power BI. Construir pipelines fica de fora."
 area: fontes
 periodo: "Semana 9"
-ordem: 7
+ordem: 8
 certificacao: "Databricks Certified Data Analyst Associate, depois de dominar SQL. A prova tem 45 questões em 90 minutos, em inglês, custa US$ 200 e vale por dois anos. A Databricks recomenda pelo menos 6 meses de prática. Situação conferida em dezembro de 2026."
 conectaCom: [power-bi, sql-server]
 termosPesquisa:

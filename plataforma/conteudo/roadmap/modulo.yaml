@@ -1,0 +1,16 @@
+slug: roadmap
+titulo: "Roadmap da jornada"
+sigla: "Rm"
+subtitulo: "O mapa dos módulos"
+descricao: "O ponto de partida: quais são os módulos, em que semana estudar cada um e por que eles vêm nessa ordem. Comece por aqui para saber onde você está e o que vem depois."
+area: base
+periodo: "Antes de começar"
+ordem: 1
+certificacao: "Não há certificação para este módulo. Cada módulo da jornada indica a sua."
+conectaCom: [git, sharepoint, sql-server, power-apps, power-automate, power-bi, databricks, nodejs, react, dashboards-html, oceania, ligo-bot, twilio, projeto-final]
+termosPesquisa:
+  - "Power Platform visão geral"
+  - "front-end back-end banco de dados"
+trilha:
+  titulo: "O mapa das 12 semanas"
+  descricao: "Veja os módulos da jornada semana a semana, entenda como eles se agrupam e se apoiam uns nos outros e saiba escolher o que estudar quando um assunto depende de outro."

@@ -5,7 +5,7 @@ subtitulo: "APIs e scripts"
 descricao: "JavaScript no servidor. Usado para APIs que entregam dados ao React ou a dashboards, e para scripts de integração que vão além do que o Power Automate faz bem. Aqui você aprende a ler esse código e a prever o que ele responde."
 area: integracao
 periodo: "Semana 10"
-ordem: 8
+ordem: 9
 certificacao: "Sem certificação ativa: os exames oficiais de Node.js (JSNAD e JSNSD) foram encerrados em 30/09/2025. O portfólio no Git conta mais."
 conectaCom: [react, sql-server, dashboards-html]
 termosPesquisa:

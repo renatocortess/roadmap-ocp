@@ -5,7 +5,7 @@ subtitulo: "Aplicativos low-code"
 descricao: "Aplicativos de negócio com pouco código, sobre SharePoint, SQL Server ou Dataverse. É o caminho mais curto entre um processo em planilha e um app que o time usa no celular. Aqui você aprende a ler as fórmulas e a entender as escolhas que fazem um app funcionar ou esconder dados."
 area: aplicacoes
 periodo: "Semanas 4–5"
-ordem: 4
+ordem: 5
 certificacao: "Comece pela Microsoft Certified: Power Platform Fundamentals (exame PL-900), de nível fundamental. Depois, o passo seguinte é a Intelligent Applications Builder Associate (exame AB-410), intermediária, que cobre aplicativos de tela, Dataverse, fluxos de nuvem e ALM. As antigas PL-100 e PL-200 foram aposentadas. Situação conferida em dezembro de 2026."
 conectaCom: [sharepoint, power-automate, sql-server]
 termosPesquisa:

@@ -5,7 +5,7 @@ subtitulo: "Front-end web"
 descricao: "Biblioteca para interfaces web quando o low-code não basta: telas mais ricas, controle total do visual e integração com APIs próprias em Node. Aqui você aprende a ler componentes e a prever o que aparece na tela, sem montar projeto."
 area: aplicacoes
 periodo: "Semana 10"
-ordem: 9
+ordem: 10
 certificacao: "Sem certificação central."
 conectaCom: [nodejs, dashboards-html]
 termosPesquisa:

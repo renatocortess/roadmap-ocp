@@ -5,7 +5,7 @@ subtitulo: "Base para código"
 descricao: "Todo código (Node, React, HTML, scripts SQL) é versionado. Entender commits, branches e pull requests é pré-requisito para acompanhar o que o time faz e por quê."
 area: base
 periodo: "Semana 1"
-ordem: 1
+ordem: 2
 certificacao: "GitHub Foundations (nível iniciante). Opcional para esta jornada."
 conectaCom: [nodejs, react, dashboards-html]
 termosPesquisa:

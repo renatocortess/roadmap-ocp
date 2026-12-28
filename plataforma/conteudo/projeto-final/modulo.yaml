@@ -5,7 +5,7 @@ subtitulo: "Um processo de ponta a ponta"
 descricao: "Um mesmo caso, já resolvido, visto por inteiro: o processo de Solicitações passando por lista, aplicativo, fluxo de aprovação, banco, API e relatório. Serve para entender como as peças dos outros módulos se encaixam, onde costumam falhar e por que cada uma foi escolhida."
 area: projeto
 periodo: "Semana 12"
-ordem: 14
+ordem: 15
 certificacao: "Não há certificação para esta etapa. Ela revisa e conecta os assuntos da jornada."
 conectaCom: [sharepoint, sql-server, power-apps, power-automate, power-bi]
 termosPesquisa:

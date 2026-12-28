@@ -5,7 +5,7 @@ subtitulo: "IA da empresa"
 descricao: "A plataforma interna de IA, com vários modelos. Serve para estudar, explicar código e erros, resumir documentos e acelerar tarefas, dentro das regras de uso de dados da empresa."
 area: ia
 periodo: "Semana 11"
-ordem: 11
+ordem: 12
 certificacao: "Microsoft Certified: Azure AI Fundamentals, para a base conceitual. O exame atual é o AI-901, disponível em português do Brasil; o AI-900 foi aposentado em 30/06/2026. Além de conceitos de IA, a prova cobre implementação com o Microsoft Foundry e pede noções de Python e de Azure."
 conectaCom: [ligo-bot, nodejs, power-automate]
 termosPesquisa:

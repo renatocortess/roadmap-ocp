@@ -5,7 +5,7 @@ subtitulo: "Bot de conversa"
 descricao: "Bot de atendimento e conversa. Para estudar, entenda como um bot é desenhado: o que o usuário quer, como a conversa flui, quando passar para um humano e como o bot busca dados em outros sistemas."
 area: ia
 periodo: "Semana 11"
-ordem: 12
+ordem: 13
 certificacao: "Sem certificação; o conhecimento é da ferramenta e do processo."
 conectaCom: [twilio, oceania, power-automate]
 termosPesquisa:

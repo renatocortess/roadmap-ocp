@@ -5,7 +5,7 @@ subtitulo: "Relatórios e análise"
 descricao: "Onde os dados viram decisão. O Power BI conecta SQL Server, SharePoint, Databricks e planilhas, organiza tudo em um modelo e entrega relatórios que se atualizam sozinhos. Entender o modelo por trás do gráfico é o que permite confiar no número, ou desconfiar dele."
 area: visualizacao
 periodo: "Semanas 7–8"
-ordem: 6
+ordem: 7
 certificacao: "Microsoft Certified: Power BI Data Analyst Associate (exame PL-300), de nível intermediário e com prova disponível em português do Brasil. Cobre preparar, modelar e visualizar dados, além de gerenciar e proteger o conteúdo. A renovação é anual e gratuita. Situação conferida em dezembro de 2026."
 conectaCom: [sql-server, databricks, sharepoint]
 termosPesquisa:

@@ -5,7 +5,7 @@ subtitulo: "Fluxos e integrações"
 descricao: "Automatiza o que hoje é manual: aprovações, e-mails, mover arquivos, copiar dados entre sistemas. É a \"cola\" entre SharePoint, Teams, Outlook, SQL e Power Apps."
 area: integracao
 periodo: "Semana 6"
-ordem: 5
+ordem: 6
 certificacao: "Comece pela Power Platform Fundamentals (exame PL-900). Depois, a credencial Microsoft Applied Skills \"Criar e gerenciar processos automatizados usando o Power Automate\" avalia em laboratório gatilhos, condições e aprovações, os assuntos deste módulo. O passo seguinte é a Intelligent Applications Builder Associate (exame AB-410). O exame PL-200, citado em materiais antigos, foi aposentado em 31/08/2026."
 conectaCom: [power-apps, sharepoint, sql-server]
 termosPesquisa:
