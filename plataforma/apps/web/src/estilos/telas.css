@@ -130,3 +130,49 @@ details summary { cursor: pointer; font-weight: 600; min-height: 44px; display: 
 .topo-app .marca .marca-nome { align-self: center; margin: 0; padding: 2px 0 2px 12px; border-top: 0; border-left: 1px solid rgb(255 255 255 / .3); font-size: .7rem; }
 .entrada .lado .marca { --logo: 50px; justify-self: start; }
 .menu a.marca { --logo: 34px; }
+
+/* Roadmap em árvore: tronco com os períodos e, em cada um, os módulos como galhos. */
+.arvore { --gap: 18px; --tronco: 4px; position: relative; display: grid; margin-top: 8px; }
+.nivel { position: relative; display: grid; gap: 14px; padding-bottom: 34px; }
+.nivel::before { content: ''; position: absolute; top: 0; bottom: 0; width: var(--tronco); background: var(--linha); z-index: 0; }
+.nivel:last-child::before { bottom: 34px; }
+.nivel.concluida::before { background: var(--ok); }
+.tronco { position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; }
+.tronco .marco { margin-top: 0; }
+.nivel.concluida .marco { background: var(--ok); border-color: var(--ok); color: var(--fundo); }
+.nivel.atual .marco { background: var(--coral); border-color: var(--coral); color: var(--coral-tinta); }
+.periodo { font: 650 .9375rem var(--titulo); padding: 4px 12px; border-radius: 999px; background: var(--suave); border: 1px solid var(--linha); }
+.ramos { position: relative; display: grid; gap: 10px; }
+.no { position: relative; z-index: 1; }
+.no::before { content: ''; position: absolute; background: var(--linha); }
+.nivel.concluida .no::before { background: var(--ok); }
+.no .cartao { display: flex; gap: 12px; align-items: center; padding: 12px 14px; color: inherit; text-decoration: none; border-left: 5px solid var(--area); transition: border-color .15s, box-shadow .15s; }
+.no .cartao:hover { box-shadow: var(--sombra); border-color: var(--area); }
+.no .texto { display: grid; gap: 2px; min-width: 0; }
+.no strong { font: 650 1rem var(--titulo); }
+.no .andamento { color: var(--tinta2); }
+.no.concluida .andamento { color: var(--ok); font-weight: 600; }
+.no.atual .cartao { border: 2px solid var(--coral); border-left: 5px solid var(--coral); }
+.no.atual .aqui { display: block; color: var(--tinta); }
+
+/* Celular: tronco à esquerda, galhos em lista. */
+@media (max-width: 759px) {
+  .nivel::before { left: 20px; }
+  .nivel:last-child::before { bottom: 74px; }
+  .ramos { padding-left: 58px; }
+  .no::before { left: -36px; top: 50%; width: 36px; height: var(--tronco); }
+}
+
+/* Telas largas: tronco no centro, galhos abertos para os lados. */
+@media (min-width: 760px) {
+  .nivel { justify-items: center; }
+  .nivel::before { left: calc(50% - var(--tronco) / 2); }
+  .tronco { flex-direction: column; gap: 8px; }
+  .ramos { grid-template-columns: repeat(var(--n), minmax(0, 250px)); gap: var(--gap); padding-top: 16px; width: max-content; max-width: 100%; }
+  /* Linha horizontal que liga o centro do primeiro galho ao do último. */
+  .ramos::before { content: ''; position: absolute; top: 0; height: var(--tronco); background: var(--linha);
+    left: calc((100% - (var(--n) - 1) * var(--gap)) / (2 * var(--n))); right: calc((100% - (var(--n) - 1) * var(--gap)) / (2 * var(--n))); }
+  .nivel.concluida .ramos::before { background: var(--ok); }
+  .no::before { left: calc(50% - var(--tronco) / 2); top: -16px; width: var(--tronco); height: 16px; }
+  .no .cartao { height: 100%; }
+}
